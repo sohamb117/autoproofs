@@ -1,0 +1,33 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small Fukś \& Gómez Soto, §8}\par
+{\LARGE\bfseries Rule 164 on random input\par}
+\smallskip
+
+\textbf{Problem.} In elementary cellular automaton 164, a site is on at the next synchronous step exactly when its three-bit neighborhood reads 010, 101, or 111. Start with independent bits on the integer line, each zero with probability \(q\). Write \(C_t(q)\) for the probability that the origin is on at time \(t\). Fukś and Gómez Soto reported exponential relaxation numerically and an unsuccessful search for density recurrences through order six. How fast does a site settle, and can one recurrence give the exact densities for every bias?
+
+\textbf{Theorem.} For \(0<q\le 1\), the probability that the origin ever differs from its state at time \(4k\) during any later step is at most \((1-q^2)^k\). In particular the limiting density \(C_\infty(q)\) exists and \(|C_t(q)-C_\infty(q)|\le(1-q^2)^k\) for \(t\ge4k\). At \(q=0\) the all-ones input is fixed. Moreover, for any \(d,T\ge0\) and \(A_0,\dots,A_{d-1}\in\mathbb{R}(q)\), \[
+\left[\ \sum_{j=0}^{d-1}A_j(q) C_{n+j}(q)=0\quad\text{for all }n\ge T\ \right]
+\quad\Longrightarrow\quad A_0=\dots=A_{d-1}=0 .
+\] Here the relation is an identity of rational functions. The coefficients may depend on the initial bias and are constant in time. Particular biases can have exact recurrences.
+
+\textbf{Fixation.} Two adjacent zeros persist forever. Suppose their right endpoint is \(j\). Within two steps either there are adjacent zeros ending at \(j+1\), or the initial five bits at \(j-1,\ldots,j+3\) are 00100. To see this, an initial zero at \(j+1\) already extends the pair. If two ones follow the pair, the first dies in one step. If 101 follows, its first two sites become 11, and the first dies on the next step. The remaining case is 100. In 00100 the middle one is trapped between permanent zeros. Induction on \(d\) now fixes the state at \(j+d\) by time \(2d\). Across \(k\) disjoint pairs ending at \(0,-2,\ldots,-2(k-1)\), the chance that every pair misses 00 is \((1-q^2)^k\). Outside that event, the origin has settled by \(4k\). The same bound controls the difference between its time-\(t\) probability and the probability that it is eventually on.
+
+\newpage
+\textbf{A single defect.} At time \(n\) the origin depends on \(2n+1\) input sites. Summing the probabilities of their binary assignments makes \(C_n(q)\) a polynomial. Its constant term is one. Its linear coefficient is \(-s_n\), where \(s_n\) counts initial positions at which a single zero in an otherwise all-ones input switches the origin off. On one parity class the sites remain on. On the other, the zero indicators add modulo two from adjacent positions of the preceding row. Thus \(s_n\) counts the nonzero coefficients of \((1+z)^n\) over \(\mathbb F_2\). The identity \((1+z)^{2^k}=1+z^{2^k}\) gives \[
+s_{2^k-1}=2^k,\qquad s_{2^k+r}=2s_r\quad(0\le r<2^k).
+\] The first identity follows by multiplying \(1+z+\cdots+z^{2^k-1}\) by \(1+z\). The second follows from two disjoint copies of row \(r\).
+
+\textbf{Obstruction to a recurrence.} Clear denominators in a putative relation and divide through by the largest common power of \(q\). The resulting polynomial coefficients \(B_j\) have constant terms \(a_j\), at least one nonzero. Comparing coefficients of \(q\) gives \(\sum_j a_js_{n+j}=\sum_j B_j'(0)\) for all \(n\ge T\). Take the first \(j\) with \(a_j\ne0\) and choose \(2^k>T+2d+1\). Compare this equality at \(n=2^k-1-j\) and \(n=2^{k+1}-1-j\). Each later term agrees in the two sums by the second identity. The first nonzero term changes from \(a_j2^k\) to \(a_j2^{k+1}\) by the first identity. This is impossible.
+
+\textbf{Sources and scope.} \href{https://arxiv.org/abs/1306.1189}{Fukś and Gómez Soto, §8 (2014)} discuss the uniform recurrence search. \href{https://lie.ac.brocku.ca/~hfuks/solvableca.html}{Fukś's solution catalogue} includes an explicit formula for deterministic Rule 164 evolution. \href{https://www.dim.uchile.cl/~rapaport/11b.pdf}{Goles, Little and Rapaport (2011)} describe the additive dynamics in the color-conjugate rule 218. Searches through November 28, 2026 for both rule numbers, Bernoulli densities, rational generating functions and polynomial recurrences found no prior proof of the all-orders obstruction. The geometric bound here gives an upper rate for Rule 164. The authors' general asymptotic conjecture covers other automata and asks for more precise asymptotics.
+\end{document}

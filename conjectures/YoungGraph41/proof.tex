@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small Kendrick, Conjecture 41}\par
+{\LARGE\bfseries Reverse multiples with linear bases\par}
+\smallskip
+
+A base-\(g\) reverse multiple is a positive integer whose digits appear in reverse order upon multiplication by \(k\). Its Young graph records the possible carry pairs as multiplication proceeds from the two ends toward the middle. An edge from \((u,v)\) to \((s,t)\) requires digits \(x,y\) satisfying
+
+\[
+ky+v=x+gt, \qquad kx+s=y+gu.
+\]
+
+Carries are in \([0,k-1]\) and digits in \([0,g-1]\). A separate starting vertex uses carry values \((0,0)\) and requires nonzero outer digits. An even pivot has equal carries. An odd pivot has a directed edge to its transposed carry pair. The graph retains the reachable vertices that can reach a pivot. Kendrick's isomorphisms preserve adjacency in both directions and preserve each type of pivot.
+
+\textbf{Theorem.} For every integer \(n\ge2\),
+
+\[
+Y(30n+17,25n+14)\cong Y(36,10).
+\]
+
+\textbf{Proof.} Set \(g=30n+17\) and \(k=25n+14\). The following table is the explicit isomorphism. The row names also specify all directed edges. Write \(H',I',J'\) for the transposes of \(H,I,J\), respectively. The start and \(Z\) are distinct vertices.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Name & Carry pair in the family & Carry pair in \(Y(36,10)\) & Successors \\
+\midrule
+start & start & start & \(H\) \\
+\(H\) & \((5n-3,25n+9)\) & \((9,8)\) & \(I\) \\
+\(I\) & \((10n+12,20n+18)\) & \((1,4)\) & \(J\) \\
+\(J\) & \((5n-5,15n+1)\) & \((5,8)\) & \(P\) \\
+\(P\) & \((4,20n+16)\) & \((1,0)\) & \(Q,T\) \\
+\(Q\) & \((20n+16,4)\) & \((0,1)\) & \(J'\) \\
+\(T\) & \((25n+13,25n+13)\) & \((9,9)\) & \(Q,T\) \\
+\(J'\) & \((15n+1,5n-5)\) & \((8,5)\) & \(I'\) \\
+\(I'\) & \((20n+18,10n+12)\) & \((4,1)\) & \(H'\) \\
+\(H'\) & \((25n+9,5n-3)\) & \((8,9)\) & \(Z,H\) \\
+\(Z\) & \((0,0)\) & \((0,0)\) & \(Z,H\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+The central step rules out all missing edges simultaneously for arbitrarily large \(n\). Fix one source and one solution of its digit equations. For a second solution, write \(\Delta s,\Delta t,\Delta y\) for the differences of its output carries and its right-hand digit. Put \(i=5\Delta y-6\Delta t\) and \(j=(30n+11)\Delta t-(25n+9)\Delta y\). The column equations give
+
+\[
+(\Delta s,\Delta t)=i(5n-3,25n+9)+j(25n+20,5).
+\]
+
+The basis determinant is \(-(k^2-1)\). If \(D=k^2-1\), inversion gives \(Di=(25n+20)\Delta t-5\Delta s\) and \(Dj=(25n+9)\Delta s-(5n-3)\Delta t\). Since \(|\Delta s|,|\Delta t|<k\), both right sides have magnitude less than \(2D\) for \(n\ge2\). Thus \(i,j\in\{-1,0,1\}\). Checking those nine offsets against the carry bounds gives exactly the family column of successors, including the outer-digit restriction at the start. Concrete digit witnesses prove all the listed edges exist. The fixed reference graph follows from the same column equations with \(g=36\) and \(k=10\). Every row is reachable and can reach \(T\) or \(Z\), both even pivots. The row correspondence preserves equality of the two carries and edges to their transposes. This proves the required isomorphism of the trimmed graphs, including their pivots.
+
+\textbf{Prior work.} Kendrick posed these two numbered conjectures after computing isomorphism classes through base 336. The paper also proves two earlier conjectures of Sloane about different families. Holt's 2016 paper cites Kendrick's further isomorphism conjectures and uses the alternative convention of writing the multiplier before the base. Searches using both conventions, both reference graphs, the exact parameter formulas, the conjecture numbers, and ``palintiples'' located no earlier proof of either uniform isomorphism. The search covers publicly findable work through November 28, 2026. Unindexed and unpublished proofs remain possible. \href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Kendrick/ken1.pdf}{Kendrick, §§2--3 and 6.1} · \href{https://math.colgate.edu/~integers/q27/q27.pdf}{Holt, introduction and discussion}.
+\end{document}

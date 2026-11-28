@@ -1,0 +1,35 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 321}\par
+{\LARGE\bfseries Total domination from average eccentricity\par}
+\smallskip
+
+\textbf{Statement.} In a connected graph on at least two vertices, let \(t(v)\) be the sum of its distances from \(v\). If every \(t(v)\) is at most three times the average eccentricity, all inclusion-minimal total dominating sets have the same size.
+
+\textbf{Proof.} Let \(d>0\) be the diameter, choose diametral endpoints \(a,b\), and let \(t(v)\) be the transmission. For each \(x\), \(d\le d(a,x)+d(x,b)\). Summing gives \(nd\le t(a)+t(b)\). The hypothesis implies \(t(v)\le3\operatorname{ecc}_{\rm avg}\le3d\) for every \(v\). Therefore \(n\le6\).
+
+On two through five vertices the certificate enumerates every possible edge bitmask and verifies an isomorphism to its representative. For six vertices, deleting one vertex leaves one of the 34 five-vertex representatives up to isomorphism. Reattaching it to each of the 32 possible neighbor sets covers all six-vertex graphs. Lean proves this reduction for arbitrary graphs. Each checked case supplies one of three independently checkable facts.
+
+\begin{itemize}
+\tightlist
+\item
+  A nonempty proper vertex set has no edge to its complement.
+\item
+  A distance table gives a vertex whose transmission violates the hypothesis. Zero diagonal, descent to every target, and a one-step triangle inequality certify that the table equals graph distance.
+\item
+  A number \(k\) bounds the size of every total dominating set from below, and every larger total dominating set admits a single-vertex deletion preserving total domination.
+\end{itemize}
+
+These alternatives prove the implication on every finite simple connected graph of order greater than one.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including well total dominated, maximum even count, minimum or maximum total distance, average eccentricity. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. A \href{https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322}{July 2026 paper} treats questions 315, 317, and 322.
+\end{document}

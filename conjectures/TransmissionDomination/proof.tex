@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 310}\par
+{\LARGE\bfseries Total domination from distance sums\par}
+\smallskip
+
+\textbf{Statement.} In a connected graph of order at least two, let \(t(c)=\sum_v d(c,v)\) denote transmission. For every vertex \(c\) the total domination number satisfies \(\gamma_t\le1+\lceil t(c)/3\rceil\). Taking a vertex of least transmission gives the conjectured bound.
+
+\textbf{Proof.} Fix a root \(c\) and let \(I\) consist of the nonroot vertices that are parents in a breadth-first tree. For each \(x\in I\) choose one child \(q(x)\). Children chosen by different parents are distinct. A parent at depth one pays one unit from its own distance and two units from its chosen child. A deeper parent receives all three units from its chosen child, whose depth is at least three. All payments fit in their vertices' distances, so \(3|I|\le\sum_v d(c,v)\).
+
+When \(I\) is nonempty, \(I\cup\{c\}\) totally dominates. Every nonroot vertex is adjacent to its parent, and a nearest member of \(I\) is adjacent to \(c\). If \(I\) is empty, \(c\) is universal and any edge incident to it is a total dominating set. These cases give \(\gamma_t\le1+\lceil\sum_v d(c,v)/3\rceil\) at every root of a connected graph with at least two vertices. Minimizing over \(c\) gives \#310.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including minimum transmission, sum of distances, total domination, one-third bound. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}.
+\end{document}

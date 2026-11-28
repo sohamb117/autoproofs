@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 328}\par
+{\LARGE\bfseries Four-clique frequencies and total domination\par}
+\smallskip
+
+\textbf{Statement.} The number of vertices attaining the maximum four-clique incidence can equal four times the complement matching number in a graph whose inclusion-minimal total dominating sets have different sizes.
+
+\textbf{Proof.} Add eight pairwise adjacent universal vertices to the five-vertex path \(0,1,2,3,4\). In the complement these eight vertices are isolated. The complement of the path has matching number two. The four-clique incidence counts in the original graph are 84 at the two path endpoints, 112 at the three inner path vertices, and 168 at each universal vertex. Thus the maximum occurs eight times and the hypothesis holds with equality, \(4\mu(\overline G)=8\).
+
+The set \(\{1,2,3\}\) totally dominates. Deleting 1 leaves 0 undominated, deleting 2 leaves 1 undominated, and deleting 3 leaves 4 undominated. No proper subset totally dominates. Two universal vertices also totally dominate. This violates the conclusion. The matching is taken in the complement. The live catalogue credits Ryan Halper with an earlier counterexample on November 20, 2026.
+
+\textbf{Sources.} \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}.
+\end{document}

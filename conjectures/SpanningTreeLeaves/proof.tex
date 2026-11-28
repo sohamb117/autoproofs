@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 157}\par
+{\LARGE\bfseries Leaves on an outer distance layer\par}
+\smallskip
+
+\textbf{Statement.} For a finite connected simple graph, let \(L\) be the maximum leaf count of a spanning tree and \(f_1\) the number of degree-one vertices. Let \(m\) be the maximum number of edges induced by the farthest layer of a center. Then \(L\ge f_1+\sqrt{2m}\).
+
+\textbf{Proof.} Choose any root and let the outermost distance layer contain \(m\) edges with \(k\) distinct endpoints. A breadth-first spanning tree gives each nonroot vertex a parent one level closer to the root. Each of the \(k\) endpoints is a tree leaf. In the original graph it has both a parent and a neighbor in its own layer, hence has degree at least two. Original degree-one vertices also remain leaves. This gives at least \(f_1+k\) leaves. The simple graph on the endpoints satisfies \(2m\le k(k-1)\). Consequently the leaf count is at least \(f_1+\sqrt{2m}\), strictly greater when \(m>0\). A center maximizing \(m\) gives the published bound. When \(m=0\) the pendant vertices suffice.
+
+The integer bound is attained on an infinite family. Take a universal hub, a clique of \(k\ge2\) neighbors, and \(p\) additional pendant neighbors. The maximum number of leaves is \(p+k\), the number of pendant vertices is \(p\), and the maximum outer-layer edge count over centers is \(k(k-1)/2\). These identities are checked in \texttt{Sharpness.example\_counts}.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including maximum spanning-tree leaves, pendants, edges induced on a radial circle, square-root bound. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}.
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 161}\par
+{\LARGE\bfseries Local independence in the complement\par}
+\smallskip
+
+\textbf{Statement.} In a finite connected simple graph \(G\), the largest size of an independent set in the neighborhood of a vertex of \(\overline G\) is at most the maximum number of leaves of a spanning tree of \(G\).
+
+\textbf{Proof.} Fix a vertex \(v\). An independent set \(K\) in its complement neighborhood is a clique in \(G\) and omits \(v\). If \(K\) is nonempty, connectedness gives an edge from some \(x\in K\) to a vertex outside \(K\). The other \(|K|-1\) clique vertices are also neighbors of \(x\), so \(\deg_G(x)\ge |K|\).
+
+A breadth-first tree rooted at \(x\) retains all edges incident to \(x\). In a tree, the degree of any vertex is at most the number of leaves. To see this, each component after deleting the vertex has a leaf of the original tree, by taking a vertex farthest from the deleted vertex. The Lean proof uses the equivalent degree-sum inequality. Taking the maximum over \(K\) and \(v\) gives the conjecture. The empty set case holds even on a single vertex.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including local independence in the complement, clique of nonneighbors, maximum degree and spanning-tree leaves. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. \href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/transcription_audit.md}{Transcription audit}.
+\end{document}

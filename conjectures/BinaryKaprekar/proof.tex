@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small Takahashi et al., Conjecture 8}\par
+{\LARGE\bfseries The binary second Kaprekar routine\par}
+\smallskip
+
+Fix a width \(w\) and keep leading zeros. From the distinct rearrangements of a binary word, subtract the second smallest from the second largest. A word containing both digits has a second rearrangement. A constant word has only one. This is the domain used here and in the authors' binary experiment.
+
+\textbf{Theorem (Takahashi et al., Conjecture 8).} For every \(m\ge3\) and every nonconstant starting word, the eventual behavior depends only on the width.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Width & Eventual orbit \\
+\midrule
+\(2m\) & The fixed point \(2^{2m}-3\cdot 2^m+1\) \\
+\(2m+1\) & The exact two-cycle with values \(2^{2m+1}-7\cdot2^m+2^{m-2}+1\) and \(2^{2m+1}-7\cdot2^m+10\cdot2^{m-2}+1\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, at width six every orbit reaches 41. At width seven every orbit reaches \(75\leftrightarrow93\). In both examples the values are written in decimal.
+
+\textbf{Proof.} Let the word have \(p\) ones and \(q\) zeros. Among the integers with \(p\) ones, the smallest is \(2^p-1\). Moving its leftmost one one place to the left gives the second smallest, \(S_p=2^p-1+2^{p-1}\). The Lean proof shows inductively that every other value of weight \(p\) is at least \(S_p\). Complementation reverses the ordering and interchanges \(p\) and \(q\), so the second largest is \(2^w-1-S_q\). Their difference is
+
+\[
+D(p,q)=2^w+1-3(2^{p-1}+2^{q-1}).
+\]
+
+Put \(a=\min(p,q)\) and \(b=\max(p,q)\). The number of ones after a subtraction is as follows. Each entry follows by writing \(D(a,b)\) in binary and counting bits. The four cases cover all widths here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Current counts & Number of ones after the subtraction \\
+\midrule
+\(a=1\) & \(b-2\) \\
+\(2\le a\) and \(a+2\le b\) & \(b-1\) \\
+\(a=b\) & \(a\) \\
+\(b=a+1\) & \(a+2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+For instance, in the separated case put \(P=2^{a-1}\), \(Q=2^{b-a}\) and \(R=2^{b-1}\). Then \(D=4(P-1)R+((Q-3)P+1)\) with the parenthesized remainder below \(R\). The two blocks have \(a-1\) and \(b-a\) ones, respectively. This gives \(b-1\).
+
+When the minority count is one, it jumps to three. At each other unbalanced step with \(b-a\ge2\), the minority count increases by one. Thus it reaches \(m=\lfloor w/2\rfloor\). At even width the counts then stay \((m,m)\), which gives the stated fixed point. At odd width the unordered counts alternate between \((m,m+1)\) and \((m-1,m+2)\). Substituting both into \(D\) gives the displayed cycle. The two values have different numbers of ones, so its period is exactly two.
+
+The Lean entry points are \texttt{Autoproofs.BinaryKaprekar.permutation\_even} and \texttt{permutation\_odd} in \texttt{Proof.lean}. Each step of the orbit is specified there by the actual two order statistics. The auxiliary theorem \texttt{rank\_step\_iff} proves that their difference uniquely determines the update. The fixed-width integer range is \(0<x<2^w-1\).
+
+\textbf{Prior work.} Takahashi et al.~posed both parts in 2023 and reported computations for widths six through nine. Katayama's 2025 Theorem 6.2 already identifies the even-width binary fixed point. The claims established here include attraction from every valid start at every even width and the explicit globally attracting cycle at every odd width. Searches for the paper title, authors, second-largest and second-smallest rearrangements, ``binary second Kaprekar routine,'' and the fixed-point and cycle formulas located no earlier general convergence proof. Sources checked through November 28, 2026. \href{https://www.parabola.unsw.edu.au/sites/default/files/2024-02/vol59_no3_4.pdf}{Takahashi et al., §3.2} · \href{https://github.com/Shoei256/Curious-Properties-of-Iterative-Sequences-programs/blob/main/Kaprekar/base2.py}{Authors' program} · \href{https://www-math.st.tokushima-u.ac.jp/journal/2025/2025-1.pdf}{Katayama, §6}.
+\end{document}

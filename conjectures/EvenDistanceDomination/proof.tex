@@ -1,0 +1,21 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 320}\par
+{\LARGE\bfseries Total domination from equality of distance counts\par}
+\smallskip
+
+\textbf{Statement.} If the maximum number of vertices at even distance from a vertex equals the minimum transmission of a connected graph on at least two vertices, then every inclusion-minimal total dominating set has the same size.
+
+\textbf{Proof.} Let \(e(a)\) count vertices at even distance from \(a\) and \(t(b)\) sum distances from \(b\). For \(n>1\), connectedness gives \(t(b)\ge n-1\). Also \(e(a)+\deg(a)\le n\) because each neighbor lies at distance one. Thus \(t(b)\le e(a)\) forces \(t(b)=n-1\) and \(\deg(a)=1\). In particular \(b\) is universal. When \(a\ne b\), the pendant forces \(b\) into every total dominating set. If \(a=b\), the graph has two vertices and the same conclusion holds. Any total dominating set containing \(b\) contains a two-vertex total dominating subset consisting of \(b\) and one of its neighbors. Hence all inclusion-minimal total dominating sets have cardinality two.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including well total dominated, maximum even count, minimum or maximum total distance, average eccentricity. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. A \href{https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322}{July 2026 paper} treats questions 315, 317, and 322.
+\end{document}

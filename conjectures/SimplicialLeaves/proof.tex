@@ -1,0 +1,21 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 162}\par
+{\LARGE\bfseries Spanning-tree leaves and local independence\par}
+\smallskip
+
+\textbf{Statement.} For a connected graph of order at least two and minimum degree \(\delta\), let \(f\) count the vertices minimizing the independence number of their open neighborhood. Then \(f\lfloor 1/\delta\rfloor\) is at most the maximum leaf count of a spanning tree.
+
+\textbf{Proof.} If the minimum degree is at least two, the floor factor vanishes. Otherwise root a breadth-first spanning tree at a pendant \(c\). A nonroot internal vertex has a parent and a child. Their levels differ by two, so they are nonadjacent in the original graph. Therefore every vertex whose neighborhood is a clique is a leaf of the tree, including the pendant root. The pendant has local independence one. Any vertex minimizing local independence has no two nonadjacent neighbors and hence is among these leaves. This proves the frequency bound on the domain where the reciprocal of the minimum degree is defined.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including simplicial vertices, clique neighborhoods, minimum local independence, spanning-tree leaves. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}.
+\end{document}

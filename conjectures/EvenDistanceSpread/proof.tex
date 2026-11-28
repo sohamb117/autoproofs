@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 169}\par
+{\LARGE\bfseries The spread of even-distance counts\par}
+\smallskip
+
+\textbf{Statement.} Let \(e(v)\) count the vertices at even distance from \(v\), including \(v\), and \(L\) be the maximum leaf count of a spanning tree. For a connected graph on at least two vertices, \(1+\max_v e(v)-\min_v e(v)\le L\). With leaves of degree one the singleton violates this inequality.
+
+\textbf{Proof.} For each root, keep only edges between vertices of opposite distance parity. These edges contain a spanning tree, since each nonroot vertex has a neighbor one level closer to the root. For either parity class \(S\) in that tree, the sum of degrees over \(S\) is \(n-1\). If the tree has \(L\) leaves and \(n\ge2\), this sum is at least \(2|S|-L\). Write \(L_s\) for the maximum over all spanning trees. Apply \(2|S|+1\le n+L_s\) to the even class of one root and the odd class of another. Adding yields \(1+e(a)-e(b)\le L_s\). Choosing the maximizing and minimizing roots proves the nontrivial case.
+
+If the catalogue's unrestricted wording includes the one-vertex graph, the maximum and minimum even counts coincide and its only spanning tree has zero degree-one vertices. The displayed bound then reads \(1\le0\). Lean checks both statements.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including maximum and minimum even-distance counts, leaf number, bipartition, parity. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. \href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/method_v01_barbell_cluster.md}{Earlier computational search}.
+\end{document}

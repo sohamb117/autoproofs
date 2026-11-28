@@ -33,3 +33,15 @@ import Autoproofs
 #print axioms Autoproofs.BinaryKaprekar.permutation_odd
 #print axioms Autoproofs.Young39.conjecture39
 #print axioms Autoproofs.Young41.conjecture41
+
+#print axioms Autoproofs.Rule164.wolfram_number
+#print axioms Autoproofs.Rule164.fixed_from_wall
+#print axioms Autoproofs.Rule164.cutoff_correct
+#print axioms Autoproofs.Rule164.later_change_probability
+#print axioms Autoproofs.Rule164.density_error
+#print axioms Autoproofs.Rule164.density_tendsto
+#print axioms Autoproofs.Rule164.sensitivity_spike
+#print axioms Autoproofs.Rule164.sensitivity_jump
+#print axioms Autoproofs.Rule164.no_polynomial_recurrence
+#print axioms Autoproofs.Rule164.no_rational_recurrence
+#print axioms Autoproofs.Rule164.densityPolynomial_eq_probability

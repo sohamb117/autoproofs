@@ -1,0 +1,25 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, Pepper \& Waller, 2.3 (422a)}\par
+{\LARGE\bfseries Independent domination after deleting maximum-degree vertices\par}
+\smallskip
+
+\textbf{Statement.} Let \(M\) be the maximum-degree vertices and let \(i(G)\) be the minimum size of an independent dominating set. The proposed bound adds \(\lfloor 2|E(G[M])|/3\rfloor\) to \(\alpha(G-M)\). The construction below gives \(i(G)=3\) and a right-hand side of two. It also refutes the catalogue version with the factor two outside the floor.
+
+\textbf{Proof.} Take seven independent points indexed by \(\mathbb Z/7\). The seven lines are translates of \(\{0,1,3\}\). Add two disjoint 28-cliques without edges between them. In each clique make four vertices of each line label. Join a point to a clique vertex exactly when the point is absent from its line.
+
+A point has degree 32. A clique vertex has degree 31. The seven points are simultaneously all maximum-degree vertices and all vertices of degree greater than \(63/2\). Deleting them leaves two disjoint cliques, with independence number two. They themselves induce an edgeless graph, so both proposed correction terms vanish.
+
+Every independent pair extends. Two points admit another point. A point and a clique vertex admit a second point from that vertex's line. Two independent clique vertices lie on opposite sides, and their lines share a point. Taking opposite-side vertices on two distinct lines and their unique common point gives an independent dominating triple. Thus the independent domination number is exactly three. Each separately numbered conjecture would imply \(3\le2\). Both placements of the floor in the paper and in the catalogue yield zero here.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including independent domination, deletion of maximum or large degree vertices, Fano plane, conjectures 2.3 and 2.7. \href{https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf}{DeLaViña, Pepper and Waller (2011)} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. \href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/transcription_audit.md}{Transcription audit}. \href{https://www.researchgate.net/publication/413834650_A_Common_Counterexample_Family_for_Two_Graffitipc_Bounds_on_Independent_Domination}{Gebendorfer (2026)} treats the distinct statements 420b and 420c.
+\end{document}

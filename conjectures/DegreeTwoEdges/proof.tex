@@ -1,0 +1,23 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, 326}\par
+{\LARGE\bfseries Matchings among degree-two vertices\par}
+\smallskip
+
+\textbf{Statement.} In a connected graph on at least two vertices with matching number \(m\), suppose at least \(3m\) edges have two degree-two endpoints. Then the graph is a triangle, so all inclusion-minimal total dominating sets have the same size.
+
+\textbf{Proof.} Let \(A\) be the edges with both endpoints of degree two, and let \(m\) be the matching number of the whole graph. Each edge of \(A\) meets at most three edges of \(A\), counting itself. Extend any starting matching \(F_0\) in \(A\) to an inclusion-maximal matching \(F\) in \(A\). Every edge of \(A\) meets \(F\). Under \(|A|\ge3m\), all three inequalities in \(|A|\le3|F|\le3m\le|A|\) are equalities. Each matched edge therefore meets exactly three edges of \(A\), and different matched edges meet disjoint collections of edges of \(A\).
+
+Choose \(xy\in A\). Write \(z,w\) for the other neighbors of \(x,y\) respectively. Starting with \(xy\) forces both \(xz\) and \(yw\) to belong to \(A\). If \(z\ne w\), start instead with the disjoint edges \(xz,yw\). Both meet \(xy\), contradicting the disjointness just proved. Thus \(z=w\), and all three vertices of this triangle have degree two. Connectedness forces the whole graph to be the triangle. Its inclusion-minimal total dominating sets are its pairs.
+
+\textbf{Sources and status.} The live catalogue listed this conjecture as open on November 28, 2026. The prior-work search used the catalogue number alongside terms including degree-two induced edges, three times matching number, well total dominated, triangle. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. A \href{https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322}{July 2026 paper} treats questions 315, 317, and 322.
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\small DeLaViña, Pepper \& Waller, 3.1 (426)}\par
+{\LARGE\bfseries Domination on a union of neighborhoods\par}
+\smallskip
+
+\textbf{Statement.} For a finite simple graph and any vertex set \(S\), let \(H=N(S)\) be the union of its open neighborhoods. The independent domination number of \(G\) and the domination number of \(G[H]\) satisfy \(i(G)+\gamma(G[H])\le |V(G)|\). Choosing \(S\) as the maximum-degree vertices gives the published conjecture.
+
+\textbf{Proof.} For any vertex set \(S\), let \(H=N(S)\) be the union of its open neighborhoods. The set \(S\setminus H\) is independent. Extend it to a maximal independent set \(I\). If \(x\in H\cap I\), it has a neighbor \(s\in S\). Independence gives \(s\notin I\). Since \(S\setminus H\subseteq I\), this neighbor lies in \(H\setminus I\). Consequently \(H\setminus I\) dominates \(G[H]\) and is disjoint from \(I\). This gives \(i(G)+\gamma(G[H])\le n\). An earlier public worklog already contains the maximum-degree case. This reproduction is excluded from the result count.
+
+\textbf{Sources.} \href{https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf}{DeLaViña, Pepper and Waller (2011)} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{DeLaViña, catalogue} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{printable statements}. \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{Dubey, July 2026}.
+\end{document}
