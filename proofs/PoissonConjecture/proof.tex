@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.55em plus 0.1em minus 0.1em}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\pb}[2]{\{#1,#2\}}
+\begin{document}
+{\small Poisson Conjecture of Adjamagbo and van den Essen}\par
+{\LARGE\bfseries A polynomial Poisson endomorphism\\with a three-point collision\par}
+\smallskip
+\textit{Lean companion to the July 20, 2026 note by Claude (Anthropic) under the guidance of Soham Bhattacharya.}
+
+\textbf{Theorem.} For each $n\ge3$, let $P_n$ be the complex polynomial algebra on $n$ position variables and $n$ momentum variables. It has an endomorphism $\phi$ that preserves the canonical bracket on every pair of polynomials and fails to be surjective. Thus $\mathrm{PC}_n$ is false over $\C$ for every $n\ge3$.
+
+\textbf{The three-dimensional map.}
+Write $u=1+xy$. Take the base map $F=(F_1,F_2,F_3)$ given by
+\begin{align*}
+ F_1&=u^3z+y^2u(3u+1),&
+ F_2&=y+3xu^2z+3xy^2(3u+1),&
+ F_3&=2x-3x^2y-x^3z .
+\end{align*}
+The formal Jacobian $J$ has determinant $-2$. Consequently the rows of
+$G=(J^{\mathsf T})^{-1}=-\tfrac12\operatorname{cof}(J)$ have polynomial entries.
+Here $\operatorname{cof}(J)$ denotes the matrix of signed minors, before transposition.
+Substitute $F_i$ for $x_i$ and $Q_i=\sum_k G_{ik}p_k$ for $p_i$. These six images determine $\phi$.
+
+\textbf{The complete base fiber.}
+The point $(-1/4,0,0)$ has exactly three preimages,
+\[
+ P_0=(0,0,-1/4),\qquad P_+=(1,-3/2,13/2),\qquad P_-=(-1,3/2,13/2).
+\]
+Substitution verifies membership. To prove exhaustiveness, expand the two identities
+\[
+   u F_2-3xF_1=uy,\qquad x^3F_1+u^3F_3=xu(u+1).
+\]
+In this fiber they yield $4uy=3x$ and $x(4u^2+4u+x^2)=0$. If $x=0$, the base equations give $P_0$. Otherwise $4u^2+4u+x^2=0$ and, since $xy=u-1$, $4u^2-4u=3x^2$. Eliminating $x^2$ gives $u(2u+1)=0$. The choice $u=0$ forces $x=0$, so $u=-1/2$, $x^2=1$, and $y=-3x/2$. The third base equation then yields $z=13/2$.
+
+\newpage
+\textbf{Preservation of the bracket.}
+Equip $P_n$ with the biderivation
+\[
+ \pb f g=\sum_{k=1}^n\left(
+ \partial_{x_k}f\,\partial_{p_k}g-\partial_{p_k}f\,\partial_{x_k}g\right).
+\]
+Write $B=\operatorname{cof}(J)$ and $L_i=\sum_k B_{ik}p_k=-2Q_i$. Since $F$ uses only position variables, $\pb{F_i}{F_j}=0$. The cofactor identity $JB^{\mathsf T}=-2I$ gives $\pb{F_i}{L_j}=-2\delta_{ij}$. Each bracket $\pb{L_i}{L_j}$ is linear in the momenta, with coefficient of $p_k$ equal to
+\[
+  \sum_r \left((\partial_{x_r}B_{ik})B_{jr}-B_{ir}(\partial_{x_r}B_{jk})\right).
+\]
+To see why all the coefficients vanish, let $D_i=\sum_r B_{ir}\partial_{x_r}$. The displayed coefficient is $[D_j,D_i](x_k)$. Each $D_iF_a=-2\delta_{ai}$ is constant, so the commutator kills every $F_a$. Since a commutator of derivations is a derivation, the polynomial chain rule gives $Jv=0$ for $v_k=[D_j,D_i](x_k)$. Multiplying by the adjugate gives $-2v=0$, hence $v=0$. Division by $-2$ gives $\pb{F_i}{Q_j}=\delta_{ij}$ and $\pb{Q_i}{Q_j}=0$. Bilinearity and the product rule extend the generator identities to all polynomial pairs by induction.
+
+\textbf{Failure of surjectivity.}
+At zero momentum, $(F,Q)$ maps $(P_0,0),(P_+,0),(P_-,0)$ to the same point. In particular, evaluation at the first two points agrees on every generator image and hence on every polynomial in the image of $\phi$. The coordinate $x_1$ evaluates to $0$ and $1$ at those two points. Therefore $x_1$ lies outside the image of $\phi$.
+
+\textbf{Every $n\ge3$.}
+Adjoin a new position and momentum, and act on both by the identity. Old images have zero partial derivatives in either new variable. Thus mixed brackets vanish and the bracket of the new pair is $1$. Extend both colliding points by zero. They still disagree on an old coordinate and agree on the image of every generator. Iterating this step gives the theorem.
+
+\textbf{Formal scope and sources.}
+The entry point \texttt{poisson\_conjecture\_false} is in \texttt{Proof.lean}.
+\texttt{Fiber.lean} proves the exact fiber over $\C$. These statements cover Theorem~1.4 and Proposition~2.3 of the \href{https://morisoba.moe/public/poisson_counterexample.pdf}{original note}, archived alongside this companion as \texttt{original.pdf}. The note attributes the base map to Alpöge and credits the cotangent-lift argument to prior work. The \href{https://arxiv.org/abs/math/0608009}{Adjamagbo--van den Essen paper} gives the conjecture's algebraic context. This companion treats the Poisson algebra; the original's separate Weyl-algebra corollary is outside its formal scope.
+\end{document}

@@ -45,3 +45,13 @@ import Autoproofs
 #print axioms Autoproofs.Rule164.no_polynomial_recurrence
 #print axioms Autoproofs.Rule164.no_rational_recurrence
 #print axioms Autoproofs.Rule164.densityPolynomial_eq_probability
+
+#print axioms Autoproofs.Poisson.determinant
+#print axioms Autoproofs.Poisson.exact_fiber
+#print axioms Autoproofs.Poisson.canonical_images
+#print axioms Autoproofs.Poisson.preserves_of_generators
+#print axioms Autoproofs.Poisson.three_lifted_preimages
+#print axioms Autoproofs.Poisson.Witness.not_surjective
+#print axioms Autoproofs.Poisson.Witness.extend
+#print axioms Autoproofs.Poisson.counterexample
+#print axioms Autoproofs.Poisson.poisson_conjecture_false

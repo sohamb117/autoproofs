@@ -15,3 +15,4 @@ import proofs.MaximumDegreeDeletion.Proof
 import proofs.LargeDegreeDeletion.Proof
 import proofs.FourCliqueFrequency.Proof
 import proofs.NeighborhoodDomination.Proof
+import proofs.PoissonConjecture.Proof
