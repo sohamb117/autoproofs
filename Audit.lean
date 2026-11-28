@@ -1,0 +1,35 @@
+import Autoproofs
+
+#print axioms Autoproofs.Leaves.conjecture_157
+#print axioms Autoproofs.Leaves.root_strict
+#print axioms Autoproofs.Sharpness.example_counts
+#print axioms Autoproofs.DoubleFork.conjecture_138_false
+#print axioms Autoproofs.DoubleFork.witness_tree
+#print axioms Autoproofs.DoubleFork.longest_path
+#print axioms Autoproofs.DoubleFork.metric
+#print axioms Autoproofs.DoubleFork.square_is_square
+#print axioms Autoproofs.DoubleFork.minSquareDistance
+#print axioms Autoproofs.ComplementLeaves.conjecture_161
+#print axioms Autoproofs.Simplicial.conjecture_162
+#print axioms Autoproofs.EvenLeaves.conjecture_169_nontrivial
+#print axioms Autoproofs.EvenLeaves.singleton_exception
+#print axioms Autoproofs.Transmission.conjecture_310
+#print axioms Autoproofs.Parity.conjecture_320
+#print axioms Autoproofs.Eccentricity.conjecture_321
+#print axioms Autoproofs.DegreeTwo.triangle_forced
+#print axioms Autoproofs.DegreeTwo.conjecture_326
+#print axioms Autoproofs.UniversalJoin.conjecture_328_false
+#print axioms Autoproofs.Fano.connectedWitness
+#print axioms Autoproofs.Fano.simple
+#print axioms Autoproofs.Fano.connected
+#print axioms Autoproofs.Fano.conjecture_2_3_false
+#print axioms Autoproofs.Fano.conjecture_2_7_false
+#print axioms Autoproofs.Fano.catalogue_422a_false
+#print axioms Autoproofs.Fano.catalogue_422c_false
+#print axioms Autoproofs.Neighborhood.conjecture_3_1
+
+#print axioms Autoproofs.BinaryKaprekar.rank_step_iff
+#print axioms Autoproofs.BinaryKaprekar.permutation_even
+#print axioms Autoproofs.BinaryKaprekar.permutation_odd
+#print axioms Autoproofs.Young39.conjecture39
+#print axioms Autoproofs.Young41.conjecture41

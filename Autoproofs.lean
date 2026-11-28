@@ -1,0 +1,16 @@
+import Autoproofs.Leaves
+import Autoproofs.Sharpness
+import Autoproofs.FanoWitness
+import Autoproofs.Neighborhood
+import Autoproofs.UniversalJoin
+import Autoproofs.DoubleFork
+import Autoproofs.Parity
+import Autoproofs.EvenLeaves
+import Autoproofs.Transmission
+import Autoproofs.Simplicial
+import Autoproofs.ComplementLeaves
+import Autoproofs.DegreeTwo
+import Autoproofs.Eccentricity
+import Autoproofs.KaprekarRanks
+import Autoproofs.Young39
+import Autoproofs.Young41
