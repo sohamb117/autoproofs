@@ -1,30 +1,31 @@
 # autoproofs
 
-Lean-verified proofs and counterexamples. Add each result as one row here and one descriptively named folder under `conjectures/`. Keep its Lean proof, LaTeX source, PDF, and supporting files together.
+One row per conjecture. Each folder in [proofs/](proofs/) contains the Lean proof, LaTeX source, compiled PDF, and any supporting files.
 
-| Problem | Source | Result | Proof |
+| Conjecture | Status | Result | Files |
 |---|---|---|---|
-| [Rule 164 on random input](conjectures/Rule164) | Fukś & Gómez Soto, §8 | Geometric fixation bound and no uniform linear density recurrence | [Lean](conjectures/Rule164/Proof.lean) · [TeX](conjectures/Rule164/proof.tex) · [PDF](conjectures/Rule164/proof.pdf) |
-| [The binary second Kaprekar routine](conjectures/BinaryKaprekar) | Takahashi et al., Conjecture 8 | Proved for all widths at least six | [Lean](conjectures/BinaryKaprekar/Proof.lean) · [TeX](conjectures/BinaryKaprekar/proof.tex) · [PDF](conjectures/BinaryKaprekar/proof.pdf) |
-| [Reverse multiples with quadratic bases](conjectures/YoungGraph39) | Kendrick, Conjecture 39 | Proved for every n ≥ 3 | [Lean](conjectures/YoungGraph39/Proof.lean) · [TeX](conjectures/YoungGraph39/proof.tex) · [PDF](conjectures/YoungGraph39/proof.pdf) |
-| [Reverse multiples with linear bases](conjectures/YoungGraph41) | Kendrick, Conjecture 41 | Proved for every n ≥ 2 | [Lean](conjectures/YoungGraph41/Proof.lean) · [TeX](conjectures/YoungGraph41/proof.tex) · [PDF](conjectures/YoungGraph41/proof.pdf) |
-| [Leaves on an outer distance layer](conjectures/SpanningTreeLeaves) | DeLaViña, 157 | Proved with a sharp integer bound | [Lean](conjectures/SpanningTreeLeaves/Proof.lean) · [TeX](conjectures/SpanningTreeLeaves/proof.tex) · [PDF](conjectures/SpanningTreeLeaves/proof.pdf) |
-| [An induced-path bound for graph squares](conjectures/DoubleForkTree) | DeLaViña, 138 | Refuted by a 19-vertex tree | [Lean](conjectures/DoubleForkTree/Proof.lean) · [TeX](conjectures/DoubleForkTree/proof.tex) · [PDF](conjectures/DoubleForkTree/proof.pdf) |
-| [Local independence in the complement](conjectures/ComplementIndependence) | DeLaViña, 161 | Proved | [Lean](conjectures/ComplementIndependence/Proof.lean) · [TeX](conjectures/ComplementIndependence/proof.tex) · [PDF](conjectures/ComplementIndependence/proof.pdf) |
-| [Spanning-tree leaves and local independence](conjectures/SimplicialLeaves) | DeLaViña, 162 | Proved | [Lean](conjectures/SimplicialLeaves/Proof.lean) · [TeX](conjectures/SimplicialLeaves/proof.tex) · [PDF](conjectures/SimplicialLeaves/proof.pdf) |
-| [The spread of even-distance counts](conjectures/EvenDistanceSpread) | DeLaViña, 169 | Proved for order ≥ 2. The singleton is a counterexample | [Lean](conjectures/EvenDistanceSpread/Proof.lean) · [TeX](conjectures/EvenDistanceSpread/proof.tex) · [PDF](conjectures/EvenDistanceSpread/proof.pdf) |
-| [Total domination from distance sums](conjectures/TransmissionDomination) | DeLaViña, 310 | Proved at every root | [Lean](conjectures/TransmissionDomination/Proof.lean) · [TeX](conjectures/TransmissionDomination/proof.tex) · [PDF](conjectures/TransmissionDomination/proof.pdf) |
-| [Total domination from equality of distance counts](conjectures/EvenDistanceDomination) | DeLaViña, 320 | Proved | [Lean](conjectures/EvenDistanceDomination/Proof.lean) · [TeX](conjectures/EvenDistanceDomination/proof.tex) · [PDF](conjectures/EvenDistanceDomination/proof.pdf) |
-| [Total domination from average eccentricity](conjectures/EccentricityDomination) | DeLaViña, 321 | Proved by reduction to at most six vertices | [Lean](conjectures/EccentricityDomination/Proof.lean) · [TeX](conjectures/EccentricityDomination/proof.tex) · [PDF](conjectures/EccentricityDomination/proof.pdf) |
-| [Matchings among degree-two vertices](conjectures/DegreeTwoEdges) | DeLaViña, 326 | Proved. The hypotheses force a triangle | [Lean](conjectures/DegreeTwoEdges/Proof.lean) · [TeX](conjectures/DegreeTwoEdges/proof.tex) · [PDF](conjectures/DegreeTwoEdges/proof.pdf) |
-| [Independent domination after deleting maximum-degree vertices](conjectures/MaximumDegreeDeletion) | DeLaViña, Pepper & Waller, 2.3 (422a) | Refuted by a 63-vertex graph | [Lean](conjectures/MaximumDegreeDeletion/Proof.lean) · [TeX](conjectures/MaximumDegreeDeletion/proof.tex) · [PDF](conjectures/MaximumDegreeDeletion/proof.pdf) |
-| [Independent domination after deleting high-degree vertices](conjectures/LargeDegreeDeletion) | DeLaViña, Pepper & Waller, 2.7 (422c) | Refuted by the same 63-vertex graph | [Lean](conjectures/LargeDegreeDeletion/Proof.lean) · [TeX](conjectures/LargeDegreeDeletion/proof.tex) · [PDF](conjectures/LargeDegreeDeletion/proof.pdf) |
-| [Four-clique frequencies and total domination](conjectures/FourCliqueFrequency) | DeLaViña, 328 | Previously refuted by Ryan Halper. Alternative witness | [Lean](conjectures/FourCliqueFrequency/Proof.lean) · [TeX](conjectures/FourCliqueFrequency/proof.tex) · [PDF](conjectures/FourCliqueFrequency/proof.pdf) |
-| [Domination on a union of neighborhoods](conjectures/NeighborhoodDomination) | DeLaViña, Pepper & Waller, 3.1 (426) | Previously proved by Siddhant Dubey. Generalization | [Lean](conjectures/NeighborhoodDomination/Proof.lean) · [TeX](conjectures/NeighborhoodDomination/proof.tex) · [PDF](conjectures/NeighborhoodDomination/proof.pdf) |
+| [Rule 164 on random input](proofs/Rule164)<br>Fukś & Gómez Soto, §8 | Case proved | The probability of a later cell change decays geometrically. No finite-order linear density recurrence with coefficients rational in the initial bias works for every bias. | [PDF](proofs/Rule164/proof.pdf) · [LaTeX](proofs/Rule164/proof.tex) · [Lean](proofs/Rule164/Proof.lean) |
+| [The binary second Kaprekar routine](proofs/BinaryKaprekar)<br>Takahashi et al., Conjecture 8 | Proved | Global attraction to the prescribed fixed point or two-cycle for every nonconstant binary input of width ≥ 6. | [PDF](proofs/BinaryKaprekar/proof.pdf) · [LaTeX](proofs/BinaryKaprekar/proof.tex) · [Lean](proofs/BinaryKaprekar/Proof.lean) |
+| [Reverse multiples with quadratic bases](proofs/YoungGraph39)<br>Kendrick, Conjecture 39 | Proved | Isomorphic to the nine-vertex Young graph Y(8, 5) for every n ≥ 3. | [PDF](proofs/YoungGraph39/proof.pdf) · [LaTeX](proofs/YoungGraph39/proof.tex) · [Lean](proofs/YoungGraph39/Proof.lean) |
+| [Reverse multiples with linear bases](proofs/YoungGraph41)<br>Kendrick, Conjecture 41 | Proved | Isomorphic to the eleven-vertex Young graph Y(36, 10) for every n ≥ 2. | [PDF](proofs/YoungGraph41/proof.pdf) · [LaTeX](proofs/YoungGraph41/proof.tex) · [Lean](proofs/YoungGraph41/Proof.lean) |
+| [Leaves on an outer distance layer](proofs/SpanningTreeLeaves)<br>DeLaViña, 157 | Proved | A breadth-first tree gives the leaf bound for every root, with a family attaining the integer bound. | [PDF](proofs/SpanningTreeLeaves/proof.pdf) · [LaTeX](proofs/SpanningTreeLeaves/proof.tex) · [Lean](proofs/SpanningTreeLeaves/Proof.lean) |
+| [An induced-path bound for graph squares](proofs/DoubleForkTree)<br>DeLaViña, 138 | Refuted | A 19-vertex tree has longest induced path of order 17. The conjecture requires at least 18. | [PDF](proofs/DoubleForkTree/proof.pdf) · [LaTeX](proofs/DoubleForkTree/proof.tex) · [Lean](proofs/DoubleForkTree/Proof.lean) |
+| [Local independence in the complement](proofs/ComplementIndependence)<br>DeLaViña, 161 | Proved | The maximum spanning-tree leaf count bounds local independence in the complement. | [PDF](proofs/ComplementIndependence/proof.pdf) · [LaTeX](proofs/ComplementIndependence/proof.tex) · [Lean](proofs/ComplementIndependence/Proof.lean) |
+| [Spanning-tree leaves and local independence](proofs/SimplicialLeaves)<br>DeLaViña, 162 | Proved | In a connected graph with a pendant, one spanning tree has every simplicial vertex as a leaf. | [PDF](proofs/SimplicialLeaves/proof.pdf) · [LaTeX](proofs/SimplicialLeaves/proof.tex) · [Lean](proofs/SimplicialLeaves/Proof.lean) |
+| [The spread of even-distance counts](proofs/EvenDistanceSpread)<br>DeLaViña, 169 | Refuted as stated | The singleton is a counterexample with degree-one leaves. The bound holds for every connected graph of order ≥ 2. | [PDF](proofs/EvenDistanceSpread/proof.pdf) · [LaTeX](proofs/EvenDistanceSpread/proof.tex) · [Lean](proofs/EvenDistanceSpread/Proof.lean) |
+| [Total domination from distance sums](proofs/TransmissionDomination)<br>DeLaViña, 310 | Proved | The total-domination bound holds at every root. | [PDF](proofs/TransmissionDomination/proof.pdf) · [LaTeX](proofs/TransmissionDomination/proof.tex) · [Lean](proofs/TransmissionDomination/Proof.lean) |
+| [Total domination from equality of distance counts](proofs/EvenDistanceDomination)<br>DeLaViña, 320 | Proved | Equality of the two distance statistics forces every minimal total dominating set to have size two. | [PDF](proofs/EvenDistanceDomination/proof.pdf) · [LaTeX](proofs/EvenDistanceDomination/proof.tex) · [Lean](proofs/EvenDistanceDomination/Proof.lean) |
+| [Total domination from average eccentricity](proofs/EccentricityDomination)<br>DeLaViña, 321 | Proved | The hypotheses force order ≤ 6. A finite certificate handles the remaining graphs. | [PDF](proofs/EccentricityDomination/proof.pdf) · [LaTeX](proofs/EccentricityDomination/proof.tex) · [Lean](proofs/EccentricityDomination/Proof.lean) |
+| [Matchings among degree-two vertices](proofs/DegreeTwoEdges)<br>DeLaViña, 326 | Proved | The matching bound forces the graph to be a triangle. | [PDF](proofs/DegreeTwoEdges/proof.pdf) · [LaTeX](proofs/DegreeTwoEdges/proof.tex) · [Lean](proofs/DegreeTwoEdges/Proof.lean) |
+| [Independent domination after deleting maximum-degree vertices](proofs/MaximumDegreeDeletion)<br>DeLaViña, Pepper & Waller, 2.3 (422a) | Refuted | A 63-vertex Fano-plane construction gives independent domination number 3 against a proposed bound of 2. | [PDF](proofs/MaximumDegreeDeletion/proof.pdf) · [LaTeX](proofs/MaximumDegreeDeletion/proof.tex) · [Lean](proofs/MaximumDegreeDeletion/Proof.lean) |
+| [Independent domination after deleting high-degree vertices](proofs/LargeDegreeDeletion)<br>DeLaViña, Pepper & Waller, 2.7 (422c) | Refuted | The same 63-vertex construction violates the high-degree deletion bound. | [PDF](proofs/LargeDegreeDeletion/proof.pdf) · [LaTeX](proofs/LargeDegreeDeletion/proof.tex) · [Lean](proofs/LargeDegreeDeletion/Proof.lean) |
+| [Four-clique frequencies and total domination](proofs/FourCliqueFrequency)<br>DeLaViña, 328 | Previously refuted | Ryan Halper gave an earlier counterexample. This proof checks a different witness. | [PDF](proofs/FourCliqueFrequency/proof.pdf) · [LaTeX](proofs/FourCliqueFrequency/proof.tex) · [Lean](proofs/FourCliqueFrequency/Proof.lean) |
+| [Domination on a union of neighborhoods](proofs/NeighborhoodDomination)<br>DeLaViña, Pepper & Waller, 3.1 (426) | Previously proved | Siddhant Dubey proved the stated case. This proof extends it to every vertex set. | [PDF](proofs/NeighborhoodDomination/proof.pdf) · [LaTeX](proofs/NeighborhoodDomination/proof.tex) · [Lean](proofs/NeighborhoodDomination/Proof.lean) |
 
-The five medium selections are 161, 162, 169, 310, and 320. The five higher-difficulty selections are 138, 321, 326, 422a, and 422c. The last two share a counterexample. These are project difficulty assessments. Each write-up cites the original question and relevant prior work.
+The five medium selections are 161, 162, 169, 310, and 320. The five higher-difficulty selections are 138, 321, 326, 422a, and 422c. These are project difficulty estimates.
 
-## Verify
+<details>
+<summary>Reproduce the proofs</summary>
 
 With the pinned Lean toolchain installed, run
 
@@ -34,4 +35,6 @@ lake build
 lake env lean Audit.lean
 ```
 
-To rebuild a paper, run `latexmk -pdf proof.tex` in its folder. The optional `generate_atlas.py` in `conjectures/EccentricityDomination/` regenerates the finite graph certificates.
+Run `latexmk -pdf proof.tex` inside a conjecture folder to rebuild its PDF. The [finite graph certificate generator](proofs/EccentricityDomination/generate_atlas.py) reproduces the certificates for conjecture 321.
+
+</details>

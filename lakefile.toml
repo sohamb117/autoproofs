@@ -6,7 +6,7 @@ defaultTargets = ["Autoproofs"]
 name = "Autoproofs"
 
 [[lean_lib]]
-name = "conjectures"
+name = "proofs"
 
 [[require]]
 name = "mathlib"
