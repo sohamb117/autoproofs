@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\pagestyle{empty}
+\begin{document}
+{\small AUTOPROOFS / RESEARCH NOTES}\par
+{\LARGE\bfseries A tree criterion for Antihydra halting}\par\medskip
+Start at height $h_0=8$ with zero credit. At step $j$, set $h_{j+1}=\lfloor3h_j/2\rfloor$. An even height adds two units of credit and an odd height subtracts one. The machine halts at the first negative credit.
+
+\paragraph{Encoding.} Set $b_j=1$ for an even height and $b_j=0$ otherwise. Writing $y_j=h_j-1$ gives $2y_{j+1}=3y_j+b_j$ and $y_0=7$. Iteration gives a test for a proposed length-$N$ word:
+\[
+  2^N\ \bigm|\ 7\cdot 3^N+
+  \sum_{j=0}^{N-1} b_j\,2^j3^{N-1-j}.
+\]
+This divisibility is equivalent to the word agreeing with the first $N$ parity bits of the seed. Reducing the numerator of the final word modulo $2^k$ recovers the corresponding condition on each prefix, since the remaining power of three is odd.
+
+\paragraph{First halting time.} Interpret $1$ as an internal node with three children and $0$ as a leaf, in preorder. There is initially one unfilled node. An internal node increases the unfilled count by two and a leaf decreases it by one. Thus the count equals one plus the machine's credit, and the first negative credit corresponds to filling the last node. Seed 8 halts exactly when there exists a finite full ternary tree whose preorder word satisfies the divisibility test.
+
+\paragraph{What remains.} Finding such a tree would give a finite halting witness. Proving that every finite full ternary tree fails the test would prove nonhalting. The equivalence settles neither alternative.
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\pagestyle{empty}
+\begin{document}
+{\small AUTOPROOFS / RESEARCH NOTES}\par
+{\LARGE\bfseries Local reductions for exact matrix multiplication}\par\medskip
+A bilinear formula for multiplying two $3\times3$ matrices is a sum of simple tensors. Each summand uses one scalar multiplication. The open question is whether 22 products suffice over $\mathbb Q$. This investigation examines replacement of terms in the 62,029 published 23-product formulas in Perminov's corpus (arXiv:2611.31155).
+
+\paragraph{Six products.} The completed search recorded all $62{,}029\binom{23}{6}=6{,}261{,}641{,}463$ six-term subsums. Each requires six simple tensors over $\mathbb C$. Consequently any 22-product rational formula can share at most 16 complete summands with any listed formula. Sharing 17 would leave five new summands equal to a six-term subsum.
+
+\paragraph{The difficult cases.} Polynomial tests excluded complex border rank at most five for $6{,}261{,}608{,}925$ subsums. The other $32{,}538$ required an exact-rank argument. In a five-dimensional slice space $M(x)$, a certificate expresses the square of a nonzero linear form $L(x)$ as a linear combination of $2\times2$ minors of $M(x)$. Every rank-one matrix in that space satisfies $L(x)=0$. Five such matrices cannot span the slice space, since their span lies in a proper hyperplane. This argument establishes an exact-rank lower bound for these cases.
+
+\paragraph{Seven products.} From the $32{,}538$ exceptional six-term sets, extend by one unused term of the same formula. Retain the resulting sets whose factor vectors span at most five dimensions in each of the three factors and remove duplicates within a formula. All 7,779 selected seven-term subsums had exact complex rank seven. The unrestricted seven-term search is open.
+
+\paragraph{Verification record.} The original computation used a compiled Lean checker for the corpus and kernel proofs for the algebraic obstructions. The five-term replay also discharged all 382 residual cases. The counts above record those completed runs. The accompanying Lean source states the portion of the argument preserved in this checkpoint.
+\end{document}

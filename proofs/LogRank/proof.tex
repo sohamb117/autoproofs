@@ -1,0 +1,19 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\pagestyle{empty}
+\begin{document}
+{\small AUTOPROOFS / RESEARCH NOTES}\par
+{\LARGE\bfseries Boolean row sets and rank loss modulo three}\par\medskip
+Let $R$ be a set of rows of the Boolean cube $\{0,1\}^r$ whose real linear span is $\mathbb R^r$. We ask when a nonzero linear functional over $\mathbb F_3$ can vanish on every row. This is a question about change of field for Boolean matrices arising in the investigation of the log-rank conjecture.
+
+\paragraph{One relation.} If $|R|>(11/32)2^r$, the rows span $\mathbb F_3^r$. The constant is sharp. In dimension five take the zero row and all ten rows of Hamming weight three. The coordinate sum of every row vanishes modulo three, while these rows span $\mathbb R^5$.
+
+\paragraph{Two independent relations.} If two independent ternary functionals vanish on $R$, then $|R|\le 2^r/8$. Their pencil has four projective members. Each corresponding hyperplane contains at most $(11/32)2^r$ Boolean vertices because its Boolean intersection contains $R$ and hence spans over the reals. A vertex in the common kernel lies in all four hyperplanes, and every other vertex lies in exactly one. Writing $d$ for the density of the full common kernel on the cube gives $1+3d\le4(11/32)$.
+
+In dimension seven the two normals $(1,0,0,1,1,-1,-1)$ and $(0,1,1,1,1,1,1)$ attain $1/8$. Their common kernel contains 16 Boolean rows, including seven that form a real basis.
+
+\paragraph{The next density.} For the \emph{complete} intersection of two independent kernels with the cube, subject to full real span, the largest density strictly below $1/8$ is $31/256$. The equality witness in dimension nine has 62 of the 512 possible rows. The qualifier matters because an arbitrary row subset can omit points of the common kernel. The general log-rank conjecture asks for a communication bound on all Boolean matrices and remains open in this investigation.
+\end{document}
