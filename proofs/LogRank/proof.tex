@@ -16,4 +16,9 @@ Let $R$ be a set of rows of the Boolean cube $\{0,1\}^r$ whose real linear span 
 In dimension seven the two normals $(1,0,0,1,1,-1,-1)$ and $(0,1,1,1,1,1,1)$ attain $1/8$. Their common kernel contains 16 Boolean rows, including seven that form a real basis.
 
 \paragraph{The next density.} For the \emph{complete} intersection of two independent kernels with the cube, subject to full real span, the largest density strictly below $1/8$ is $31/256$. The equality witness in dimension nine has 62 of the 512 possible rows. The qualifier matters because an arbitrary row subset can omit points of the common kernel. The general log-rank conjecture asks for a communication bound on all Boolean matrices and remains open in this investigation.
+\paragraph{A reduction for communication protocols.} Every finite Boolean matrix $M$ of real rank $r$ occurs as a submatrix of a Boolean matrix $N$ whose rank is the same over every field. Writing $s$ for this common rank, the construction gives
+\[
+s\le 4r\bigl(\lfloor \log_2(r+7)\rfloor+1\bigr).
+\]
+The completion has an $s\times s$ minor of determinant one. Restricting a deterministic protocol for $N$ to the original rows and columns preserves the depth of its protocol tree. Consequently $D(M)\le D(N)$, where $D$ denotes optimal deterministic communication cost. A polylogarithmic bound for the field-independent subclass would therefore prove the full log-rank conjecture. The construction supplies the reduction; the required protocol on that subclass is open.
 \end{document}

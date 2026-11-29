@@ -19,3 +19,6 @@ import proofs.PoissonConjecture.Proof
 import proofs.MatrixMultiplicationRank.Proof
 import proofs.Antihydra.Proof
 import proofs.LogRank.Proof
+import proofs.Antihydra.Modulus
+import proofs.MatrixMultiplicationRank.ExchangeProduct
+import proofs.LogRank.UniversalCompletion

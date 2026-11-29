@@ -35,3 +35,9 @@ The available recovered Lean files contain the previously checked general algebr
 | Six-term square witness ledger | `d33970431f34be24a2d95f543b6006a4d51711803278e330b287f5b55453c596` |
 | Seven-term index | `4a8c472361473ec6c638f7a29ee31a1b6ba9772baac36ee749c8419c60c21be4` |
 | Seven-term witness ledger | `daebe2227905eff847a402d05d3c033ad54882d8578a74b89cc9d7d8c9dcf853` |
+
+## Rational exchange and plane search
+
+For zero-based scheme 3060, `exchange3060.py` replaces terms 2, 11, 15, 21, and 22 and checks all 729 tensor coordinates over the rationals. Run `python3 exchange3060.py all_schemes.txt /tmp/ExchangeProduct.lean` with the corpus text identified above. The regenerated Lean source has SHA-256 `88ab661a6c834afeefcfd139d0f3b2ccf769d64b22204b199d9931bf3742c098`. The file `ExchangeProduct.lean` verifies the nine output identities after clearing denominators.
+
+A separate finite-field screen groups terms by input factors lying in a common plane and looks for output dependencies within the resulting components. To repeat it, compile `pencil_components.cpp` with `c++ -O3 -std=c++17` and pass the corpus text path as the argument. Across the 62,029 tested schemes, the program reported 47 components of size five, ten of size six, and zero candidates for this move modulo 1009.
