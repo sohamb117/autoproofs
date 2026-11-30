@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Two adjacent moduli determine the seed trace}\par
+\medskip
+Write $h_0=8$, $h_{i+1}=\lfloor3h_i/2\rfloor$, $y_i=h_i-1$ and
+$b_i=y_i\bmod 2$. Then $2y_{i+1}=3y_i+b_i$, and
+$E(N)=\sum_{i<N}b_i$ counts even heights. Nonhalting requires
+$3E(N)\ge N$ for every $N$. This note gives an exact modular criterion
+for this count and an exponential estimate for translates of a numerical
+interval. Whether the particular seed meets the count for every prefix remains open.
+
+\sect{Recovering the whole prefix}
+For a binary word $w$ of length $n=2d+2$, set
+\[
+ Q_D=3^D-2^D,\qquad c^D_j=w_j+w_{D+j},\qquad
+ R_D(w)=\sum_{j=0}^{D-1} 2^j3^{D-1-j}c^D_j\pmod{Q_D}
+ \quad(D=d,d+1).
+\]
+The earlier note \emph{Counting even heights from the endpoints of a block}
+proves that each residue has exactly one ternary profile with a zero digit.
+For a seed trace starting at $s$, its residue is
+$R_D=2^D(y_{s+2D}-y_s)\bmod Q_D$. Its normalized profile is
+$c^D-\min c^D$.
+
+\textbf{Theorem.} For every $d\ge3$, the two residues
+$(R_d,R_{d+1})$ of the seed-8 prefix determine all $2d+2$ bits, among all
+binary words. At $d=2$ the words $111011$ and $001010$ both give $(3,10)$.
+
+To prove this, take two words with equal residues and write
+$\delta_j=w_j-v_j$. Their two profiles differ by constants $m$ and $p$,
+so $\delta_i+\delta_{d+i}=m$ for $i<d$ and
+$\delta_i+\delta_{d+1+i}=p$ for $i\le d$. Consequently
+\[
+ \delta_{d+i+1}-\delta_{d+i}=p-m\qquad(0\le i<d).
+\]
+A sequence contained in $\{-1,0,1\}$ cannot have nonzero constant
+integer difference for three steps. Hence $m=p$ and $\delta$ is
+constant on each of the sets
+$\{d,\ldots,2d\}$ and $\{0,\ldots,d-1,2d+1\}$.
+If each set contains both digits of $w$, both constants vanish.
+
+For the seed, the outer set contains both digits once $d\ge4$, from
+$b_0=1$ and $b_3=0$. On the middle set, $d+1$ consecutive ones would
+give $2^{d+1}\mid h_d$. This contradicts
+$h_d\le 8(3/2)^d<2^{d+1}$ for $d\ge5$.
+The analogous run of zeros violates the earlier bound
+$5r<3s+15$ for a run of $r$ odd heights starting at $s=d$.
+The cases $d=3,4$ follow by direct evaluation.
+
+\sect{How many residue pairs can have low count?}
+Let $A_d(t)$ be the set of pairs produced by binary words of weight at
+most $t$. For $t<d$, each of the two raw profiles contains a zero, so
+equal residues already imply identical profiles. A zero in the shorter
+profile forces both endpoints of that edge to be zero in each word.
+The adjacent edge sums determine the other bits successively. Thus the
+pair is injective on these words, even away from seed 8. In particular
+\[
+ |A_d(t)|=\sum_{j=0}^t\binom{n}{j},\qquad
+ |A_d(t)|\,2^{n-t}\le 3^n .
+\]
+The inequality follows by weighting every word by $2^{n-\wt(w)}$ and
+summing over all words. One can restrict the contributing words to a
+known actual prefix. At $d\ge3$ membership of the seed residue pair
+in the restricted set is equivalent to $E(n)\le t$, for every threshold.
+
+\newpage
+\sect{The distinguished interval}
+Put $P=Q_dQ_{d+1}$. Since $Q_{d+1}=3Q_d+2^d$ and $Q_d$ is odd, the
+moduli are coprime. Write a numerical endpoint as $z=9(x+u)+r$ with
+$0\le r<9$. Its putative predecessor two rounds earlier is $\lfloor4z/9\rfloor$.
+At initial shifted height $u$, the resulting residue pair is obtained by
+reducing
+\[
+ 2^d(4x+3u+\lfloor4r/9\rfloor),\qquad
+ 2^{d+1}(9x+8u+r)
+\]
+modulo $Q_d$ and $Q_{d+1}$, respectively. The slopes are units in
+their respective moduli. The Chinese remainder theorem gives a bijection
+between $x\bmod P$ and all pairs of residues, for each fixed $u,r$.
+
+Let $H$ be the number of starting positions modulo $P$ of cyclic intervals
+of $K$ consecutive $x$-values that meet $A_d(t)$. For each compatible
+endpoint and each offset there is one possible start, so $H\le K|A_d(t)|$.
+If $3t\le n$, $t<d$ and $K2^n\le C3^n$, then
+\[
+ \boxed{\displaystyle
+     (H/P)^3\;\le\;(27C)^3(27/32)^n.}
+\]
+Indeed $3^n\le27P$ follows from $3^D\le3Q_D$; multiplying the estimates
+for $K$ and $|A_d(t)|$ bounds $H2^{2n-t}$ by $27CP3^n$.
+Cubing and using $3(2n-t)\ge5n$ gives the claim.
+
+For the actual seed use $u=7$, $z=y_n$, $r=z\bmod9$ and
+$K=\lfloor8(3/2)^n\rfloor$. For $d\ge3$ one has
+$0\le x=\lfloor z/9\rfloor-7<K$ and $x<P$. Hence if
+$E(n)\le\lfloor n/3\rfloor$, the specific interval \emph{starting at zero}
+meets $A_d(\lfloor n/3\rfloor)$ in this residue class modulo nine.
+Excluding that start proves both $3E(n)\ge n$ and $3E(n+1)\ge n+1$.
+The proportion estimate permits zero to remain exceptional. A uniform
+bound on this fixed starting position is the outstanding step.
+
+\sect{An exclusion using one known bit}
+At $d=4$, the height $y_1=11$ confines $y_{10}$ to the 38 integers
+from 423 to 460. Ten of them pass the longer residue test for a binary
+word of weight at most three. The two compatible residues leave only
+$z=458$ with pair $(16,84)$, produced by the word whose ones are at
+positions $3,7,8$ (indexing from zero). Since $b_0=1$, this last
+possibility is excluded. Thus $E(10)\ge4$. The calculation illustrates
+how the two residues and previously observed bits can work together.
+
+\sect{Verification}
+\small\raggedright
+The Lean 4.19 modules \texttt{AcceleratedFoldCRT} and \texttt{AcceleratedNeighbor}
+prove the residue bijection, reconstruction for sparse words, and weighted
+count. \texttt{AcceleratedNeighborOrbit} and \texttt{AcceleratedNeighborUnique}
+connect those results to the actual orbit, prove the sharp uniform
+reconstruction theorem, and characterize the count at every threshold.
+\texttt{AcceleratedNeighborIntervals} proves the interval estimate and the
+fixed-start implication. \texttt{AcceleratedNeighborExample} checks the
+one-bit exclusion. The modules use only standard Lean axioms. The numerical
+counts of ten and one in the illustration can also be obtained by
+enumerating the 176 supports of size at most three.
+\end{document}
