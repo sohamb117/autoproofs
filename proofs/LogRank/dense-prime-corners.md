@@ -1,5 +1,7 @@
 # Dense corners with a change of characteristic
 
+The [rank-history bound](prime-rank-history.md) sharpens the density exponent and the interactive protocol below.
+
 Let $M$ be a finite binary matrix, $r$ its real rank, and $d=\lceil\log_2(r+1)\rceil$. Fix integers $q\ge1$ and $a,w\ge0$. Suppose that every rectangular restriction $N$ satisfies one of the following conditions.
 
 * Some prime $p$ gives $\mathrm{rank}_p N\le w$.

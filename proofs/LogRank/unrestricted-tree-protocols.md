@@ -1,5 +1,7 @@
 # Tree protocols with unrestricted field choices
 
+The [rank-history analysis](prime-rank-history.md) improves the cubic dependence on the rank bit length to a subquadratic one.
+
 ## A row tree with a different field on every edge
 
 Let $M$ be a finite binary matrix of real rank $r$ and $d=\lceil\log_2(r+1)\rceil$. Fix a binary tree covering the row labels. At every edge suppose that **some field** gives an intersection of dimension at most $w$ between the spans of the rows on the two sides. Every span uses all original columns. Fields may be chosen independently, and the bit bound is independent of the number of fields used.
