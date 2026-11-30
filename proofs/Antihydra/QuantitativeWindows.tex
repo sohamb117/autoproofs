@@ -172,6 +172,18 @@ specialization of Evertse and Ferretti's Corollary 1.3 stated in
 \texttt{QuantitativeEF.lean}. The written proof above specifies the forms, field,
 places, dimension, and exceptional subspace for that specialization.
 
+\paragraph{Finite prefixes.}
+Separately, \texttt{SeedMillion.lean} certifies $E(2^{20})=523720$ and
+nonnegative credit through $1{,}571{,}160$. The credit at $2^{20}$ is
+$522584$, and each additional round spends at most one.
+\texttt{SeedMargin.lean} proves
+\[
+    \min_{1\le n\le 1{,}147{,}196}\frac{E(n)}{n}=\frac{21}{46}.
+\]
+Equality holds at $n=46$. The proof checks short blocks near the origin,
+then uses the exact counts at successive $8192$-round checkpoints and the
+monotonicity of $E$. Both finite certificates use only the recurrence.
+
 \paragraph{Reference.}
 J.-H. Evertse and R. G. Ferretti, \emph{A further improvement of the
 quantitative Subspace Theorem}, Annals of Mathematics 177 (2013), 513--590,
