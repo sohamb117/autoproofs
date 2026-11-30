@@ -169,6 +169,34 @@ binary depth `a+1`. Consequently the exact return rule is
 A=L_(a+1).
 ```
 
+`FuelSequence.lean` formalizes this path without building a finite prefix
+certificate. Write `g` for the padded successor and `f` for the compressed
+main successor:
+
+```
+g(2m)   = 2f(m)       if 3 divides m,
+g(2m)   = 2m+1        otherwise,
+g(2m+1) = 2f(m),
+L_0=2,  L_(a+1)=g(L_a).
+```
+
+The total definition also assigns values to unused helpers; the inductive
+`label_decomposition` theorem proves that none occurs on this path.
+Put `J(a)=L_(a+1)`. The next label packages the boundary classification:
+
+| Next label | Actual boundary transition from fuel `a` |
+| --- | --- |
+| `J(a) mod 4 = 0` | Immediate reset to `C(J(a),8)` |
+| `J(a) mod 4 = 2` | Halt |
+| `J(a)` odd | First zero update to `C(0,4J(a+1)-11)` |
+
+For the odd case, the normalized zero seed is `J(a+1)/2-1`; the zero
+excursion's eventual return remains a separate question. In the halting
+case `J(a)` is an auxiliary label, not a counter produced by the machine.
+The Lean theorem `phase_boundary` proves an actual run after `j+1` macro
+steps, where `j` comes from the original/helper decomposition at fuel `a`.
+It does not confuse this macro count with the fuel index `a+1`.
+
 The construction therefore identifies the missing interface explicitly:
 the old return produces a **creation label**, which the next phase uses
 as a **depth** on the same selected path. The forest equations do not yet

@@ -29,6 +29,14 @@ also establish the exit of each zero excursion it uses. A nonhalting proof
 only needs closure under finite zero returns: an infinite zero excursion
 already gives nonhalting.
 
+`FuelSequence.lean` now proves the padded-path description for every fuel
+index, not only supplied finite prefixes. With `J(a)=L_(a+1)`, residue zero
+modulo four gives an immediate reset to `J(a)`, residue two gives a halt,
+and an odd value gives the first genuine zero update. The proof connects
+each case to the actual main prefix and its boundary macro transition.
+This is a general structural theorem, not a way to evaluate `J` at the
+enormous next fuel or a decision of the blank orbit.
+
 `ForestGap.lean` proves a coupling across every finite nontrivial zero
 excursion: its output fuel lies strictly between two consecutive selected
 main gadgets. The theorem includes the actual macro run and explicit zero
@@ -130,9 +138,9 @@ F(3q+2) = 8q + 12    cost 2
 The cost is subtracted from the first counter. Let `w_j` be the cumulative
 cost before step `j`. A checkpoint with first counter `a` halts in its main
 phase exactly when `a = w_j + 1` and `n_j % 3 = 2`. Reaching `a = w_j`
-instead enters the zero-counter boundary. This weighted-index description
-is used by the experiments; the full characterization is not yet a Lean
-theorem in this branch.
+instead enters the zero-counter boundary. `FuelSequence.lean` proves the
+corresponding decomposition for all fuel indices and the actual boundary
+transition in each case, using the padded sequence described above.
 
 The new formal identities include:
 
