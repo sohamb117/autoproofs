@@ -73,3 +73,9 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.balanced_inverse_roundtrip
 #print axioms Autoproofs.LucysMoonlight.balanced_injective_on_image
 #print axioms Autoproofs.LucysMoonlight.cost_from_successor
+#print axioms Autoproofs.LucysMoonlight.Machine.tm_halt_iff_math
+#print axioms Autoproofs.LucysMoonlight.machine_f_eq_step
+#print axioms Autoproofs.LucysMoonlight.machine_fiter_eq_run
+#print axioms Autoproofs.LucysMoonlight.actualMachine_halts_iff
+#print axioms Autoproofs.LucysMoonlight.raw_halt_implies_macro_within
+#print axioms Autoproofs.LucysMoonlight.actualMachine_halting_time_lower_bound

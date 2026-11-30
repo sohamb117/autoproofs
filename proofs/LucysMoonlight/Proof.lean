@@ -6,9 +6,9 @@ import Lean.Elab.Tactic.Omega
 This file studies the published two-counter macro recurrence for
 `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA`.
 
-It does not formalize a Turing-machine interpreter or reprove the external
-simulation theorem connecting the recurrence to the machine. In particular,
-none of the theorems below asserts eventual halting or nonhalting.
+`MachineBridge.lean` separately connects this recurrence to the explicit
+Turing machine using the checked port in `Machine.lean`. None of the
+theorems below asserts eventual halting or nonhalting.
 -/
 
 namespace Autoproofs.LucysMoonlight

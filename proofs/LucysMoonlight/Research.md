@@ -11,8 +11,14 @@ unless explicitly stated otherwise.
 the lower bound `6822 + 4 * 10^2901` on any arithmetic halting time. The
 2,902-digit counter is stored exactly in Lean and `checkpoints.json`.
 The finite evaluation uses `decide +kernel`; no native-evaluation axiom is
-used. The underlying Turing-machine correspondence is external work cited
-in `proof.tex`, not a theorem imported into this project.
+used. `Machine.lean` ports the upstream symbolic Turing-machine reduction
+to core Lean 4.19, preserving its licenses and pinned provenance.
+`MachineBridge.lean` proves `actualMachine_halts_iff`: the explicit
+six-state machine on the all-zero tape halts exactly when the existing
+`Halts` predicate holds. This establishes the correspondence, not either
+side of the equivalence. `MachineBounds.lean` retains the positive raw
+step count of every macro rule and proves that any actual machine
+halting time exceeds `6824 + 4 * 10^2901`.
 
 `Structure.lean` adds kernel-checked identities for the main orbit and resets.
 Put `n = b/2` during the main phase. From every checkpoint the same sequence
@@ -65,7 +71,7 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.Structure
+lake build proofs.LucysMoonlight.Structure proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
@@ -76,6 +82,34 @@ python proofs/LucysMoonlight/experiments.py --verify proofs/LucysMoonlight/exper
 The 11292-cost query reaches its main-phase zero boundary after 6,807 main
 transitions. Four subsequent macro transitions reach the large checkpoint.
 No budget or size limit is interpreted as a nonhalting result.
+
+`main_recursive.c` improves the block approach by recursively evaluating
+the low remainder in two halves, using the same exact affine identity.
+It requires GCC and GMP. `test_main_probe.py` cross-checks its endpoints,
+costs, boundaries, and budgets against the Python implementation.
+`main_probe_results.json` records three larger probes and their binary
+hashes and reproduction commands. Cooperative time limits discard an
+unfinished query and retain the last completed state.
+
+The larger probes start at the zero-reset successors of **odd** arbitrary
+checkpoint parents 23, 25, and 21. They finish after 17,328,122,
+46,209,368, and 123,229,040 main transitions respectively, all at another
+reset boundary or zero phase. Their parents cannot themselves be reset
+checkpoints on the blank-tape orbit, since every reset produces an even
+first counter. These computations test a broader hypothesis only.
+
+```
+gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L \
+  proofs/LucysMoonlight/main_recursive.c -lgmp -o /tmp/moonlight-main
+/tmp/moonlight-main 28882142 20000000 /tmp/moonlight-R23.bin 570
+sha256sum /tmp/moonlight-R23.bin
+```
+
+For eligible even parents, the smallest untested zero-reset image in
+this search comes from parent 62 and has first counter
+67,911,296,419,318,254. Even that much smaller phase would require an
+infeasible full endpoint integer. The divide-and-conquer evaluator
+computes a full integer; it is not a compressed proof of that phase.
 
 ## Falsified shortcuts and remaining possibilities
 
@@ -112,6 +146,6 @@ not settle the specific reachable orbit. Relevant primary literature is
 and [Andrieu–Eliahou–Vivion, rational-base normality](https://arxiv.org/abs/2510.11723v2).
 None is being invoked here as a proof that Lucy's Moonlight halts.
 
-Completion requires an argument deciding the specific infinite orbit and
-a checked bridge to the Turing machine. The certified lower bound and the
-structural identities are preparation for that argument, not completion.
+Completion requires an argument deciding the specific infinite orbit.
+The machine bridge is now checked. The certified lower bound and the
+structural identities are preparation for the missing argument, not completion.

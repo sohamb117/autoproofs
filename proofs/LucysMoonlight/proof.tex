@@ -45,8 +45,10 @@ a\ge2,\ r=2 &&(a-2,8q+22).
 \]
 Set \(f(\halt)=\halt\). The open arithmetic question is whether
 \(f^n(0,0)=\halt\) for some \(n\). The external formalizations cited below
-establish the connection with the machine. This repository's new Lean file
-defines and reasons about \(f\); it does not reprove that connection.
+establish the connection with the machine. \texttt{Machine.lean} ports the
+upstream proof to this repository's Lean version. \texttt{MachineBridge.lean}
+checks that its transition and iteration agree with the independently
+defined \(f\) used here. The machine correspondence is kernel-checked locally.
 
 \textbf{Theorem (certified prefix and lower bound).} There is an explicit
 integer \(A>8\cdot10^{2901}\) such that
@@ -57,8 +59,9 @@ If \(f^n(0,0)=\halt\), then
 \[
  n>6822+4\cdot10^{2901}.
 \]
-Both statements are checked by Lean 4.19's kernel. They are statements about
-arithmetic transitions, not an exact raw-machine running time.
+Both statements are checked by Lean 4.19's kernel. The counted simulation
+in \texttt{MachineBounds.lean} also proves that any actual blank-tape
+halting time \(t\) satisfies \(t>6824+4\cdot10^{2901}\).
 
 \textbf{Proof.} Evaluation of the map gives the following checkpoints:
 \begin{center}
@@ -95,7 +98,11 @@ decreases \(a\) by at most two. Induction on \(k\) therefore proves
 In particular, the next \(4\cdot10^{2901}\) transitions from \((A,8)\)
 remain live. Composition with the certified prefix gives a live state at
 \(6822+4\cdot10^{2901}\). Since \(\halt\) is absorbing, halting cannot have
-occurred at any earlier index. This proves the bound.
+occurred at any earlier index. This proves the bound. For the raw-machine
+bound, each live macro rule takes a positive number of machine steps.
+A strong induction therefore shows that halting within \(t\) raw steps
+from \(C(a,b)\) implies arithmetic halting within \(t\) macro steps. Apply
+this after the two initial raw steps and use the arithmetic bound.
 
 \textbf{An exact but limited acceleration.} During the main phase, the
 second-counter rule can be written
@@ -183,7 +190,8 @@ extra axioms in this development.
 
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.Structure
+lake build proofs.LucysMoonlight.Structure \
+  proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py \
@@ -192,7 +200,7 @@ python proofs/LucysMoonlight/search.py --accelerate
 \end{verbatim}
 The tests include an independent raw-machine interpreter checking every
 macro-rule branch at small counters. These finite tests supplement the
-implementation; they do not replace the cited universal simulation proofs.
+implementation; they do not replace the checked universal simulation proofs.
 Budget exhaustion and size limits always report \texttt{unresolved}, never
 nonhalting. Rebuild this PDF with \texttt{latexmk -pdf proof.tex} in its folder.
 

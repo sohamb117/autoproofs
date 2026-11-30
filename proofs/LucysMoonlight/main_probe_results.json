@@ -1,0 +1,350 @@
+{
+  "algorithm": "Exact recursive affine decomposition F^k(3^k*q+r)=8^k*q+F^k(r), with cached powers and finite lookup tables for k<=10",
+  "assurance": "Native GMP computations and regression checks, not a Lean-certified evaluation or a proof of blank-tape halting/nonhalting.",
+  "binary_encoding": "Unsigned big-endian integer n, with no leading zero bytes. SHA256 is an identity check, not proof evidence.",
+  "build": "gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L proofs/LucysMoonlight/main_recursive.c -lgmp -o moonlight-main",
+  "cases": [
+    {
+      "observed_seconds": 2.814678,
+      "parent_a": 23,
+      "parent_macro_prefix": [
+        [
+          23,
+          8
+        ],
+        [
+          21,
+          38
+        ],
+        [
+          19,
+          118
+        ],
+        [
+          17,
+          328
+        ],
+        [
+          15,
+          888
+        ],
+        [
+          14,
+          2374
+        ],
+        [
+          12,
+          6344
+        ],
+        [
+          10,
+          16934
+        ],
+        [
+          8,
+          45174
+        ],
+        [
+          7,
+          120470
+        ],
+        [
+          5,
+          321270
+        ],
+        [
+          4,
+          856726
+        ],
+        [
+          2,
+          2284616
+        ],
+        [
+          0,
+          6092326
+        ],
+        [
+          0,
+          16246205
+        ],
+        [
+          0,
+          43323213
+        ],
+        [
+          28882142,
+          8
+        ]
+      ],
+      "parent_parity": "odd",
+      "query_result": {
+        "action": "zero_counter",
+        "advance_calls": 10,
+        "binary_bytes": 3064994,
+        "cached_powers": 173,
+        "cost_consumed": 28882142,
+        "main_steps": 17328122,
+        "max_steps": 20000000,
+        "n_big_endian_sha256": "d9382ee30893fa3364b28a31961a7b78c3b3ca77c7de0fcaa0ffe272fc70dac7",
+        "n_bits": 24519946,
+        "n_mod_3": 1,
+        "remaining": 0,
+        "stop": "boundary",
+        "target_cost": 28882142,
+        "whole_machine_status": "unresolved"
+      },
+      "reproduce": "./moonlight-main 28882142 20000000 /tmp/moonlight-R23.bin 570",
+      "scope": "This is a zero-reset output from an arbitrary C(parent_a,8). The odd parent cannot itself be a reset checkpoint reached from blank tape; no blank-tape reachability is asserted.",
+      "zero_phase_completion": {
+        "next_a_big_endian_sha256": "e4a0b963964cf5b7cebb76334a96916afa00f607ed6b05b48689cf8d6c2de8df",
+        "next_a_bits": 24519948,
+        "next_a_mod16": 14,
+        "outcome": "reset",
+        "zero_steps": 1
+      }
+    },
+    {
+      "observed_seconds": 9.152313,
+      "parent_a": 25,
+      "parent_macro_prefix": [
+        [
+          25,
+          8
+        ],
+        [
+          23,
+          38
+        ],
+        [
+          21,
+          118
+        ],
+        [
+          19,
+          328
+        ],
+        [
+          17,
+          888
+        ],
+        [
+          16,
+          2374
+        ],
+        [
+          14,
+          6344
+        ],
+        [
+          12,
+          16934
+        ],
+        [
+          10,
+          45174
+        ],
+        [
+          9,
+          120470
+        ],
+        [
+          7,
+          321270
+        ],
+        [
+          6,
+          856726
+        ],
+        [
+          4,
+          2284616
+        ],
+        [
+          2,
+          6092326
+        ],
+        [
+          0,
+          16246216
+        ],
+        [
+          0,
+          43323245
+        ],
+        [
+          0,
+          115528653
+        ],
+        [
+          77019102,
+          8
+        ]
+      ],
+      "parent_parity": "odd",
+      "query_result": {
+        "action": "zero_counter",
+        "advance_calls": 10,
+        "binary_bytes": 8173499,
+        "cached_powers": 198,
+        "cost_consumed": 77019102,
+        "main_steps": 46209368,
+        "max_steps": 50000000,
+        "n_big_endian_sha256": "ad7cf18b579ee5ef6fd7803a02a88818c1be346577e03aea85ed0817b5f9c867",
+        "n_bits": 65387992,
+        "n_mod_3": 0,
+        "remaining": 0,
+        "stop": "boundary",
+        "target_cost": 77019102,
+        "whole_machine_status": "unresolved"
+      },
+      "reproduce": "./moonlight-main 77019102 50000000 /tmp/moonlight-R25.bin 570",
+      "scope": "This is a zero-reset output from an arbitrary C(parent_a,8). The odd parent cannot itself be a reset checkpoint reached from blank tape; no blank-tape reachability is asserted.",
+      "zero_phase_completion": {
+        "next_a_big_endian_sha256": "dc066f2a8707f047d9802930f88ce8665d7be7616fcaf97f98dbe5936074f9e8",
+        "next_a_bits": 65387993,
+        "next_a_mod16": 0,
+        "outcome": "reset",
+        "zero_steps": 0
+      }
+    },
+    {
+      "observed_seconds": 30.152093,
+      "parent_a": 21,
+      "parent_macro_prefix": [
+        [
+          21,
+          8
+        ],
+        [
+          19,
+          38
+        ],
+        [
+          17,
+          118
+        ],
+        [
+          15,
+          328
+        ],
+        [
+          13,
+          888
+        ],
+        [
+          12,
+          2374
+        ],
+        [
+          10,
+          6344
+        ],
+        [
+          8,
+          16934
+        ],
+        [
+          6,
+          45174
+        ],
+        [
+          5,
+          120470
+        ],
+        [
+          3,
+          321270
+        ],
+        [
+          2,
+          856726
+        ],
+        [
+          0,
+          2284616
+        ],
+        [
+          0,
+          6092309
+        ],
+        [
+          0,
+          16246157
+        ],
+        [
+          0,
+          43323085
+        ],
+        [
+          0,
+          115528229
+        ],
+        [
+          0,
+          308075277
+        ],
+        [
+          205383518,
+          8
+        ]
+      ],
+      "parent_parity": "odd",
+      "query_result": {
+        "action": "zero_counter",
+        "advance_calls": 10,
+        "binary_bytes": 21796715,
+        "cached_powers": 222,
+        "cost_consumed": 205383518,
+        "main_steps": 123229040,
+        "max_steps": 130000000,
+        "n_big_endian_sha256": "744a7f8407569411b92c6c285cbcc11e6b55f7de9186df99c8f9fc6e0a604834",
+        "n_bits": 174373716,
+        "n_mod_3": 1,
+        "remaining": 0,
+        "stop": "boundary",
+        "target_cost": 205383518,
+        "whole_machine_status": "unresolved"
+      },
+      "reproduce": "./moonlight-main 205383518 130000000 /tmp/moonlight-R21.bin 570",
+      "scope": "This is a zero-reset output from an arbitrary C(parent_a,8). The odd parent cannot itself be a reset checkpoint reached from blank tape; no blank-tape reachability is asserted.",
+      "zero_phase_completion": {
+        "next_a_big_endian_sha256": "6f08dd5f2887ee62a7ed160614610c44e89846b0dd7f8785499afcbf9d87289c",
+        "next_a_bits": 174373719,
+        "next_a_mod16": 14,
+        "outcome": "reset",
+        "zero_steps": 2
+      }
+    }
+  ],
+  "crosschecks": {
+    "R23_full_phase": "All final integer bytes matched recursive and size-10000 block evaluators at 17328122 main steps.",
+    "budget_targets": "a = 11292 with budgets 0, 1, 6, 7, 10, 100, 1000, 6807, 10000; a = 1000000 with budget 10000.",
+    "million_step_prefix": "All final integer bytes and costs matched size-14, composed-40, and size-1000/10000 GMP block evaluators at 1000000 main steps.",
+    "runtime_guard": {
+      "completed_steps": 0,
+      "interpretation": "The unfinished recursive query was discarded; output remained the last completed state.",
+      "max_steps": 20000000,
+      "observed_stop": "time_limit",
+      "retained_n": 4,
+      "runtime_limit_seconds": 1,
+      "target_cost": 40000000
+    },
+    "small_boundary_targets": "Every a = 0..80, compared with Python blocks.py."
+  },
+  "limitations": [
+    "The three targeted parents 21, 23, 25 are odd. These test a broader zero-reset-image claim, not blank-reachable checkpoints.",
+    "All three probes reset again. Finite successes do not prove a general zero-reset closure invariant.",
+    "The actual 2902-digit checkpoint from the blank tape remains unclassified."
+  ],
+  "model": "Published Lucy's Moonlight main macro map with n=b/2; arbitrary supplied checkpoints",
+  "runtime_limit": "Cooperative deadline checked during recursion and between queries. One GMP operation or power generation may exceed it; unfinished queries are discarded. This is not a strict wall-clock timeout.",
+  "smallest_untested_even_parent_zero_reset": {
+    "parent_a": 62,
+    "parent_main_steps": 36,
+    "parent_zero_steps": 1,
+    "status": "not evaluated; even this smaller phase would require an infeasible full endpoint integer",
+    "successor_a": 67911296419318254
+  },
+  "status": "unresolved"
+}
