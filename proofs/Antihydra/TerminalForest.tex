@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Testing a first failure from its terminal height}\par
+\medskip
+Set $h_0=8$, $h_{i+1}=\lfloor3h_i/2\rfloor$, $y_i=h_i-1$,
+$b_i=y_i\bmod2$ and $E(N)=\sum_{i<N}b_i$. A one records an even height.
+The first failure is the least $N$ such that $3E(N)<N$. The machine
+runs forever exactly when no such $N$ exists. The terminal residue tests
+below are unconditional. The existence of a failing $N$ remains open.
+
+\sect{The suffix of a failed prefix}
+At a first failure $3E(N)+1=N$. For each $m$ with $1\le m\le N$, the
+last $m$ bits contain $j=E(N)-E(N-m)$ ones with
+\[
+                 m-3j=1+3E(N-m)-(N-m)>0.
+\]
+Each nonempty suffix has this strict inequality. Put $a=m-3j$.
+Chronologically, the word consumes $a$ initial slots: a zero consumes
+one, a one replaces one by three, and the final step empties the slots
+for the first time. These are the preorder words of complete ordered
+ternary forests with $a$ roots and $j$ internal vertices.
+
+For a chronological word $w$ of length $m$ define
+\[
+ B(w)=\sum_{i=0}^{m-1}2^i3^{m-1-i}w_i,\qquad
+ R_m(z)=2^mz\bmod 3^m .
+\]
+The recurrence gives $2^m y_N=3^m y_{N-m}+B(w)$, and
+$0\le B(w)<3^m$. Thus $R_m(y_N)=B(w)$. Different words of the same
+length give different payloads: their first differing bit is multiplied
+by an odd multiple of $2^i$, while all later contributions are divisible
+by $2^{i+1}$. Since $2^m$ is a unit modulo $3^m$, the Raney forest count
+gives exactly
+\[
+          \boxed{\displaystyle \frac{m-3j}{m}\binom mj}
+\]
+possible terminal residue classes for this $j$. Classes from different
+$j$ are disjoint by the same injectivity. The counts below sum over all
+$0\le j<m/3$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Suffix length $m$ & 3 & 6 & 9 & 12 & 18\\
+Possible $y_N\bmod3^m$ & 1 & 4 & 19 & 98 & 2,974\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular $27\mid y_N$. At six rounds the possible residues of $y_N$
+modulo $729$ are $0,162,243,594$. The preceding height $y_{N-1}$ lies
+in $0,108,162,396$ modulo $486$. If $N$ is even, this forces
+$27\mid y_N$; if $N$ is odd, it forces $18\mid y_{N-1}$.
+Thus the even endpoint used by the neighboring-block tests has known
+residue zero modulo nine in both cases. The actual seed at $N=40$
+has $y_{40}\equiv243\pmod{729}$ and $E(40)=20$. Its credit is still 20.
+
+\newpage
+\sect{An exact numerical criterion}
+Take $m=N$ and require one initial slot. Let $\mathcal T_N$ consist of
+the payloads $B(w)$ of all complete ternary trees of length $N$. Then
+\[
+ \boxed{\quad N\text{ is the first failure}
+ \quad\Longleftrightarrow\quad
+ \exists z\in\mathbb N:\quad
+ \left\lfloor\frac{2^N z}{3^N}\right\rfloor=7,\quad R_N(z)\in\mathcal T_N.\quad}
+\]
+For the forward implication take $z=y_N$. Conversely the quotient and
+remainder reconstruct $2^N z=7\cdot3^N+B(w)$. Integrality forces each
+of the bits of $w$ in sequence, starting from shifted height 7. Its
+forest budget proves the prefix condition up to the last bit. The
+equivalence makes no distributional assumption about the terminal height.
+
+There is a lower bound on how far a suffix-only exclusion must look.
+From an arbitrary known shifted height $u$, the numerical band $L$ steps
+later has $\lfloor2^Lz/3^L\rfloor=u$. Whenever
+\[
+                    2^L3^m\le3^L ,
+\]
+the band contains a multiple of $3^m$: take the least such multiple
+at least $u(3/2)^L$. Its terminal class is zero, realized by the word
+of $m$ zeros. This holds for every anchor $u$. In particular $19m\le7L$
+suffices, since $2^{19}\le3^{12}$. The exact threshold here is
+$m/L\le\log_3(3/2)\approx0.36907$. In this range the band and the
+$m$-digit suffix tests alone always leave a numerical endpoint.
+Whether that endpoint follows the actual prefix still requires another test.
+
+\sect{What the neighboring candidates imply about counts}
+The earlier note \emph{Two adjacent moduli determine the seed trace}
+showed that at length $2d+2$, $d\ge7$, each surviving candidate has a
+two-step defect $3m$ with $m\in\{-1,0,1,2\}$. Put $Y=y_d$, $L=d+2$
+and $Z(x)=\lceil3x/2\rceil$. Starting from $Y+m$, let $t_i=Z^i(Y+m)\bmod2$
+be the ordinary digits. The candidate's first $d$ bits are the seed's.
+Its next $L-1$ bits are $t_0,\dots,t_{L-2}$ and its final bit $c$
+satisfies $c\equiv t_{L-1}+m\pmod2$. Thus its last $L$ bits have weight
+$\sum_{i<L}t_i+c-t_{L-1}$. To see this, let $z$ be its endpoint. Its
+lift gives $2^Lz+2^{L-1}3m=3^L(Y+m)+B(\text{tail})$. Successive reduction
+modulo $2^{L-1}$ gives the first $L-1$ bits. After cancelling their
+contribution, $2z+3m+t_{L-1}=2Z^L(Y+m)+c$.
+
+At $d=17$ a candidate matching the first midpoint bit has six ones in
+its last 19 bits, while the genuine tail has nine. At $d=23$ a candidate
+has seven in its last 25 bits, while the genuine tail has ten.
+For the genuine tail at $d=22$ the one-third bound is attained exactly
+with eight of 24, and the next digit is one. A lower bound of one third
+on every genuine interval $[d,2d+2)$ and $[d,2d+3)$ would suffice by
+strong induction. Establishing this for unbounded $d$ remains open.
+
+{\small\raggedright
+Lean 4.19 verification is in \texttt{AcceleratedTerminalForest},
+\texttt{AcceleratedTerminalPhase}, and \texttt{AcceleratedNeighborTails}.
+The exact cardinality uses the repository's existing \texttt{Counting.forest\_length}
+and \texttt{Counting.raney\_product}.\par}
+\end{document}

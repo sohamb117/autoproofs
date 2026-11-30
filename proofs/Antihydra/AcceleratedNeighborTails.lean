@@ -113,6 +113,60 @@ theorem shadow {d z x : ℕ} (hd : 7≤d) {w : Word (2*d+2)} (h : Candidate w z)
     apply mul_left_cancel₀ (by positivity : (2:ℤ)^(d+1)≠0)
     linear_combination cf-tr
 
+def tailCount (x k : ℕ) := ∑ i ∈ range k, orbitDigit x i
+
+def tailWeight {d : ℕ} (w : Word (2*d+2)) := ∑ i ∈ range (d+2), bit w (d+i)
+
+theorem shadow_count {d z x : ℕ} (hd : 7≤d) {w : Word (2*d+2)} (h : Candidate w z)
+    (m : ℤ) (hx : (x:ℤ)=(shifted d:ℤ)+m) (he : defect w z=3*m) :
+    tailWeight w+orbitDigit x (d+1)=tailCount x (d+2)+bit w (2*d+1) ∧
+      (bit w (2*d+1):ℤ)%2=((orbitDigit x (d+1):ℤ)+m)%2 := by
+  obtain ⟨bits,last⟩ := shadow hd h m hx he
+  have before : (∑ i ∈ range (d+1), bit w (d+i))=∑ i ∈ range (d+1),orbitDigit x i :=
+    sum_congr rfl (fun i hi => bits i (mem_range.mp hi))
+  constructor
+  · unfold tailWeight tailCount
+    rw [sum_range_succ,sum_range_succ (f:=orbitDigit x),before,show d+(d+1)=2*d+1 by omega]
+    omega
+  · omega
+
+private def mask (n m : ℕ) : Word n := fun i => ⟨(m/2^i.val)%2,Nat.mod_lt _ (by decide)⟩
+
+theorem false_low_at_seventeen :
+    ∃ w : Word 36, Candidate (d:=17) w 17181312 ∧ bit w 17=bit (actual 0 17) 17 ∧
+      tailWeight (d:=17) w=6 ∧ evens 36-evens 17=9 := by
+  let w := mask 36 1251329399
+  exact ⟨w,⟨by decide,by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩
+
+theorem false_low_at_twenty_three :
+    ∃ w : Word 48, Candidate (d:=23) w 2228627721 ∧ tailWeight (d:=23) w=7 ∧
+      evens 48-evens 23=10 := by
+  let w := mask 48 2891639801207
+  exact ⟨w,⟨by decide,by decide,by decide,by decide,by decide⟩,by decide,by decide⟩
+
+theorem local_bound_is_sharp : evens 46-evens 22=8 ∧ OrbitWindow.digit 46=1 := by decide
+
+/-- Lower bounds on the two midpoint continuations suffice by induction to
+    cover every prefix, even when there is zero surplus on one continuation. -/
+theorem all_prefixes_of_windows
+    (windows : ∀ d, d+2≤3*(evens (2*d+2)-evens d) ∧ d+3≤3*(evens (2*d+3)-evens d)) :
+    ∀ n, n≤3*evens n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases small : n<2
+    · interval_cases n <;> decide
+    let d := (n-2)/2
+    have h := ih d (by dsimp [d]; omega)
+    obtain ⟨even,odd⟩ := windows d
+    have cases : n=2*d+2 ∨ n=2*d+3 := by dsimp [d]; omega
+    rcases cases with eq|eq <;> rw [eq] <;> omega
+
+#print axioms shadow_count
+#print axioms false_low_at_seventeen
+#print axioms false_low_at_twenty_three
+#print axioms all_prefixes_of_windows
+
 #print axioms correction
 #print axioms shadow
 
