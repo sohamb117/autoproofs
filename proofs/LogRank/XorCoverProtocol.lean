@@ -194,16 +194,19 @@ theorem mem_rows {X Y : Type*} [Fintype X] (M : Matrix X Y ℤ) (a : Row Y) :
   classical
   simp only [rows, Finset.mem_image, Finset.mem_univ, true_and]
 
-private theorem sign_space {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ)
+/-- The signed rows and the all-ones row lie in a common real space of dimension at most rank + 1. -/
+theorem signed_row_space {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ)
     (hM : ∀ x y, M x y = 0 ∨ M x y = 1) :
-    ∃ W : Submodule ℝ (Y → ℝ), (∀ a : rows M, signs a.val ∈ W) ∧
+    ∃ W : Submodule ℝ (Y → ℝ), (1 : Y → ℝ) ∈ W ∧ (∀ a : rows M, signs a.val ∈ W) ∧
       Module.finrank ℝ W ≤ (M.map (Int.castRingHom ℝ)).rank+1 := by
   classical
   let D := M.map (Int.castRingHom ℝ)
   let U := Submodule.span ℝ (Set.range D.row)
   let v : Y → ℝ := fun _ ↦ 1
   let V := Submodule.span ℝ ({v} : Set (Y → ℝ))
-  refine ⟨U ⊔ V, ?_, ?_⟩
+  refine ⟨U ⊔ V, ?_, ?_, ?_⟩
+  · apply (show V ≤ U ⊔ V from le_sup_right)
+    exact Submodule.subset_span (Set.mem_singleton v)
   · intro a
     obtain ⟨x,hx⟩ := (mem_rows M a.val).mp a.property
     have eqn : signs a.val = (-2:ℝ) • D.row x + v := by
@@ -270,7 +273,7 @@ theorem coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ
   classical
   let A := rows M
   let B := spectrum H
-  obtain ⟨W,hw,hd⟩ := sign_space M hM
+  obtain ⟨W,_,hw,hd⟩ := signed_row_space M hM
   have hh := cover_spectrum A C H hc W hw
   have hpos : 0 < A.card := (Fintype.card_pos (α := H)).trans_le hH
   have hb : B.card ≤ C.card * ((M.map (Int.castRingHom ℝ)).rank+1) := by
@@ -283,11 +286,13 @@ theorem coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ
 
 /-- The transcript count uses both the number of cosets and their average
 density. The subgroup may be larger than the input row set. -/
-theorem weighted_coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ)
-    (hM : ∀ x y, M x y = 0 ∨ M x y = 1) (C : Finset (Row Y)) (H : AddSubgroup (Row Y))
-    [Fintype H] (hc : ∀ a : rows M, ∃ c : C, a.val - c.val ∈ H) (d : ℕ)
-    (budget : C.card^2 * Fintype.card H * ((M.map (Int.castRingHom ℝ)).rank+1)
-      ≤ (rows M).card * 2^d) :
+theorem cover_protocol_with_space {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ)
+    (hM : ∀ x y, M x y = 0 ∨ M x y = 1) (E C : Finset (Row Y)) (inc : rows M ⊆ E)
+    (H : AddSubgroup (Row Y))
+    [Fintype H] (hc : ∀ a : E, ∃ c : C, a.val - c.val ∈ H)
+    (W : Submodule ℝ (Y → ℝ)) (hw : ∀ a : E, signs a.val ∈ W) (d : ℕ)
+    (budget : C.card^2 * Fintype.card H * Module.finrank ℝ W
+      ≤ E.card * 2^d) :
     ∃ p : Protocol X Y, p.cost ≤ d+4 ∧ ∀ x y, p.eval x y = M x y := by
   classical
   cases isEmpty_or_nonempty X with
@@ -296,15 +301,14 @@ theorem weighted_coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matri
     cases isEmpty_or_nonempty Y with
     | inl _ => exact ⟨.leaf 0, Nat.zero_le _, fun _ y ↦ isEmptyElim y⟩
     | inr ey =>
-      let A := rows M
+      let A := E
       let B := spectrum H
-      let a : A := ⟨rowBits M (Classical.choice ex), (mem_rows M _).mpr ⟨_,rfl⟩⟩
+      let a : A := ⟨rowBits M (Classical.choice ex), inc ((mem_rows M _).mpr ⟨_,rfl⟩)⟩
       obtain ⟨c,_⟩ := hc a
       have pa := Finset.card_pos.mpr (show A.Nonempty from ⟨a.val,a.property⟩)
       have pc := Finset.card_pos.mpr (show C.Nonempty from ⟨c.val,c.property⟩)
       have pb : 0 < B.card := Finset.card_pos.mpr
         ⟨character H (Classical.choice ey), Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
-      obtain ⟨W,hw,hd⟩ := sign_space M hM
       have count := cover_spectrum A C H hc W hw
       have cb : C.card * B.card ≤ 2^d := by
         apply Nat.le_of_mul_le_mul_left _ pa
@@ -312,7 +316,7 @@ theorem weighted_coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matri
              _ ≤ C.card * (C.card * Fintype.card H * Module.finrank ℝ W) :=
                  Nat.mul_le_mul_left _ count
              _ = C.card^2 * Fintype.card H * Module.finrank ℝ W := by ring
-             _ ≤ _ := (Nat.mul_le_mul_left _ hd).trans budget
+             _ ≤ _ := budget
       have bits : C.card.log2 + B.card.log2 ≤ d := by
         apply (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
         rw [pow_add]
@@ -320,8 +324,19 @@ theorem weighted_coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matri
       have bitsB : 2*B.card ≤ 2^(B.card.log2+2) := by
         simpa [pow_succ, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
           Nat.mul_le_mul_left 2 (Nat.lt_log2_self.le : B.card ≤ 2^(B.card.log2+1))
-      obtain ⟨p,hp,ep⟩ := send_coset M hM C H hc _ _ Nat.lt_log2_self.le bitsB
+      obtain ⟨p,hp,ep⟩ := send_coset M hM C H (fun a ↦ hc ⟨a.val, inc a.property⟩) _ _ Nat.lt_log2_self.le bitsB
       exact ⟨p, by omega, ep⟩
+
+/-- Specialization to the real rank of the original Boolean matrix. -/
+theorem weighted_coset_protocol {X Y : Type*} [Fintype X] [Fintype Y] (M : Matrix X Y ℤ)
+    (hM : ∀ x y, M x y = 0 ∨ M x y = 1) (C : Finset (Row Y)) (H : AddSubgroup (Row Y))
+    [Fintype H] (hc : ∀ a : rows M, ∃ c : C, a.val - c.val ∈ H) (d : ℕ)
+    (budget : C.card^2 * Fintype.card H * ((M.map (Int.castRingHom ℝ)).rank+1)
+      ≤ (rows M).card * 2^d) :
+    ∃ p : Protocol X Y, p.cost ≤ d+4 ∧ ∀ x y, p.eval x y = M x y := by
+  obtain ⟨W,_,hw,hd⟩ := signed_row_space M hM
+  exact cover_protocol_with_space M hM (rows M) C (fun _ ha ↦ ha) H hc W hw d
+    ((Nat.mul_le_mul_left _ hd).trans budget)
 
 end
 end LogRank.XorCoverProtocol
