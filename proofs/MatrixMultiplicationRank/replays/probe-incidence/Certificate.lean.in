@@ -38,19 +38,38 @@ def productEntry (n : Nat) (a b : Nat → Int) (i j : Nat) : Int :=
 
 def allAt (n : Nat) (p : Nat → Bool) := (List.range n).all p
 
-theorem all_coefficients : allAt 729 (fun k => coefficient k == wanted k) = true := by decide
+def pack (n : Nat) (b : Int) (f : Nat → Int) :=
+  (List.range n).foldr (fun i acc => f i + b*acc) 0
+def coeffBase : Int := 65537
+def sourceSum : Int := (List.range 23).foldl (fun acc t => acc+
+    pack 9 (coeffBase^81) (fun j => sa (t*9+j)) *
+    pack 9 (coeffBase^9) (fun j => sb (t*9+j)) *
+    pack 9 coeffBase (fun j => sc (t*9+j))) 0
+def targetSum : Int := (List.range 27).foldl (fun acc k => acc +
+    4*coeffBase^(81*(3*(k/9)+k/3%3)+9*(3*(k/3%3)+k%3)+3*(k%3)+k/9)) 0
+def maxOK (n : Nat) (x : Nat → Int) (b : Int) :=
+  allAt n (fun i => decide (-(b: Int) ≤ x i ∧ x i ≤ b))
+def inverses (n : Nat) (a h : Nat → Int) (packedH : Nat → Int) (b scale : Int) :=
+  allAt n (fun i => packedH i == pack n b (fun j => h (i*n+j))) &&
+  allAt n (fun i => (List.range n).foldl (fun s k => s+a (i*n+k)*packedH k) 0 ==
+    scale * b^i)
+theorem all_coefficients_packed : sourceSum = targetSum := by decide
+theorem source_bounds : maxOK 207 sa 8 && maxOK 207 sb 8 && maxOK 207 sc 8 = true := by decide
 theorem D_selected : allAt (18*18) (fun k => mD k == dentry dr[k/18]! (k%18)) = true := by decide
 theorem Z_selected : allAt (27*27) (fun k => mZ k == zentry zr[k/27]! (k%27)) = true := by decide
-theorem D_inverse : allAt (18*18) (fun k => productEntry 18 mD hD (k/18) (k%18) ==
-    (if k/18=k%18 then scaleD else 0)) = true := by decide
-theorem Z_inverse : allAt (27*27) (fun k => productEntry 27 mZ hZ (k/27) (k%27) ==
-    (if k/27=k%27 then scaleZ else 0)) = true := by decide
-theorem scales_positive : 0 < scaleD ∧ 0 < scaleZ := by decide
+theorem D_inverse_packed : inverses 18 mD hD packedHD radixD scaleD = true := by decide
+theorem Z_inverse_packed : inverses 27 mZ hZ packedHZ radixZ scaleZ = true := by decide
+theorem inverse_bounds : maxOK 324 mD maxMD && maxOK 324 hD maxHD &&
+    maxOK 729 mZ maxMZ && maxOK 729 hZ maxHZ = true := by decide
+theorem radices : 23*8^3+4 < coeffBase ∧ 18*maxMD*maxHD+scaleD < radixD ∧
+    27*maxMZ*maxHZ+scaleZ < radixZ ∧ 0 < scaleD ∧ 0 < scaleZ := by decide
 
-#print axioms all_coefficients
+#print axioms all_coefficients_packed
+#print axioms source_bounds
 #print axioms D_selected
 #print axioms Z_selected
-#print axioms D_inverse
-#print axioms Z_inverse
-#print axioms scales_positive
+#print axioms D_inverse_packed
+#print axioms Z_inverse_packed
+#print axioms inverse_bounds
+#print axioms radices
 end IncidenceCertificate

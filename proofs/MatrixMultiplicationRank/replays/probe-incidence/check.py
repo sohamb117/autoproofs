@@ -57,6 +57,15 @@ def nat_array(name, data):
     return f"def {name} : Array Nat := #[" + ",".join(map(str,data)) + "]\n"
 
 
+def packed_rows(name, matrix, base):
+    out = [f"def {name} : Nat → Int"]
+    for i in range(matrix.rows):
+        val = sum(int(matrix[i,j])*base**j for j in range(matrix.cols))
+        out.append(f"  | {i} => {val}")
+    out.append("  | _ => 0")
+    return "\n".join(out)+"\n"
+
+
 def witness(mat, scale, tag):
     whole = scale*mat
     assert all(x.is_Integer for x in whole)
@@ -64,7 +73,13 @@ def witness(mat, scale, tag):
     den = math.lcm(*(int(x.q) for x in inv))
     back = den*inv
     assert whole*back == den*sympy.eye(mat.rows)
-    return table("m"+tag,whole,mat.rows) + table("h"+tag,back,mat.rows) + f"def scale{tag} : Int := {den}\n"
+    maximum = max(abs(int(v)) for v in whole)
+    inv_max = max(abs(int(v)) for v in back)
+    base = 2*(mat.rows*maximum*inv_max+den)+1
+    return (table("m"+tag,whole,mat.rows) + table("h"+tag,back,mat.rows) +
+        packed_rows("packedH"+tag,back,base) +
+        f"def scale{tag} : Int := {den}\ndef radix{tag} : Int := {base}\n" +
+        f"def maxM{tag} : Int := {maximum}\ndef maxH{tag} : Int := {inv_max}\n")
 
 
 def main():

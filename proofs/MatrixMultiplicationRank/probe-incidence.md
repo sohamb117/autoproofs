@@ -40,6 +40,20 @@ The branch giving Z imposes more than the vanishing of its maximal minors. For g
 
 Suppose M belongs to the Z kernel at this probe. If a nonzero u annihilates its image, write M(Bᵢ)=dᵢAᵢη. For every i with uAᵢη≠0, we have dᵢ=0 and hence M(Bᵢ)=0. Those Bᵢ span their entire space, so M=0. Thus every nonzero Z witness has rank three as a map into X. This gives a further obstruction when the kernel is nonzero but its maps have deficient rank at a probe satisfying the stated genericity condition. The spanning fact is also used in Ivanov's normalization lemma.
 
+### Support of a middle-factor witness
+
+Write G={i : dᵢ≠0} for a nonzero witness M at a generic probe. Its transpose defines an injective map from X* to the three-by-two input matrices annihilating η, with image a three-dimensional space H. Let B(u) denote that physical input for u∈X*. Testing the algorithm on B(u) uses only G, since its middle coefficient is dᵢuAᵢη. The vectors vᵢ, i∈G, span X because the map M is onto and the middle factors span their full space. Select three independent vᵢ. For any first input A, adding ηv with v∈X* leaves B(u)A unchanged. Choose v linearly in A to set to zero the three selected first forms. This yields an algorithm for the full restricted multiplication H on three right-hand columns with at most |G|−3 products. Therefore |G|≥12, and |G|≥15 whenever H lacks a complex rank-one basis. [Three-dimensional restriction theorem](three-dimensional-quotients.md)
+
+There is also a quadratic restriction. For rank-one first inputs ηv the product B(u)ηv vanishes. Its coefficient identities for all u,v give
+
+    Σᵢ∈G dᵢ (vᵢvᵢᵀ) ⊗ Cᵢ = 0.
+
+Hence |G|≥dim span{vᵢvᵢᵀ}+dim span{Cᵢ : i∈G}. Over the complex numbers the first dimension is at least five. Indeed, the active directions cannot lie in the union of two projective lines with equations u and v. Otherwise the nonzero middle input B(u) would evaluate to zero on every Bᵢ with vAᵢη≠0, contradicting the spanning property above. If the symmetric squares spanned at most four dimensions, at least two independent conics would contain all the directions. Their pencil contains a singular conic, because the determinant of a three-by-three symmetric matrix is homogeneous of degree three and a nonconstant homogeneous binary cubic has a projective root over the complex numbers. The identically zero determinant case works as well. A nonzero singular plane conic over the complex numbers is the union of two lines, possibly equal. This gives the contradiction.
+
+In particular, the active directions with uAᵢη≠0 span X for every u≠0: otherwise all directions are covered by ker u and one more plane. The three independent forms eliminated above can therefore be chosen within the active support of each prescribed B(u). Since its slice has matrix rank 3 rank B(u), its support has size at least 3+3 rank B(u). In this family each rank-one test detects at least six terms and each rank-two test at least nine.
+
+If the images of H span Z, the last-factor span on G has dimension nine by the restricted output flattening. Thus **every full-output witness uses at least fourteen terms**. At |G|=14 the projected first-factor directions lie on a unique smooth conic, and H has a complex rank-one basis by the 3m/4m classification. The same exclusions apply to rational formulas by extending scalars. These constraints hold without requiring any coefficient images to concentrate in a plane.
+
 ## Eighteen prescribed pairs with minimum completion length 23
 
 Use source formula 76eb8a06dc395942156a0624007baca7185e3ebf, cyclically rotating its axes to (source B, source C, source A). For both probes take (1,5,19). Prescribe the projective first and last factors on indices 0,4,6,10,16,17,18,20,21, and the projective first and middle factors on indices 1,2,3,7,8,11,14,15,19. All eighteen indices are distinct. On these prescribed rows one 18×18 minor of D and one 27×27 minor of Z respectively have determinants
@@ -48,9 +62,9 @@ Use source formula 76eb8a06dc395942156a0624007baca7185e3ebf, cyclically rotating
 
 Thus every algorithm containing these eighteen pairs has length at least 23. The source formula verifies all 729 rational coefficient identities and attains 23. This is a restriction on an algorithm that contains the specified pairs. Other rational 22-term lists remain an open case. [Pinned source dataset](https://github.com/dronperminov/rank23_3x3_dataset/tree/500c2942cf213d8506a9be76118d3c8d06ba5c05)
 
-The [Lean proof](ProbeIncidence.lean) checks the coefficient contraction, symmetry of the interpolating map, matrix orthogonality and rank inequality. The kernel-dimension identifications and the simultaneous-probe argument are proved above. The replay checks all source coefficients and both determinants by exact rational arithmetic, and generates integer-scaled minors and inverses for a separate Lean kernel check. Fetch the source with the pinned revision, then run the following from this repository. [Replay code](replays/probe-incidence/check.py)
+The [Lean proof](ProbeIncidence.lean) checks the coefficient contraction, symmetry of the interpolating map, matrix orthogonality and rank inequality. The kernel-dimension identifications and the simultaneous-probe argument are proved above. The replay checks all source coefficients and both determinants by exact rational arithmetic. Its generated Lean certificate packs the 729 signed coefficients into the integer obtained by evaluating at radix 65537. The coefficient-error magnitude is at most 23·8³+4. Each scaled inverse row is likewise packed at a radix larger than the explicit product-error bound. Zero evaluations force every signed error coefficient to vanish, by reducing modulo the radix and proceeding by induction. The general lemma is `ProbeIncidence.horner_zero`. The generated checks separately verify the source bound, the exact incidence matrix entries and both inverse bounds. Fetch the source with the pinned revision, then run the following from this repository. [Replay code](replays/probe-incidence/check.py)
 
 ```bash
 python proofs/MatrixMultiplicationRank/replays/probe-incidence/check.py /path/to/3x3x3_m23_76eb8a06dc395942156a0624007baca7185e3ebf_Q.txt --lean /tmp/IncidenceCertificate.lean
-lake env lean /tmp/IncidenceCertificate.lean
+lake env lean -j 1 /tmp/IncidenceCertificate.lean
 ```

@@ -111,6 +111,58 @@ theorem symmetric_interpolation (A B C : T → TensorDefect.M I F)
   intro t _
   ring
 
+/-- A witness from the middle-factor pencil imposes simultaneous quadratic
+relations on the projected first factors and the original last factors. -/
+theorem middle_square_zero (A B C : T → TensorDefect.M I F)
+    (exactness : TensorDefect.Formula A B C) (η : I → F)
+    (M : I → I → I → F) (d : T → F)
+    (hits : ∀ t p, (∑ y, ∑ z, M p y z * B t y z) = d t * probe A η t p)
+    (kills : ∀ p z, ∑ y, M p y z * η y = 0) (p q k l : I) :
+    ∑ t, d t * probe A η t p * probe A η t q * C t k l = 0 := by
+  classical
+  simp_rw [← hits]
+  calc
+    _ = ∑ y, ∑ z, M p y z * ∑ t, probe A η t q * B t y z * C t k l := by
+      simp only [Finset.sum_mul,Finset.mul_sum]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro y _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro z _
+      apply Finset.sum_congr rfl
+      intro t _
+      ring
+    _ = _ := by
+      simp_rw [contracted A B C exactness]
+      by_cases eq : l=q <;> simp [eq,mul_ite,Finset.sum_ite_eq,Finset.sum_ite_eq',kills]
+
+/-- Evaluating a bounded signed coefficient list at one integer detects
+its vanishing. This is used for the concrete exact-integer replay. -/
+def horner (base : ℤ) : List ℤ → ℤ
+  | [] => 0
+  | x :: xs => x + base * horner base xs
+
+theorem horner_zero (base : ℤ) (hb : base ≠ 0) (xs : List ℤ)
+    (bounded : ∀ x ∈ xs, x.natAbs < base.natAbs) (vanish : horner base xs = 0) :
+    ∀ x ∈ xs, x=0 := by
+  induction xs with
+  | nil => simp
+  | cons a tail ih =>
+    change a + base * horner base tail = 0 at vanish
+    have dv : base ∣ a := by
+      refine ⟨-horner base tail, ?_⟩
+      rw [mul_neg]
+      omega
+    have az := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs dv (bounded a (by simp))
+    have tz : horner base tail = 0 := by
+      rw [az,zero_add,mul_eq_zero] at vanish
+      exact vanish.resolve_left hb
+    have ht := ih (fun x hx => bounded x (by simp [hx])) tz
+    simpa [az] using ht
+
+#print axioms horner_zero
+#print axioms middle_square_zero
 #print axioms contracted
 #print axioms symmetric_interpolation
 #print axioms product_zero
