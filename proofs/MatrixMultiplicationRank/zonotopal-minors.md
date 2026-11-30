@@ -29,7 +29,7 @@ Indeed, any polynomial in \(P_k(X)\) has degree at most \(m(H)\) on every line \
 
 The external zonotopal space theorem of Holtz and Ron identifies the span of all squarefree indexed products with the common kernel of the directional derivatives of orders \(m(H)+1\) at the facet normals \(H\). Because the products are homogeneous, its degree-\(k\) component is precisely \(P_k(X)\). The real-space theorem descends to rational coefficients by Gaussian elimination. In characteristic zero the derivative condition says exactly that every parallel line restriction has degree at most \(m(H)\). For each minor of \(S(K+tH)\), its degree in \(t\) is at most \(\operatorname{rank}S(H)=3\operatorname{rank}(H)\). This follows by multilinearity in the columns, since choosing more columns from the direction matrix gives a vanishing determinant. Hence (3) implies (1). Taking the full determinant gives (2). [Holtz and Ron, *Zonotopal algebra*, Theorem 4.10(5)](https://doi.org/10.1016/j.aim.2011.02.012)
 
-For an actual decomposition, the coefficient of each indexed product is the product of the corresponding minors of the same two matrices \(B,C\). The theorem above leaves those compatibility conditions open. The seven lists and the unrestricted rational rank question remain unresolved.
+For an actual decomposition, the coefficient of each indexed product is the product of the corresponding minors of the same two matrices \(B,C\). The theorem above leaves those compatibility conditions open. Subsequent matrix-valued probes used compatibility between the two factors and excluded all seven lists. The unrestricted rational rank question remains open. [Fixed-list certificates](matrix-probes.md)
 
 ## Exact replay
 

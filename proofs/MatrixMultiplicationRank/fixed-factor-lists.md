@@ -8,7 +8,7 @@ Start with any one of the first 100 formulas in the zero-based Perminov corpus. 
 | 85 | 2 | 19, 20, 22 |
 | 86 | 2 | 0 |
 
-The seven remaining lists satisfy the tested conditions. No rank-22 formula has been constructed from them. The conclusions concern these fixed lists; the unrestricted rational rank remains open.
+The seven lists in the table survived this first round. A subsequent matrix-valued test excluded all seven over the rationals, bringing the total to **6,900 of 6,900**. The unrestricted rational rank remains open. [Complete fixed-list certificates](matrix-probes.md)
 
 ## Slice inequalities
 
