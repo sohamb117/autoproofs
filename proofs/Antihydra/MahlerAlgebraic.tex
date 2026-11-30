@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{{\large\bfseries #1}\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\hdr {\LARGE\bfseries Algebraic constants, repeated blocks and sparse digits}\par
+\smallskip
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $p_n=h_n\bmod2$, and
+$E(N)=\sum_{n<N}(1-p_n)$. Put $q=2/3$ and $\xi=\lim h_nq^n$.
+The exact representation for this seed gives
+\[
+   h_n-1+f_n=\xi q^{-n},\qquad
+   3f_n=1-p_n+2f_{n+1},\qquad 0<f_n<1.
+\]
+In particular $7<\xi<8$. We prove two consequences of the hypothesis that
+$\xi$ is algebraic over $\Q$. Its algebraicity is unknown.
+\begin{enumerate}
+\item For each $\delta>0$, if the parity blocks of length $k$ starting at $i<j$
+agree and $k\ge\delta j$, then $j$ is bounded in terms of $\delta$.
+Hence the number $p(k)$ of different length-$k$ factors satisfies
+$p(k)/k\to\infty$.
+\item If $\xi$ has degree $d$, there are constants $c>0$ and $N_0$ such that
+\[
+       \min\big\{E(N),\,N-E(N)\big\}\ge cN^{1/(d+1)}\qquad(N\ge N_0).
+\]
+An effective inequality on page four also applies when the real value is
+only near a polynomial root. The digit-count proof uses elementary arithmetic.
+\end{enumerate}
+The target for nonhalting remains $3E(N)\ge N$ for every $N$.
+
+\sect{Repeated blocks give simultaneous approximations}
+Write $j=i+m$ with $m>0$ and $g=h_j-h_i$. Matching $k$ parity bits gives
+\[
+  2^k(h_{j+k}-h_{i+k})=3^k g,\qquad
+  f_j-f_i=q^k(f_{j+k}-f_{i+k}).
+\]
+In particular $2^k\mid g$ and $|f_j-f_i|<q^k$. Use the positive integer vector
+\[
+   A=3^j,\qquad B=3^i2^m,\qquad Z=2^j g.
+\]
+It satisfies $A\le Z\le 8A$. For the lower bound,
+$h_j\le4(h_j-h_i)$ follows from $h_i\ge8$, $i<j$ and the one-step
+recurrence. Also $2^j(h_j-1)\ge7\cdot3^j$. The upper bound follows
+from $2^j h_j\le 8\cdot3^j$. The real linear form and the integer
+divisibility give
+\[
+ |\xi(A-B)-Z|=2^j|f_j-f_i|<2^j q^k,\qquad 2^{j+k}\mid Z.
+\]
+Consequently $|\xi(A-B)-Z|\,|Z|_2<3^{-k}$, with $|2|_2=1/2$.
+
+\newpage
+\hdr \sect{Excluding the rational hyperplanes}
+We use Schlickewei's $S$-adic Subspace Theorem [1] with the places
+$\infty,2,3$. The forms at infinity are $A,B,\xi(A-B)-Z$.
+At $2$ and $3$ use the coordinates. Each system is independent.
+The pure coordinates $A,B$ contribute one to the full product, and
+$|Z|_3\le1$. If $k\ge\delta j$, the product is below a fixed negative
+power of the largest coordinate $H\le8\cdot 3^j$ for all large $j$.
+The theorem places the vectors on finitely many proper rational hyperplanes.
+The integral-vector version also follows from the primitive-vector version:
+dividing by a common divisor $g$ multiplies the full product by at most one,
+since $g\,|g|_2|g|_3\ge1$.
+
+Clear the denominators of one such hyperplane and write it as
+$aA+bB+cZ=0$. If $a\ne0$, then $2^m$ divides $a$ because $A$ is odd and
+$2^m$ divides $B$ and $Z$. If $a=0$, then $c\ne0$ and
+$3^j=A\le Z\le |b|B$.
+Thus $(3/2)^m\le|b|$. In both cases $m$ is bounded in terms of the
+hyperplane, giving finitely many possible lags.
+
+For a fixed lag $m$, use $(A,Z)$ with real forms
+$A,\xi(1-q^m)A-Z$. The second is the same real form as before.
+The bound $3^{-k}$ now puts the pairs on finitely many rational lines
+$aA+bZ=0$. Positivity forces $a\ne0$, so $2^{j+k}\mid a$ since
+$A$ is odd. This bounds $j$ and proves the first assertion.
+
+For any positive integer $D$, apply the assertion with $\delta=1/(D+1)$.
+For all sufficiently large $k$ the $Dk+1$ words starting at positions
+$k,k+1,\ldots,(D+1)k$ are distinct. Equality of any two would give
+$k\ge j/(D+1)$ at a second start $j$ exceeding the asserted bound.
+Thus $p(k)>Dk$ eventually. A constant run of length $r$ starting at $i$
+has identical $(r-1)$-blocks at $i$ and $i+1$, hence $r=o(i)$ along
+unbounded starts. This argument works for overlapping blocks as well.
+
+\sect{Two evaluations of one digit series}
+For the rest of the proof let $b_n$ be either $1-p_n$ or $p_n$, and
+$A(z)=1+\sum_{n\ge0} b_nz^n$. Let $A_R(z)=1+\sum_{n<R}b_nz^n$.
+The recurrence gives the following finite identities:
+\[
+ \begin{array}{c|c|c|c}
+ b_n&\tau&A_R(q)-\tau&\lambda=A(q)\text{ over }\mathbb R\\ \hline
+ 1-p_n&-20&3q^R(h_R-1)&3\xi-20\\
+ p_n&25&-3q^R h_R&25-3\xi
+ \end{array}
+\]
+Thus $A_R(q)-\tau=q^R z_R$ for an integer $z_R$. These identities also
+show that $A(q)=\tau$ in $\Q_2$.
+
+\newpage
+\hdr \sect{Integral carries without an algebraicity assumption}
+Fix $Q(X)=\sum_{u=0}^D Q_uX^u\in\Z[X]$ of degree $D\ge2$ with
+$Q_D>0$ and $Q(\tau)=0$. Write $Q(X)=(X-\tau)P(X)$ with $P\in\Z[X]$
+and $Q(A(z))=\sum_{n\ge0}c_nz^n$. Define
+\[
+ I_R=-q^{-R}\sum_{n<R}c_nq^n,\qquad
+ T_R=\sum_{n\ge R}c_nq^{n-R},\qquad T_R-I_R=q^{-R}Q(\lambda).
+\]
+Every $I_R$ is an integer. Its defining expression lies in $\Z[1/2]$
+because $q^{n-R}=3^{R-n}/2^{R-n}$. Also $Q(A_R(z))$ agrees through
+degree $R-1$ with $Q(A(z))$. Thus, for some $U_R\in\Z[z]$,
+\[
+   Q(A_R(z))=\sum_{n<R}c_n z^n+z^RU_R(z).
+\]
+This holds at $R=0$ as well. The finite seed identity gives
+$I_R=U_R(q)-z_RP(A_R(q))\in\Z[1/3]$. The two localizations intersect in
+$\Z$. The carries obey $I_R=c_R+qI_{R+1}$.
+
+Put $H=\sum |Q_u|$, $C=\sum 2^u|Q_u|$ and $G=(D-1)!\,3^D$.
+There are at most $(n+1)^{u-1}$ ordered $u$-tuples of nonnegative integers
+of sum $n$ for $u\ge1$. Each digit coefficient is at most two, so
+$|c_n|\le C(n+1)^{D-1}$. The convergent moment
+$\sum_{s\ge0}(1+s)^{D-1}q^s$ is at most $G$, since
+$(1+s)^{D-1}\le(D-1)!\binom{s+D-1}{D-1}$.
+
+\sect{Positive carries inside a gap}
+Put $S=\operatorname{supp}A$, so $0\in S$. For every $s\ge8$ there is a
+nonzero $b_t$ in $[s,2s)$. Otherwise the $s$ heights there have constant
+parity. In an all-even run $2^s\mid h_s$ and in an all-odd run
+$2^s\mid(h_s-1)$. This would give $4^s\le2^s h_s\le8\cdot3^s$,
+contradicting $(4/3)^s>8$. Thus for each $L\ge40$ there is
+$t\in S\cap[L/5,L/2]$, by taking $s=\lfloor L/4\rfloor$.
+
+Let $S'$ be the $(D-1)$-fold sumset of $S$. On a gap $(a,a+L)$
+disjoint from $S'$, with $a\in S'$, the coefficients $c_n$ are nonnegative:
+every lower-degree term vanishes there because $0\in S$. At $a+t$ the
+leading term contributes at least one, since $a+t\in DS$.
+
+Fix $N\ge1$ and define $W=CG(N+1)^{D-1}$. Choose an integer $K\ge40$
+with $Wq^{\lfloor K/2\rfloor}\le1/4$. If $a+L\le N$ and $L\ge K$,
+the total absolute contribution from indices $n\ge a+L$ in $T_{a+t}$
+is at most $Wq^{L-t}\le1/4$. Here
+$(a+L+s+1)^{D-1}\le(N+1)^{D-1}(s+1)^{D-1}$.
+If $|Q(\lambda)|\le q^N/4$, then $|T_R-I_R|\le1/4$ for $R\le N$.
+It follows that $I_{a+t}\ge1$ because the integer $I_{a+t}$ is at least
+$1-1/4-1/4$. Recursing backwards gives $I_R\ge1$ for all
+$R\in(a,a+t]$, at least $L/5$ indices.
+
+\newpage
+\hdr \sect{An effective estimate for every prefix}
+With $N,K,H,D$ as above and $M=1+\sum_{n<N}b_n$, we have
+\[
+ \boxed{\quad |Q(\lambda)|\le q^N/4\quad\Longrightarrow\quad
+  N\le 15H M^D+ K(1+M^{D-1})+10.\quad}
+\]
+For $N\le K$ the estimate is immediate. For $N>K$, use the points of $S'$
+below $N-K$ as left endpoints, adjoining $N-K$ as the final right endpoint.
+There are at most $M^{D-1}$ such left endpoints by counting ordered tuples.
+Since $0\in S'$, the intervals cover $[0,N-K)$. Those shorter than $K$
+have total length at most $KM^{D-1}$. The positive integer carries already
+found on the long intervals therefore give
+\[
+ N-K-KM^{D-1}\le5\sum_{0\le R<N-K}|I_R|.
+\]
+
+For $n<N$, the total weight of $|c_n|$ in the sum of absolute real tails
+is at most $(1-q)^{-1}=3$. The nonnegative coefficients of $A$ give
+$\sum_{n<N}|c_n|\le\sum |Q_u|M^u\le HM^D$. For $n\ge N$ the sum of
+weights is at most $3q^{n-N+K}$, so these terms contribute at most
+$3Wq^K\le3/4$. Finally,
+\[
+ \sum_{R<N-K}|T_R-I_R|
+   \le\tfrac14\sum_{R<N}q^{N-R}\le\tfrac12 .
+\]
+Combining the estimates yields the displayed bound.
+
+If $\xi$ is algebraic of degree $d$, then the affine transform $\lambda$ has
+the same degree. Choose its degree-$d$ integer minimal polynomial $P$
+with positive leading coefficient and $Q=(X-\tau)P$. Now $D=d+1$ and
+$Q(\lambda)=0$. The smallest allowable $K$ is $O_Q(\log(N+2))$.
+When $M\le N^{1/D}$ the error term $K(1+M^{D-1})+10$ is $o(N)$,
+giving $M^D\ge N/(30H)$ eventually. The case $M>N^{1/D}$ already gives
+the required count. Apply the argument separately to both digits. The
+threshold can be computed from a specified $Q$.
+
+\sect{Verification and prior work}
+Lean 4.19 checks the repeated-block product estimate, height bounds, escape
+from each plane and line, the bounded-matching conclusion, and the
+factor-complexity conclusion. The published algebraic-coefficient Subspace
+Theorem is an explicit hypothesis named \texttt{AlgebraicRealSubspace}
+in \texttt{MahlerCollision.lean}. The separate module
+\texttt{MahlerCarries.lean} verifies the seed identities, the finite polynomial split and the
+rational denominator argument for integral carries. The gap count, effective
+inequality and final power bound above are written proofs. Neither theorem supplies the linear lower bound for nonhalting.
+
+The integer-tail counting argument adapts the binary expansion method of
+Bailey, Borwein, Crandall and Pomerance [2, Sections 6--7]. For the same
+class of ceiling orbits, Stephan [3] proves that linear factor complexity
+forces irrationality of the associated constant; the repeated-block result
+here also excludes algebraic irrational constants for such a word.
+
+\small
+[1] H. P. Schlickewei, \emph{On linear forms with algebraic coefficients and Diophantine
+equations}, J. Number Theory 9 (1977), 370--380.
+\href{https://www.sciencedirect.com/science/article/pii/0022314X77900737}{Primary theorem}; see also
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{J.-H. Evertse's formulation}.\par
+[2] D. H. Bailey, J. M. Borwein, R. E. Crandall, C. Pomerance,
+\emph{On the binary expansions of algebraic numbers}, J. Th\'eor. Nombres Bordeaux 16
+(2004), 487--518. \href{https://doi.org/10.5802/jtnb.457}{Publisher's article}.\par
+[3] R. Stephan, \emph{Transcendence criteria for the minimal word of the rational
+base $3/2$}, 2026. \href{https://arxiv.org/abs/2609.19007}{arXiv:2609.19007}.
+\end{document}
