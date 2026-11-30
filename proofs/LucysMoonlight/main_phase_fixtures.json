@@ -1,0 +1,110 @@
+[
+  {
+    "target_a": 2,
+    "main_updates": 1,
+    "boundary": [
+      0,
+      38
+    ],
+    "dfa_states": 7,
+    "result": {
+      "ok": false,
+      "kind": "forbidden_zero",
+      "state": [
+        0,
+        38
+      ],
+      "word": [
+        2,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "target_a": 12,
+    "main_updates": 6,
+    "boundary": [
+      1,
+      6344
+    ],
+    "dfa_states": 29,
+    "result": {
+      "ok": false,
+      "kind": "forbidden_reset",
+      "state": [
+        1,
+        6344
+      ],
+      "word": [
+        5,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "target_a": 14,
+    "main_updates": 7,
+    "boundary": [
+      1,
+      16934
+    ],
+    "dfa_states": 36,
+    "result": {
+      "ok": false,
+      "kind": "forbidden_reset",
+      "state": [
+        1,
+        16934
+      ],
+      "word": [
+        5,
+        1,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "target_a": 30,
+    "main_updates": 16,
+    "boundary": [
+      1,
+      115528696
+    ],
+    "dfa_states": 128,
+    "result": {
+      "ok": true,
+      "kind": "verified_main_phase",
+      "dfa_states": 128,
+      "product_states_by_branch": {
+        "main0": 219,
+        "main1": 344,
+        "main2": 260
+      },
+      "rank": "first counter a",
+      "macro_step_bound": "at most the supplied first counter"
+    }
+  },
+  {
+    "large_checkpoint_metadata": {
+      "source": "proofs/LucysMoonlight/checkpoints.json",
+      "macro_step": 6822,
+      "a_decimal_sha256": "d67acfaca1cad74beb1e9039010e0a03521911bcd2b513cf0061180728829806",
+      "a_decimal_digits": 2902,
+      "b": 8
+    }
+  }
+]

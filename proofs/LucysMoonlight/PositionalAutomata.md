@@ -131,15 +131,17 @@ results and solver UNSAT reports are native evidence, not Lean certificates.
 
 The recorded native result excludes candidates with at most five states.
 Six states returned UNKNOWN at the shared deadline; seven and eight were
-not attempted. No candidate passed the exact checker. The record retains
-304 live transition implications and 33 explicit halting negatives from
-the last run. A bounded continuation can reuse them with:
+not attempted. No candidate passed the exact checker. The first record
+retained 304 live transition implications and 33 explicit halting negatives.
+A subsequent six-state continuation rejected 54 further candidates and
+again returned UNKNOWN. Its `boolean_six_resume` trial now retains 351 live
+edges and 40 halting negatives. A bounded continuation can reuse them with:
 
 ```sh
 python proofs/LucysMoonlight/positional_synth.py --states 6 --encoding boolean \
   --seconds 110 --external-seconds 120 \
   --seed-implications proofs/LucysMoonlight/positional_results.json \
-  --seed-trial boolean_six --output /tmp/lucy-positional-six-next
+  --seed-trial boolean_six_resume --output /tmp/lucy-positional-six-next
 ```
 
 This continuation command is supplied for future work; it is not an

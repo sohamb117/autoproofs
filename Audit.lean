@@ -124,3 +124,15 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.Safety.semilinear_safe_empty
 #print axioms Autoproofs.LucysMoonlight.Safety.not_semilinear_safe_nonempty
 #print axioms Autoproofs.LucysMoonlight.Safety.no_semilinear_blank_invariant
+#print axioms Autoproofs.LucysMoonlight.funded_main_step
+#print axioms Autoproofs.LucysMoonlight.main_relation_iff
+#print axioms Autoproofs.LucysMoonlight.main_phase_certificate_halts
+#print axioms Autoproofs.LucysMoonlight.blank_halts_of_main_phase_certificate
+#print axioms Autoproofs.LucysMoonlight.actualMachine_halts_of_main_phase_certificate
+#print axioms Autoproofs.LucysMoonlight.MainPhaseAutomata.linear_carry_iff
+#print axioms Autoproofs.LucysMoonlight.MainPhaseAutomata.table_accepts_iff
+#print axioms Autoproofs.LucysMoonlight.MainPhaseAutomata.product_certificate_sound
+#print axioms Autoproofs.LucysMoonlight.MainPhaseAutomata.checked_tables_preserve
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.exists_decode
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.joint_numeric_preservation
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.numeric_main_phase_certificate

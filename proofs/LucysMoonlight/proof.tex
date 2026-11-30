@@ -376,18 +376,17 @@ checkers. Nonadditive weights and other encodings are outside this claim.
 The obstruction does not imply that Lucy halts. If the blank orbit is
 infinite, its reachable set is a nonsemilinear safety invariant.
 
-\textbf{Verification and remaining gap.} \texttt{Proof.lean} imports only
-Lean's core \texttt{omega} tactic, so its checks do not require the mathlib
-cache. The main theorem is \texttt{blank\_halting\_time\_lower\_bound}
-in the namespace \texttt{Autoproofs.LucysMoonlight}.
-The local \texttt{Audit.lean} prints its axioms and those of the checkpoint
-and supporting results. There are no \texttt{sorry} placeholders or
-extra axioms in this development.
+\textbf{Verification and remaining gap.} These Lucy modules use core Lean;
+the targeted checks below do not need the mathlib cache. The standalone
+\texttt{Audit.lean} prints the axioms of the checkpoint, machine bridge,
+and supporting theorems. There are no \texttt{sorry} placeholders or
+extra axioms.
 
 \begin{samepage}
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.SemilinearSafety \
+lake build proofs.LucysMoonlight.PairedTernary \
+  proofs.LucysMoonlight.SemilinearSafety \
   proofs.LucysMoonlight.AffineClock \
   proofs.LucysMoonlight.CheckpointParity \
   proofs.LucysMoonlight.Counterexamples \
@@ -417,9 +416,17 @@ counters, allowing nonsemilinear predicates. Its finite carry-automaton
 checker and bounded search are documented in \texttt{PositionalAutomata.md}.
 No invariant has been verified; the checker itself is native code, not
 a Lean soundness theorem.
+A separate main-phase certificate instead excludes resets and allows
+halting states. If such a predicate contains the large checkpoint and is
+closed under the three main rules, decreasing fuel proves a halt in at
+most \(A\) further macro transitions. \texttt{MainPhaseCertificate.lean}
+checks that conditional argument and its actual-machine consequence;
+it supplies no predicate containing the large checkpoint.
 
+\begingroup\small
 \textbf{Sources.} Checked November 30, 2026.
 \begin{itemize}
+\setlength{\itemsep}{0pt}
 \item Seymour Ginsburg and Edwin H. Spanier,
 \href{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf}{Semigroups, Presburger formulas, and languages},
 Pacific Journal of Mathematics 16(2), 285--296 (1966), Theorem~1.3,
@@ -432,11 +439,12 @@ the article, not the current champion.
 \item \href{https://wiki.bbchallenge.org/wiki/Lucy\%27s_Moonlight}{BusyBeaverWiki},
 Lucy's Moonlight: machine provenance and open question.
 \item \href{https://github.com/rwst/bbchallenge/blob/main/1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA/machine.lean}{rwst/bbchallenge, machine.lean}:
-formal macro rules and \texttt{tm\_halt\_iff\_math}; inspected blob
+formal macro rules and \texttt{tm\_halt\_iff\_math}; inspected blob:\newline
 \texttt{0a0159384da9f7f091494f3d09e5b31aa46f9d3f}. Its Lean toolchain
 differs from this repository's.
 \item \href{https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_HHH0RA.lean}{google-deepmind/cryptids, Lucy's Moonlight acceleration}:
 additional formal reductions and halting equivalences. These equivalences
 do not assert that the blank-tape machine halts.
 \end{itemize}
+\endgroup
 \end{document}

@@ -25,3 +25,6 @@ import proofs.LucysMoonlight.CheckpointParity
 import proofs.LucysMoonlight.AffineClock
 import proofs.LucysMoonlight.MachineBounds
 import proofs.LucysMoonlight.SemilinearSafety
+import proofs.LucysMoonlight.MainPhaseCertificate
+import proofs.LucysMoonlight.MainPhaseAutomata
+import proofs.LucysMoonlight.PairedTernary

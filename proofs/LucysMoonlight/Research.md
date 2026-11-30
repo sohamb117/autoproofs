@@ -72,6 +72,9 @@ The table routine itself is tested, not extracted from Lean.
 
 ```
 lake build proofs.LucysMoonlight.SemilinearSafety \
+  proofs.LucysMoonlight.MainPhaseCertificate \
+  proofs.LucysMoonlight.MainPhaseAutomata \
+  proofs.LucysMoonlight.PairedTernary \
   proofs.LucysMoonlight.AffineClock proofs.LucysMoonlight.CheckpointParity \
   proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
@@ -497,6 +500,12 @@ can seed a future search without repeating the discarded candidates.
 Search budgets, counterexamples, and reproduction commands are preserved
 with the learner artifacts.
 
+A six-state continuation reused those constraints, rejected 54 further
+candidates, and again returned UNKNOWN within its 110/120-second limits.
+It retained 351 exact edges and 40 halting negatives. The native exclusion
+through five states is unchanged; seven states was not attempted. The
+latest seed is `positional_results.json` trial `boolean_six_resume`.
+
 ## Other exact restrictions found during this search
 
 `MainOrbitObstructions.md` gives mathematical proofs that the universal
@@ -514,3 +523,52 @@ over all funded checkpoint phases for `B_next=ceil(8*B/3)`. The general
 counterexample need not be blank-reachable; other ordinal codings and
 narrower reachable invariants remain open. Both notes
 are mathematical arguments, not Lean theorems or decisions of the machine.
+
+## A certificate for halting in the next main phase
+
+The next search aims directly at halting from the certified large checkpoint.
+Its candidate predicate `J` contains `(A,8)`, excludes every `(0,b)` and
+`(1,3*q+2)`, and is closed under the three main-transition relations. Halting
+states are allowed. Every accepted nonhalting state then has a main successor
+with smaller first counter. At first counter one, residue zero would force
+forbidden counter zero and residue two is forbidden directly; residue one
+halts. Strong induction proves a halt within at most `a` macro transitions
+from every accepted `(a,b)`.
+
+`MainPhaseCertificate.lean` checks this implication and its composition with
+the known prefix and actual-machine bridge. Its arithmetic theorem uses only
+`propext` and `Quot.sound`; the actual-machine corollary additionally uses
+`Classical.choice` through the existing bridge. These are conditional
+theorems: no predicate containing the large checkpoint is supplied.
+
+`main_phase_checker.py` checks positional DFA candidates using the exact
+three main-relation products and two regular forbidden languages.
+`MainPhaseCertificates.md` states the contract and remaining formal
+checker-to-predicate obligation. A finite-language fixture for `(30,8)`
+passes; fixtures that reset or reach counter zero fail. These fixtures test
+the certificate method, not the unknown large checkpoint. The new learner
+uses the large checkpoint as its positive seed and permits halting states;
+the earlier nonhalting learner's blank-positive and halt-negative samples
+are deliberately not reused.
+
+`MainPhaseAutomata.lean` proves the generic word-level carry identities and
+finite product-invariant argument in core Lean. Table completeness is an
+explicit hypothesis: sound individual edges alone cannot justify closure.
+`PairedTernary.lean` supplies the natural-counter representation, padding,
+word alignment, and forbidden-language arguments. Its final constructor
+produces a numeric `MainPhaseCertificate` from explicitly stated local
+rejecting subsets and universal main-word preservation. The concrete carry
+and DFA tables, their finite proof obligations, and the actual checkpoint
+membership still need to be supplied. These general lemmas do not assert
+soundness of an arbitrary Python execution or provide the missing target
+certificate.
+
+The bounded actual-checkpoint trial returned native UNSAT for two and three
+states. At four states it rejected 65 candidates and timed out, retaining
+409 valid main edges. A second, bounded run pinned the target's accepting
+endpoint by state renaming and learned a batch of nine counterexamples
+from one candidate; its next solver call returned UNKNOWN. The latest
+`main_phase_results.json` seed `batched_four_five` retains 418 main edges.
+Five and six states were not attempted. These results do not establish
+whether the checkpoint halts or resets. All concrete constraints and
+counterexamples were independently replayed against the recurrence.
