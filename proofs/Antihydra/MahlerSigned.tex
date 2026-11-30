@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\G}{G_{13/10}}
+\begin{document}
+\hdr{\LARGE\bfseries A signed full-frequency bound for seed eight}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $e_n=1-(h_n\bmod2)$,
+$E_N=\sum_{n<N}e_n$, $\xi=\lim_n(2/3)^n h_n$,
+$f_n=\{\xi(3/2)^n\}$ and $x_n=\{\xi(3/2)^n/2\}$. Put $b=13/10$,
+$H(t)=\cos t+b\sin t$ and $\G(N)=\sum_{n<N}H(2\pi x_n)$.
+With $r=\sqrt3$ set
+\[
+ A=(3-r)/2,\qquad C=(r-1)/2,\qquad D=b(r/2-2/3),\qquad
+ M_N=\sum_{n<N}[C\cos(2\pi f_n)+D\sin(2\pi f_n)].
+\]
+For every prefix of the genuine seed-eight orbit,
+\[
+           \G(N)< A N+M_N+0.039.                                      \tag{1}
+\]
+In particular $M_N\le-0.095N-2.3$ implies $3E_N\ge N$.
+A failing endpoint $N=3E_N+1$ must have $M_N>-0.095N-1.83$.
+Numerically $A=0.633975\ldots$, $C=0.366025\ldots$ and $D=0.259166\ldots$.
+The known seed criterion and its first-failure converse give these
+consequences from $A<0.634$.
+
+\sect{The exact frequency transfer}
+Write $z(f)=\pi(f-1/2)/3$, $V(f)=2H(2z(f))$ and
+$U(f)=2H(2z(f))-rH(3z(f))$. The seed satisfies
+$3f_n=e_n+2f_{n+1}$ and $2x_n=e_n+f_n$.
+Consequently $2z(f_{n+1})=3z(f_n)+(1-2e_n)\pi/6$. The two elementary
+angle-addition formulas $2H(t\pm\pi/6)-rH(t)=\pm H(t+\pi/2)$ give
+\[
+  H(2\pi x_n)=U(f_n)+V(f_{n+1})-V(f_n).
+\]
+A majorant on $0\le f\le1$ is
+$U(f)\le A+C\cos(2\pi f)+D\sin(2\pi f)$.
+To check it, put $x=\cos z(f)$, $y=\sin z(f)$ and $t=x-r/2$.
+Here $r/2\le x\le1$ and $|y|\le1/2$.
+After the double- and triple-angle formulas, the majorant minus $U$
+factors as $(1-x)t[R(t)+byS(t)]$, where
+\begin{align*}
+ R(t)&=(16r-16)t^4+(104-24r)t^3+(80r-16)t^2+(12r+80)t+12+8r,\\
+ S(t)&=(16r-64/3)t^3+(224-80r)t^2/3+(40r-24)t+24 .
+\end{align*}
+The coefficients of $S$ and $R-(13/20)S$ are positive.
+This proves the majorant. The endpoint satisfies $V(f_N)<3.281$
+by Cauchy--Schwarz. The certified enclosure for $f_0$ gives
+$0.762730<2z(f_0)<0.762733$; the degree-six cosine and degree-seven
+sine minorants give $V(f_0)>3.242$. Summing gives (1).
+
+The complex transfer function
+$2e^{2\pi i(f-1/2)/3}-r e^{\pi i(f-1/2)}$ has equal endpoint values.
+Integration of the two exponentials gives its Fourier coefficients
+\[
+ a_k=\frac{r}{6\pi(k-1/3)(k-1/2)}\quad(k\in\mathbb Z).
+\]
+They are positive and absolutely summable. Their sum is one by Fourier
+inversion at zero. The constant coefficient is $r/\pi$.
+The one-mode real majorant above avoids truncating this series.
+
+\newpage
+\hdr{\LARGE\bfseries A billion-prefix interval computation}\par
+At $T=2^{30}=1{,}073{,}741{,}824$, integer interval arithmetic gives
+\begin{align*}
+480{,}346{,}421.27668433&\le\G(T)\le480{,}346{,}615.10514165,\\
+-123{,}234{,}115.08789222&\le M_T\le-123{,}233{,}943.01173564 .
+\end{align*}
+Thus (1) alone gives $\G(T)<0.519205T$, while direct evaluation gives
+$0.4473574657<\G(T)/T<0.4473576463$. The following are the last possible
+violations among $1\le n\le T$. Every listed inequality holds after
+the indicated prefix through $T$.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Bound & Last possible violation\\\midrule
+$\G(n)\le0.539n-2.252$ & 5\\
+$\G(n)\le0.475n$ & none\\
+$\G(n)\le0.460n$ & 1,245\\
+$\G(n)\le0.450n$ & 14,133\\
+$\G(n)\le0.448n$ & 1,828,970\\
+$M_n\le-0.095n-2.3$ & 1,241\\
+$M_n\le-0.100n$ & 1,321\\
+$M_n\le-0.110n$ & 10,487\\\bottomrule
+\end{tabular}
+\end{center}
+The established harmonic restart from $T$ now implies
+\[
+ \G(N)<N-593{,}395{,}197.40485835-0.21k \qquad(T2^k\le N).
+\]
+It extends $\G(n)\le0.539n-2.252$ across every prefix
+$6\le n\le1{,}287{,}191{,}312$, adding 78,537,349 rounds at the upper
+end of the previous harmonic range. Independently, the tape has
+$E_T=536{,}874{,}118$ and its ten additional digits $0011100001$
+give $E_{T+10}=536{,}874{,}122$. Monotonicity of the even count extends
+seed safety through $1{,}610{,}622{,}366$. An all-time bound of the
+required sign on $M_N$ remains open.
+
+\sect{How the numerical enclosures were obtained}
+The integer seed verifier outputs little-endian parity digits after
+checking $8\cdot3^T=2^T h_T+\sum_{j<T}(1-e_j)2^j3^{T-1-j}$.
+Starting with $0\le f_{T+10}\le1$, propagate intervals at denominator
+$2^{30}$ backwards through $(e_n+2f_{n+1})/3$, rounding outwards.
+At 8193 nodes a rational Taylor evaluation supplies trigonometric values
+in units $10^{-8}$. Machin's identity encloses $\pi$, and squaring
+rational endpoints encloses $\sqrt3$. Linear interpolation on each cell
+costs at most $25/(8\cdot8192^2)$ since both observables have second
+derivative bounded by 25. Seven integer units cover this and both
+roundings. Derivative bounds 8 and 4 cover the phase interval widths.
+An independent interval evaluation on 96 genuine forward digits per
+round cross-checks both sums and all eight prefix tests through 65,536.
+
+\small
+\begin{verbatim}
+c++ -O3 -std=c++17 MahlerSeedHarmonic.cpp -lgmpxx -lgmp -o seed-harmonic
+c++ -O3 -std=c++17 MahlerSignedScan.cpp -o signed-scan
+python3 MahlerSeedHarmonic.py | ./seed-harmonic 30 seed-30.bits
+python3 MahlerSignedGrid.py > signed-grid
+./signed-scan 30 seed-30.bits < signed-grid
+python3 MahlerSignedGrid.py --check ./signed-scan signed-grid --exponent 16
+\end{verbatim}
+\texttt{MahlerSignedBounds.lean} and \texttt{MahlerSigned.lean} verify (1) and
+both implications in the Lean kernel. The billion-prefix interval computation
+was performed outside Lean.
+\end{document}

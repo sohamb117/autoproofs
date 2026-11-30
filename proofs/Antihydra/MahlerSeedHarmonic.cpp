@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -10,6 +11,7 @@
 
 // Compile with c++ -O3 MahlerSeedHarmonic.cpp -lgmpxx -lgmp.
 // Supply the upper-bound table from MahlerSeedHarmonic.py on standard input.
+// An optional second argument writes the verified N+10 little-endian parity bits.
 struct Summary {
   std::array<int, 2048> upper{};
   std::array<unsigned, 256> last{}, digits{};
@@ -115,7 +117,7 @@ struct Summary {
       throw std::runtime_error("independent word tally failed");
   }
 
-  void run(unsigned exponent) {
+  void run(unsigned exponent, const std::string& tape_path) {
     auto x = walk(exponent,mpz_class{8});
     const mpz_class endpoint = x;
     unsigned lookahead = 0;
@@ -129,6 +131,12 @@ struct Summary {
     bitstream.push_back(static_cast<std::uint8_t>(lookahead >> 8));
     verify(exponent,endpoint);
     if (count != limit) throw std::runtime_error("incomplete prefix");
+    if (!tape_path.empty()) {
+      std::ofstream file(tape_path, std::ios::binary);
+      file.write(reinterpret_cast<const char*>(bitstream.data()), bitstream.size());
+      file.close();
+      if (!file) throw std::runtime_error("writing verified parity tape failed");
+    }
     std::cout << "rounds " << count << "\nevens " << evens
               << "\nminimum credit " << min_credit << "\nupper numerator " << total
               << "\nlast above 0.539 N - 2.252 " << last_bad << '\n';
@@ -138,9 +146,9 @@ struct Summary {
 };
 
 int main(int argc, char **argv) {
-  if (argc != 2) return 2;
+  if (argc != 2 && argc != 3) return 2;
   auto value = std::stoul(argv[1]);
   if (value < 3 || value > 36) return 2;
   Summary summary(static_cast<unsigned>(value));
-  summary.run(static_cast<unsigned>(value));
+  summary.run(static_cast<unsigned>(value), argc == 3 ? argv[2] : "");
 }
