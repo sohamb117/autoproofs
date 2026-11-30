@@ -35,8 +35,9 @@ through that round. The two words first disagree at bit 7, numbering
 the initial bit zero.
 
 For a word $w$ of length $n$ set
-$P(w)=\sum_{i<n}2^i3^{n-1-i}w_i$. Its compatible initial interval is
-$(P(w)/3^n,(P(w)+2^n)/3^n)$. All intermediate residuals stay strictly
+$P(w)=\sum_{i<n}2^i3^{n-1-i}w_i$. The word admits the initial values
+\[ (P(w)/3^n,(P(w)+2^n)/3^n). \]
+All intermediate residuals stay strictly
 between zero and one by the inverse step $r_i=(w_i+2r_{i+1})/3$.
 The first 36 true digits give the exact enclosure
 \[
@@ -116,4 +117,51 @@ certificates use kernel reduction. For the broader setting of digit
 frequencies in real non-integer-base expansions, see
 \href{https://wrap.warwick.ac.uk/id/eprint/118397/}{Simon Baker,
 \emph{Exceptional digit frequencies and expansions in non-integer bases}}.\par}
+\newpage
+\sect{How many genuine digits can a failing alternative retain?}
+Fix a number $s$ of genuine initial bits and a later endpoint $N$. Whenever
+\[
+                       200N>2853s+22200,
+\]
+there is a word $w$ of length $N$ that starts with these $s$ bits, is
+compatible with the exact $f_0$, has negative credit at $N$, and differs
+from the genuine word. In particular, $N\ge15s+112$ suffices. The word
+passes the endpoint divisibility test
+\[
+                        2^s\mid 7\cdot3^N+P(w).
+\]
+Indeed, for a word of length $N\ge s$ this congruence is equivalent to
+agreement on the first $s$ bits. The true word satisfies the stronger
+divisibility by $2^N$. This construction says nothing about which round
+is the alternative's first failure.
+
+To bound the first available branch, let $j\ge1$ be the length of the
+constant parity run starting at $s$. Consecutive even heights imply
+$2^j\mid h_s$. Consecutive odd heights imply $2^j\mid h_s-1$.
+Both imply
+\[
+       2^{s+j}\le 2^s h_s\le 8\cdot3^s,\qquad
+       200j\le117s+600,
+\]
+using $3^{200}<2^{317}$. At the transition between positions
+$s+j-1$ and $s+j$, let $r$ denote the genuine residual at the zero
+bit. If $r>1/3$, reverse that zero to one. The new residual
+$(3r-1)/2$ lies in $(0,1/2)$, since a genuine zero gives $r<2/3$.
+If $r\le1/3$, reverse the adjacent one to zero instead. The residual
+at that one is at most $5/9$ when it precedes the zero and at most $1/2$
+when it follows the zero. The reversed step therefore lands in
+$(0,5/6]$. At most three further ones bring it into $(0,1/2]$.
+
+If $B$ is the index of the reversed bit, then $200B\le317s+600$.
+At most $B+4$ digits precede the quarter-density continuation
+(including the deliberately reversed bit). Call this number $L$.
+At length $N$, its total number of ones $A$ obeys
+$4A\le4L+(N-L)+16=N+3L+16$.
+Hence $N>9L+48$ forces $3A<N$. Substituting the bound on $B$ gives
+the displayed threshold. If an explicit disagreement is unnecessary,
+one can instead start the sparse continuation at the first odd height
+after $s$, using at most one extra bit to enter $(0,1/2]$. This gives
+the smaller threshold $200N>2853s+16800$.
+
+{\small Verified in \texttt{RealFiberPrecision.lean}.\par}
 \end{document}
