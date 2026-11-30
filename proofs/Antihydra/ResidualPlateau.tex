@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ind}{\mathbf1}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Two residual tests for seed-eight halting}\par
+Set $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$,
+$e_n=\ind_{\{2\mid h_n\}}$, and $c_n=3\sum_{j<n}e_j-n$.
+The six-state machine halts exactly when $c_N<0$ at some round $N$.
+The genuine Mahler residual $f_n$ satisfies $0<f_n<1$ and
+$3f_n=e_n+2f_{n+1}$. Write $Q_n=(3/2)^{c_n} f_n$ and $b=9/19$.
+
+\sect{A larger threshold with an exact negative-credit round}
+Suppose $c_t=c\ge0$. Define $u=t+c$, $Y=19h_u-10$,
+$k=\lfloor v_2(Y)/3\rfloor$ and $v=u+3k$. Then
+\[
+ \boxed{\quad Q_t\le b+\frac4{513}\left(\frac8{27}\right)^k
+   \quad\Longrightarrow\quad c_{v+1}=-1.\quad}
+\]
+The same conclusion follows if $Q_t<1/2$ and $v_2(Y)\equiv0\pmod3$.
+
+At an even height with credit at least one, $f_t>1/3$, so $Q_t>1/2$.
+An odd height leaves $Q_t$ constant and spends one credit.
+Consequently $Q_t<1/2$ forces $c$ consecutive zero digits,
+giving $c_u=0$ and $f_u=Q_t$. Starting from $u$, the three digits
+$100$ occur exactly $k$ times before the first different triple.
+Indeed, for $y=h-1$, one such triple occurs precisely at $y\equiv5\pmod8$,
+equivalently $8\mid 19y+9$. The triple multiplies $19y+9$ by $27/8$.
+
+Each triple preserves credit and sends $f-b$ to $(27/8)(f-b)$.
+If $v_2(Y)$ is divisible by three, the digit at $v$ is zero,
+and $c_{v+1}=-1$. Otherwise the digits at $v$ start $11$ or $101$.
+In that case $f_v>13/27$, by the recurrence and strict positivity.
+Thus $f_u-b>(8/27)^k(13/27-b)$ on the latter branch, proving the claim.
+
+The landing height also gives a criterion without a valuation in its hypothesis.
+\[
+  Y^3(Q_t-b)^5\le(4/513)^5\quad\Longrightarrow\quad c_{v+1}=-1 .
+\]
+Indeed $Y\ge8^k$ and $8^3(8/27)^5>1$, so $Y^3(8/27)^{5k}\ge1$.
+Under permanent survival the displayed polynomial obeys the strict
+reverse inequality at every round.
+
+\sect{A wider threshold for eventual halting}
+At an even height of credit $a$, the exact identity is
+\[
+ Q_s-b=\tfrac8{27}(Q_{s+1}-b)+\tfrac13\big((3/2)^a-1\big).
+\]
+Under permanent survival $Q_s>b$ everywhere, so at a positive-credit
+even height $Q_s>b+1/6$. A starting value below this new floor forces
+the same descent to $u$. Survival requires the exit from the neutral
+triples to begin with $11$ or $101$. The second one has positive credit,
+and any intervening zero keeps $Q$ constant. The displayed recurrence
+at the first one, with credit zero, gives $f_v>b+(8/27)(1/6)=b+4/81$.
+Consequently
+\[
+ Q_t\le b+(4/81)(8/27)^k\quad\Longrightarrow\quad \exists N:\ c_N<0.
+\]
+The height inequality $Y^3(Q_t-b)^5\le(4/81)^5$ also suffices.
+This coefficient increases the range of the test. The exact round
+$v+1$ above is certified with coefficient $4/513$.
+
+\newpage
+\sect{The binary address of the same parity sequence}
+Use the digits of the genuine orbit to define
+\[
+ x_t=\sum_{j\ge0}e_{t+j}2^{-j-1},\qquad
+ G_t=2^{c_t}x_t,\qquad d_t=(4/7)2^{-c_t}-x_t .
+\]
+The infinite binary word $100100\ldots$ has value $4/7$. A halting
+witness can be found at credit two whenever the machine halts.
+In particular, for every $a$ with $1/2\le a<4/7$,
+\[
+ \boxed{\quad \exists N:\ c_N<0
+     \quad\Longleftrightarrow\quad \exists t:\ c_t=2,\ G_t\le a.\quad}
+\]
+Allowing every $c_t\ge2$ in the test preserves the equivalence.
+The address has $0<x_t<1$ because both parities occur in every tail.
+The finite implication
+\[
+             2^m d_t\ge 4/7
+             \quad\Longrightarrow\quad
+             \exists N\le t+m:\ c_N<0
+\]
+gives a deadline for a strictly positive gap.
+
+To see this, use $2x_t=e_t+x_{t+1}$. A zero digit gives
+$d_{t+1}=2d_t$. A one digit gives
+$d_{t+1}=2d_t+1-2^{-c_t}$. As long as credit is nonnegative,
+$d_{t+1}\ge2d_t$ and $d_t<4/7$. This proves the finite implication.
+Permanent survival therefore forces $G_t\ge4/7$ at every time.
+Conversely, if $N$ is the first failure, its final three digits are
+$000$ and $c_{N-3}=2$. Any one among these three would earn two credits,
+leaving too few subsequent rounds to exhaust them. The first three seed
+credits are nonnegative, so this argument always applies.
+Thus $G_{N-3}=x_N/2<1/2$, as required.
+
+\sect{An integer orbit inside the enlarged interval}
+Start at height six with zero credit. At round one the height is nine
+and the credit is two. Here $h_3=19$, $Y=351$ and $k=0$.
+The next sixteen actual parity digits from height nine put the scaled
+residual between $760618/1594323$ and $2298238/4782969$, both strictly
+between $9/19$ and $13/27$. The credit reaches $-1$ at round four.
+This example demonstrates the strict enlargement on an ordinary integer
+orbit. A crossing on the seed-eight orbit remains open.
+
+\sect{Verification and the open step}
+\small
+\texttt{MahlerHaltingPlateau.lean} proves the exact round from the Mahler
+and valuation tests. \texttt{MahlerHaltingPremium.lean} proves the wider threshold. \texttt{MahlerHaltingRepulsion.lean} proves the
+polynomial implication and its strict survival consequence.
+\texttt{HaltingResidualExample.lean} checks the sixteen true digits and
+the residual enclosure for the seed-six example.
+\texttt{HaltingDyadic.lean} proves the finite binary deadline
+and the equivalence. These results use ordinary Lean axioms and the
+integer recurrence. The existence of a seed-eight witness for a halting
+test is unproved.
+\end{document}
