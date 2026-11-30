@@ -361,4 +361,3 @@ theorem reset_certificate_sound (a A : Nat) (h : ResetCertificate a A) :
     simp only [run_one, hfirst, hzero, hlast]
 
 end Autoproofs.LucysMoonlight
-
