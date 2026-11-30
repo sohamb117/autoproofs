@@ -173,4 +173,53 @@ For related work on repeated ordinary parity blocks see Ralf Stephan,
 For the external theorem see J.-H.~Evertse and R.~G.~Ferretti,
 \emph{A further improvement of the quantitative Subspace Theorem},
 Corollary~1.3.
+\newpage
+\sect{Using a recent suffix to exclude the next crossing}
+Fix a safe return $k$. Write $T=T_k$, $s=3k-T+4$ and $p=T-m$.
+The last $m$ shifted orbit parities $e_j=y_{p+j}\bmod2$
+determine the integer
+\[
+ b=\sum_{j=0}^{m-1}e_j2^j3^{m-1-j},\qquad 2^m u_k=3^m y_p+b .
+\]
+If this return block crosses the budget then $q=(3u_k+1)/2^s$ is a
+positive integer satisfying the following interval and congruence:
+\begin{align*}
+7\,3^{T+1}+2^T&\le 2^{3k+4}q<8\,3^{T+1}+2^T,\
+2^{m+s}q&\equiv3b+2^m\pmod {3^{m+1}}.
+\end{align*}
+The interval is the seed-specific growth band from page 1, multiplied
+by three and translated by $2^T$. The congruence is the affine suffix
+identity multiplied by three and translated by $2^m$. Everything on
+the right of the congruence is determined by the suffix.
+
+Since $2$ is invertible modulo $3^{m+1}$, the congruence specifies one
+residue class of possible quotients. The interval contains at most one
+member of that class whenever
+\[
+               3^{T+1}\le 2^{3k+4}\,3^{m+1}.
+\]
+For example, at a checkpoint $k=9j$ with $T_k\le18j+2$, the final
+$j$ ordinary digits already ensure uniqueness. This follows by raising
+$3^{18}\le2^{27}\cdot3$ to the power $j$.
+
+There is a uniform length at which this quotient test becomes an
+equivalence. If $2T\le5m$, the existence of a positive $q$ satisfying
+both conditions is equivalent to crossing. In fact $2^s q$ and
+$3u_k+1$ lie in the same interval of length $3^{T+1}/2^T$ and in the
+same residue class modulo $3^{m+1}$ after cancelling $2^m$.
+The length is at most $3^{m+1}$ because $3^5\le2^5\cdot3^2$ and
+$2T\le5m$. The interval is open on the right, so these two integers
+are equal. This proves the required divisibility.
+
+At $k=64$, $T=130$ and $s=66$. The final eight parities are
+$01101110$, giving $b=3342$. The allowable quotients run from $22188$
+to $25356$, while the suffix forces $q\equiv18217\pmod{19683}$.
+The interval misses that class, so the sixty-fifth return is within
+budget. This exclusion works with eight ordinary steps of history, even
+though the sufficient length for a two-way test at this return is 52.
+
+\texttt{AcceleratedSuffix.lean} checks the two criteria and the numerical
+exclusion without an external hypothesis. A uniform proof that the
+interval misses its prescribed residue for the actual seed at every safe
+return would settle the original prefix inequality.
 \end{document}
