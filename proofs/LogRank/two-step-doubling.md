@@ -28,10 +28,16 @@ $$
 $$
 The second factor cancels from the ratio. For the rows, projection to the distinguished opposite inputs retains the first code and the total number of labels controls the denominator. Symmetry transfers the entire argument to the other choice of opening speaker.
 
+## One preliminary message versus two
+
+Two preliminary messages handle all cells of this same family. Alice sends the query belonging to her crossed lookup in at most $11+5m$ bits. Bob sends its reply together with his own query in at most $16+7m$ bits. On every resulting rectangle, one possible reply to Bob’s query and one bit determine Alice’s row. There are at most $2(|Q|+3)\le 2^{6+2m}$ distinct rows.
+
+At scale $t=1$, every rectangle consequently admits $k=\ell=7+2m$ in the small-doubling certificate. The complete numerical bound, including both preliminary messages, is $122+38m$. For every $m\ge10$ this is strictly below $2^{m-1}$, the lower bound after any one preliminary message. Direct row encoding after the same two messages gives the public deterministic depth $34+14m$. The distinction concerns how many interactive messages precede the certificate. The evaluation protocols then continue within the selected rectangle.
+
 ## Lean verification
 
-The principal results are `either_opener_barrier`, `growth`, `column_opening_is_transpose`, `protocol`, `cheap_on_dense_cell`, `rank_bound`, and `polynomial_loss` in [SymmetricBarrier.lean](SymmetricBarrier.lean). The first-stage density argument is in [AddressCellDensity.lean](AddressCellDensity.lean) and the projection inequality is in [ProductGrowth.lean](ProductGrowth.lean). All use the repository's Lean 4.19 toolchain.
+The principal results are `either_opener_barrier`, `growth`, `column_opening_is_transpose`, `protocol`, `cheap_on_dense_cell`, `rank_bound`, and `polynomial_loss` in [SymmetricBarrier.lean](SymmetricBarrier.lean). The first-stage density argument is in [AddressCellDensity.lean](AddressCellDensity.lean) and the projection inequality is in [ProductGrowth.lean](ProductGrowth.lean). The positive two-message bounds are `two_message_certificate`, `conditional_protocol`, and `two_message_budget` in [TwoMessageSeparation.lean](TwoMessageSeparation.lean). All use the repository's Lean 4.19 toolchain.
 
 ```bash
-lake build proofs.LogRank.SymmetricBarrier
+lake build proofs.LogRank.TwoMessageSeparation
 ```
