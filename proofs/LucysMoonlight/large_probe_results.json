@@ -229,7 +229,8 @@
     "base_commit": "2cfa68190553c866df8346602272f132188bed95",
     "base_path": "proofs/LucysMoonlight/main_recursive.c",
     "base_sha256": "801eea05f95ccae34f8588bd7ddd846d0d21b6e6dfbb610f31b6aa9b0aae7fa7",
-    "patch_sha256": "671fb845bf7de8dd0e34c9910768a65f25c43120222e1d957ac59650d150e767",
+    "format": "Zero-context unified diff; apply with the documented GNU patch command, or git apply --unidiff-zero.",
+    "patch_sha256": "21e39c896c1eeab89987ad4ce0fc9cc4d4a67b39c1d88af130ed065d9b5c6eaf",
     "patched_source_sha256": "3c05ccfa5b090d99bacd0af59fb05458afed856ca8586ca563eb304e8d7a73ba",
     "path": "proofs/LucysMoonlight/large_probe.patch"
   },
