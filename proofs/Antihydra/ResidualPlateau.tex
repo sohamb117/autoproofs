@@ -143,6 +143,11 @@ $c_T=536{,}880{,}530$, and verifies the final even digit.
 \texttt{MahlerResidualMinimum.lean} proves the implication from the
 integer minimum and final digit to the infinite-tail bounds.
 The billion-round integer inputs come from the reproducible external replay.
+For $T=2^{20}$, both the integer inputs and the unique minimum statement
+are independently kernel-checked. After time two, one verified block
+provides the initial credit floor. Ten previously certified credit
+endpoints cover the remaining times, since each round can spend at most
+one credit. The terminal height is even.
 
 There are two other ways to bound all residuals of a finite prefix.
 If the credits up to $B$ are nonnegative and $Q_B>b+1/6$, then every
@@ -152,10 +157,8 @@ from each even digit. A low starting residual can rise at most to
 $b+1/6$ while following the neutral triples. The first even digit at
 positive credit then returns it to $b$ or below. The full inequality
 applies at all intermediate positions of those triples.
-\texttt{MahlerHaltingCheckpoint.lean} proves this finite statement.
-\texttt{MahlerHaltingSeed.lean} checks every time through $2^{20}$ by
-using the kernel-certified integer trajectory, whose terminal height is
-even and whose final credit is $522{,}584$.
+The finite checkpoint argument and its seed specialization are in
+\texttt{MahlerHaltingCheckpoint.lean} and \texttt{MahlerHaltingSeed.lean}.
 
 A crossing at time $t$ also gives a negative round with
 $25N\le64(t+c_t)+733$. Indeed,
