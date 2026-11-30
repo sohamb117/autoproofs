@@ -55,6 +55,29 @@ theorem weighted_cover {J A : Type*} [Fintype J] [Fintype A]
       exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (constraints j) (weights j)
   omega
 
+/-- Over any ring of characteristic two the binary hollow transition matrix
+kills the all-ones column, whereas this column is nonzero over a field. -/
+theorem hollow_kills_ones (two : (1:F)+1=0) :
+    (!![0,1,1; 1,0,1; 1,1,0] : M F).mulVec (fun _ => 1) = 0 := by
+  funext i
+  fin_cases i <;> simp [Matrix.mulVec,dotProduct,Fin.sum_univ_three,two]
+
+/-- Three lines and their annihilating covectors in the binary plane,
+represented by entries zero or one for the finite parity replay. -/
+def hollowVector : Fin 3 → Fin 2 → Nat := ![![1,0], ![0,1], ![1,1]]
+def hollowRow : Fin 3 → Fin 2 → Nat := ![![0,1], ![1,0], ![1,1]]
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem hollow_residual : ∀ a b d e h s : Fin 2,
+    ((if b=d ∧ e=h ∧ s=a then 1 else 0) +
+      ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
+        if j≠k ∧ k≠l ∧ j≠l then hollowVector j a * hollowRow l b *
+          hollowVector k d * hollowRow j e * hollowVector l h * hollowRow k s else 0) % 2 =
+      (if a=b ∧ d=e ∧ h=s then 1 else 0) := by decide
+
+#print axioms hollow_residual
+#print axioms hollow_kills_ones
 #print axioms weighted_cover
 #print axioms dual
 #print axioms fixed_column
