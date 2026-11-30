@@ -10,7 +10,7 @@ namespace LogRank.SparseBasisZeroCorner
 
 open Finset Matrix BasisErrorPatterns
 
-private theorem half_succ {U : Type*} [Fintype U] (f : U → ℕ) (c : ℕ)
+theorem half_succ {U : Type*} [Fintype U] (f : U → ℕ) (c : ℕ)
     (average : 2*(∑ u,f u) ≤ (c+1)*Fintype.card U) :
     Fintype.card U ≤ 2*(univ.filter (fun u ↦ f u≤c)).card := by
   let G := univ.filter (fun u ↦ f u ≤ c)

@@ -67,21 +67,21 @@ def Half (M : Matrix X Y K) (k : ℕ) : Prop :=
   ∃ U : Finset X,∃ V : Finset Y,Fintype.card X≤2^(k+1)*U.card ∧ Fintype.card Y≤2*V.card ∧
     2*(sectionMatrix M U V).rank≤M.rank
 
-theorem of_terminals (K : Type*) [Field K] [DecidableEq K]
-    (M : Matrix X Y ℤ) (binary : ∀ x y,M x y=0 ∨ M x y=1) (k d : ℕ)
+theorem of_terminals_at (K : Type*) [Field K] [DecidableEq K]
+    (M : Matrix X Y ℤ) (binary : ∀ x y,M x y=0 ∨ M x y=1) (w k d : ℕ)
     (rank : (M.map (Int.castRingHom ℝ)).rank+1≤2^d)
-    (localData : ∀ (P : Finset X) (Q : Finset Y),1<rk K M P Q →
+    (localData : ∀ (P : Finset X) (Q : Finset Y),w+1<rk K M P Q →
       Works M P Q (k+2) ∨ Half (sectionMatrix (M.map (Int.castRingHom K)) P Q) k) :
-    ∃ p : Protocol X Y,p.cost≤8*(k+d+3)*(d+1)+2 ∧ ∀ x y,p.eval x y=M x y := by
+    ∃ p : Protocol X Y,p.cost≤8*(k+d+3)*(d+1)+(w+2) ∧ ∀ x y,p.eval x y=M x y := by
   classical
   let R := M.map (Int.castRingHom K)
-  have corners : DenseFieldCorners.Corners (fun _ : Unit ↦ K) M (2^(k+2)) 2 1 := by
+  have corners : DenseFieldCorners.Corners (fun _ : Unit ↦ K) M (2^(k+2)) 2 (w+1) := by
     intro P Q hard
     rcases localData P Q (hard ()) with done | step
     · obtain ⟨L,hL,S,hS,area,one⟩ := DensePrimeDescent.terminal_corner M P Q (k+2) done
       have le : rk K M L S≤rk ℝ M L S := IntegerRankReduction.cast_rank_le (sectionMatrix M L S) K ℝ
       have more := hard ()
-      change 1<rk K M P Q at more
+      change w+1<rk K M P Q at more
       exact ⟨L,hL,S,hS,area,(),by change 2*rk K M L S≤(2-1)*rk K M P Q; omega⟩
     obtain ⟨U,V,rows,cols,low⟩ := step
     let l := Function.Embedding.subtype (fun x ↦ x∈P)
@@ -101,10 +101,18 @@ theorem of_terminals (K : Type*) [Field K] [DecidableEq K]
       change 2*(sectionMatrix (sectionMatrix R P Q) U V).rank≤(sectionMatrix R P Q).rank at low
       simpa using (Nat.mul_le_mul_left 2 le).trans low
   obtain ⟨p,cost,correct⟩ := DenseFieldCorners.real_rank_protocol (fun _ : Unit ↦ K) M binary
-    (k+2) 2 1 d (by decide) rank corners
+    (k+2) 2 (w+1) d (by decide) rank corners
   refine ⟨p,cost.trans_eq ?_,correct⟩
   simp only [Fintype.card_unit]
   ring
+
+theorem of_terminals (K : Type*) [Field K] [DecidableEq K]
+    (M : Matrix X Y ℤ) (binary : ∀ x y,M x y=0 ∨ M x y=1) (k d : ℕ)
+    (rank : (M.map (Int.castRingHom ℝ)).rank+1≤2^d)
+    (localData : ∀ (P : Finset X) (Q : Finset Y),1<rk K M P Q →
+      Works M P Q (k+2) ∨ Half (sectionMatrix (M.map (Int.castRingHom K)) P Q) k) :
+    ∃ p : Protocol X Y,p.cost≤8*(k+d+3)*(d+1)+2 ∧ ∀ x y,p.eval x y=M x y := by
+  simpa only [Nat.zero_add] using of_terminals_at K M binary 0 k d rank localData
 
 theorem of_corners (K : Type*) [Field K] [DecidableEq K]
     (M : Matrix X Y ℤ) (binary : ∀ x y,M x y=0 ∨ M x y=1) (k d : ℕ)
