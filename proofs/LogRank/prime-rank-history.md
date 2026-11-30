@@ -1,5 +1,7 @@
 # Counting rank drops across changing characteristics
 
+The [masked affine-plane example](affine-rank-corners.md) quantifies how much area a rank-halving step can retain in an unrestricted binary matrix.
+
 Let $M$ be a finite binary matrix of real rank $r$, with $2^d\ge r$. Consider a nested chain of rectangles. At each step choose any prime $p$ for which the parent has positive rank, and reduce that rank by a fraction of at least $1/q$. The prime can change after every step. For $q\ge1$, the number of steps is at most
 
 $$
