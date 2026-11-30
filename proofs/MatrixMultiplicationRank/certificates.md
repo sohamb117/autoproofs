@@ -19,3 +19,9 @@ Both archives contain reproduction instructions for Lean and mathlib v4.19.0. Th
 ```
 
 The inputs come from Andrew Perminov's public dataset of 62,029 rank-23 schemes. Reproduction uses the archive digest and exact term indices recorded in the packages. [Corpus and paper](https://github.com/dronperminov/rank23_3x3_dataset)
+
+## Searches for a full 22-product formula
+
+A separate search lets one whole factor vary over the rationals in each of the 22 retained products. Exact linear branching covered all 13,800 ways to drop one term from 600 source schemes, including every choice of varying axes. An extension allowing two factors to vary in one exceptional term tested 1,760 deletion choices in 80 setups over the rationals. Both searches finished without finding a 22-product formula. A positive control recovered a known 23-product formula from a 24-product input and verified all 729 coefficients.
+
+The Lean module proves the interpolation and deletion criteria over fields and a fixed-entry obstruction for residual matrices of rank one. The archive includes the exact Python-FLINT and finite-field searches, the complete-formula interpolation and walk experiments, their verification levels, and reproduction instructions. Its SHA-256 is `b706ea3107ce1a7f818ad75db69cf34d95828148e2bb0cb0279f73a5a9380cf3`. [Lean module](WholeInterpolation.lean) · [Search replay](replays/matrix-rank-whole-tensor-search.tar.gz)
