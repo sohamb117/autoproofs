@@ -105,6 +105,25 @@ first counter. These computations test a broader hypothesis only.
 | 25 | 77,019,102 | 46,209,368 | 0 | Reset |
 | 29 | 205,384,350 | 123,229,542 | 20 | Reset |
 
+The next larger test **halts**, refuting a general zero-image protection
+claim. Starting at the arbitrary odd parent `C(33,8)`, 18 main steps, two
+zero updates, and a reset reach `C(3894696046,8)`. That checkpoint consumes
+3,894,696,045 counter units in 2,336,814,258 main steps, leaving `a=1`
+and `n % 3 = 2`. Thus `b=2*n` is one modulo three, and the next macro
+transition halts. The total from `C(33,8)` is 2,336,814,280 macro steps.
+
+`large_probe.patch` reproduces the scratch evaluator with larger caps,
+250-million-step query chunks, and checkpoint import. The production
+evaluator's limits remain unchanged. `large_probe_results.json` records
+commands, bounded initial/resume runs, hashes, and the independently checked
+final Python transition. The 413 MB endpoint is not committed.
+
+This is an exact native computation, **not a Lean-certified run**. It
+refutes protection for all zero-family outputs or all chains with a zero
+excursion in their ancestry. Since parent 33 is odd, it does not refute a
+claim restricted to zero excursions entered from even checkpoint parents.
+It does not decide the blank-tape trajectory.
+
 ```
 gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L \
   proofs/LucysMoonlight/main_recursive.c -lgmp -o /tmp/moonlight-main
@@ -154,9 +173,12 @@ certificates, yet the smaller parent produces the larger output. Neither
 parent is asserted to occur on the blank-tape orbit.
 
 The narrower family of zero resets actually produced by the universal
-checkpoint orbit still deserves examination. Small completed examples
-alone cannot establish closure. In particular, testing arbitrary states
-with the right congruence is not a substitute for testing that family.
+main trajectory used by arbitrary checkpoints must also be restricted by
+parent parity if it is to support a surviving protection conjecture: the native parent-33 example
+belongs to the universal zero-entry family and halts. For eligible even
+parents, small completed examples alone cannot establish closure. Testing
+arbitrary states with the right congruence is not a substitute for testing
+that narrower family.
 
 ## Coupling the two phases
 

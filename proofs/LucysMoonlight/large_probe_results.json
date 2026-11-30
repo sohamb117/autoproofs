@@ -1,0 +1,262 @@
+{
+  "assurance": [
+    "Exact native GMP arithmetic, small cross-checks, and an independent Python check of the imported terminal macro branch.",
+    "The 2336814258-step main history is not a Lean kernel certificate and was not independently rerun in Python.",
+    "Resume input counters are trusted claims of the preceding native run. Hash and metadata checks establish identity and consistency, not a formal trajectory proof."
+  ],
+  "attempts": [
+    {
+      "checkpoint_validation": "Compared final/progress fields; checked cost plus remaining, byte length, bit length, residue, and matching final/progress SHA256.",
+      "completed_checkpoint": {
+        "binary_bytes": 265319532,
+        "binary_sha256": "65e2294454edad9b8005af1c2e3cdc5ecb3f8e93ac450e9d68ce49c3d7efff87",
+        "cost_consumed": 2500006239,
+        "main_steps": 1500000000,
+        "n_bits": 2122556253,
+        "n_mod_3": 2,
+        "remaining": 1394689807,
+        "target_cost": 3894696046
+      },
+      "exit": {
+        "address_limit_bytes": 6442450944,
+        "elapsed_seconds": 574.7778510710004,
+        "exit_code": 0,
+        "external_timeout": false
+      },
+      "kind": "initial",
+      "native_command": [
+        "/tmp/moonlight-large33/probe",
+        "3894696046",
+        "2500000000",
+        "/tmp/moonlight-large33/state",
+        "570"
+      ],
+      "native_result": {
+        "action": "unresolved",
+        "advance_calls": 6,
+        "binary_bytes": 265319532,
+        "cached_powers": 44,
+        "cost_consumed": 2500006239,
+        "main_steps": 1500000000,
+        "max_steps": 2500000000,
+        "n_bits": 2122556253,
+        "n_mod_3": 2,
+        "remaining": 1394689807,
+        "run_seconds": 574.031392,
+        "stop": "time_limit",
+        "table_seconds": 0.001707,
+        "target_cost": 3894696046,
+        "whole_machine_status": "unresolved"
+      },
+      "source_sha256": "b0d1b22fac0e3f14babf408dbcdc94ba13bc0473551ddc0dcf1e0f7aa04b50d2"
+    },
+    {
+      "additional_completed_main_steps": 836814258,
+      "exit": {
+        "address_limit_bytes": 6442450944,
+        "elapsed_seconds": 470.7038769669998,
+        "exit_code": 0,
+        "external_timeout": false
+      },
+      "imported_cost": 2500006239,
+      "imported_main_steps": 1500000000,
+      "imported_n_big_endian_sha256": "65e2294454edad9b8005af1c2e3cdc5ecb3f8e93ac450e9d68ce49c3d7efff87",
+      "kind": "resume",
+      "native_command": [
+        "/tmp/moonlight-large33/resume-probe",
+        "3894696046",
+        "2500000000",
+        "/tmp/moonlight-large33/resume/state",
+        "570",
+        "1500000000",
+        "2500006239",
+        "/tmp/moonlight-large33/state.1500000000.bin"
+      ],
+      "repeated_completed_steps": 0,
+      "source_sha256": "3c05ccfa5b090d99bacd0af59fb05458afed856ca8586ca563eb304e8d7a73ba"
+    }
+  ],
+  "binary_encoding": "Unsigned big-endian n=b/2, with no leading zero bytes. Endpoint binaries are not committed.",
+  "blank_tape_status": "unresolved",
+  "claim_tested": "Every completed zero-family first-return image C(A,8), from any natural parent C(a,8), avoids halting in its following phase.",
+  "conclusion": "The general claim is false: C(33,8) has a zero-family reset to C(3894696046,8), and the latter supplied checkpoint halts in the native macro computation.",
+  "crosschecks": [
+    "Scratch checkpoint-saving and query-cap code reproduced the original a=11292 boundary byte-for-byte.",
+    "Importing the independently checked 700-step state reproduced the original 6807-step boundary byte-for-byte.",
+    "The patch applied to its pinned source reproduced the exact resume source SHA256.",
+    "Final endpoint metadata matched its fully written progress checkpoint, and independent search.step returned None (HALT) for (a,b)=(1,2n)."
+  ],
+  "independent_boundary_check": {
+    "boundary_macro_steps": 1,
+    "observed_seconds": 5.391959200999736,
+    "oracle": "proofs/LucysMoonlight/search.py:step",
+    "oracle_source_sha256": "7c8387ab804e75b70968a5e37812fff4fc0e9100b4ad0855bddea49224c2e5d7",
+    "status": "halt",
+    "zero_step_budget": 1000,
+    "zero_steps": 0
+  },
+  "limits": {
+    "attempts_permitted": 2,
+    "cooperative_seconds_per_attempt": 570,
+    "deadline_note": "The internal deadline is cooperative; one GMP operation or checkpoint write may finish after it. An external process timeout bounds each attempt.",
+    "external_timeout_seconds_per_attempt": 600,
+    "max_address_bytes": 6442450944,
+    "max_main_steps": 2500000000,
+    "query_chunk_limit": 250000000
+  },
+  "main_phase": {
+    "action": "halt",
+    "advance_calls": 14,
+    "attempt_statistics_scope": "advance_calls, cached_powers, table_seconds and run_seconds describe the resume attempt only; main_steps and cost_consumed are cumulative from C(3894696046,8).",
+    "b_mod_3": 1,
+    "binary_bytes": 413334976,
+    "cached_powers": 251,
+    "cost_consumed": 3894696045,
+    "main_steps": 2336814258,
+    "max_steps": 2500000000,
+    "n_big_endian_sha256": "53aae752bf596e1b0703248554dc7405155744d12f938e84b1959a8cb5505fc3",
+    "n_bits": 3306679808,
+    "n_mod_3": 2,
+    "remaining": 1,
+    "run_seconds": 469.263604,
+    "stop": "boundary",
+    "table_seconds": 0.002069,
+    "target_cost": 3894696046,
+    "whole_machine_status": "unresolved"
+  },
+  "parent_reset": {
+    "kind": "zero_reset",
+    "macro_prefix": [
+      [
+        33,
+        8
+      ],
+      [
+        31,
+        38
+      ],
+      [
+        29,
+        118
+      ],
+      [
+        27,
+        328
+      ],
+      [
+        25,
+        888
+      ],
+      [
+        24,
+        2374
+      ],
+      [
+        22,
+        6344
+      ],
+      [
+        20,
+        16934
+      ],
+      [
+        18,
+        45174
+      ],
+      [
+        17,
+        120470
+      ],
+      [
+        15,
+        321270
+      ],
+      [
+        14,
+        856726
+      ],
+      [
+        12,
+        2284616
+      ],
+      [
+        10,
+        6092326
+      ],
+      [
+        8,
+        16246216
+      ],
+      [
+        6,
+        43323256
+      ],
+      [
+        4,
+        115528696
+      ],
+      [
+        2,
+        308076536
+      ],
+      [
+        0,
+        821537446
+      ],
+      [
+        0,
+        2190766525
+      ],
+      [
+        0,
+        5842044069
+      ],
+      [
+        3894696046,
+        8
+      ]
+    ],
+    "main_steps": 18,
+    "parent_a": 33,
+    "parent_parity": "odd",
+    "reset_macro_steps": 1,
+    "target_a": 3894696046,
+    "total_macro_steps": 21,
+    "zero_steps": 2
+  },
+  "patch": {
+    "application_scope": "Apply to a temporary copy only; repository production caps are unchanged.",
+    "base_commit": "2cfa68190553c866df8346602272f132188bed95",
+    "base_path": "proofs/LucysMoonlight/main_recursive.c",
+    "base_sha256": "801eea05f95ccae34f8588bd7ddd846d0d21b6e6dfbb610f31b6aa9b0aae7fa7",
+    "patch_sha256": "671fb845bf7de8dd0e34c9910768a65f25c43120222e1d957ac59650d150e767",
+    "patched_source_sha256": "3c05ccfa5b090d99bacd0af59fb05458afed856ca8586ca563eb304e8d7a73ba",
+    "path": "proofs/LucysMoonlight/large_probe.patch"
+  },
+  "reproduction": {
+    "budget_result": "If either reproduction exhausts a limit before the specified state, report incomplete; do not infer halt or nonhalting.",
+    "build_commands": [
+      "mkdir -p /tmp/lucy-large33/initial /tmp/lucy-large33/final",
+      "git show 2cfa68190553c866df8346602272f132188bed95:proofs/LucysMoonlight/main_recursive.c > /tmp/lucy-large33/base.c",
+      "patch -o /tmp/lucy-large33/probe.c /tmp/lucy-large33/base.c < proofs/LucysMoonlight/large_probe.patch",
+      "gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L /tmp/lucy-large33/probe.c -lgmp -o /tmp/lucy-large33/probe"
+    ],
+    "exact_saved_prefix_command": "timeout --kill-after=5s 600s prlimit --as=6442450944 -- /tmp/lucy-large33/probe 3894696046 1500000000 /tmp/lucy-large33/initial/state 570",
+    "final_sha256_command": "sha256sum /tmp/lucy-large33/final/state",
+    "fresh_prefix_required": "Use a fresh output prefix for each attempt. The uniquely suffixed checkpoint binaries must not overwrite an imported checkpoint.",
+    "initial_timing_difference": "The recorded initial attempt used a 2500000000-step budget and stopped on time. The reproduction command uses a 1500000000-step budget to generate exactly the recorded resume checkpoint independent of timing.",
+    "prefix_validation": "Only resume after verifying the prefix has steps 1500000000, cost 2500006239, and SHA256 65e2294454edad9b8005af1c2e3cdc5ecb3f8e93ac450e9d68ce49c3d7efff87. A timeout before those counters is an incomplete reproduction.",
+    "requirements": "64-bit Linux, GCC, GMP development headers, patch, timeout, prlimit; allow a fresh directory, several GiB of memory, and space for checkpoints.",
+    "resume_command": "timeout --kill-after=5s 600s prlimit --as=6442450944 -- /tmp/lucy-large33/probe 3894696046 2500000000 /tmp/lucy-large33/final/state 570 1500000000 2500006239 /tmp/lucy-large33/initial/state"
+  },
+  "scope": [
+    "Parent 33 is odd and cannot itself be a post-reset checkpoint on the blank-tape orbit. No blank-tape reachability is claimed.",
+    "This does not refute a conjecture restricted to even reset parents.",
+    "The actual 2902-digit checkpoint reached from blank tape remains unclassified."
+  ],
+  "status": "native_checked_counterexample",
+  "step_units": "Published macro transitions, not raw Turing-machine steps.",
+  "total_committed_advance_calls": 20,
+  "total_macro_steps_from_parent_checkpoint_to_halt": 2336814280,
+  "total_observed_elapsed_seconds": 1045.4817280380003
+}

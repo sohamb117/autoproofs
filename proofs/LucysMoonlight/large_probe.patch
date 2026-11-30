@@ -1,0 +1,79 @@
+--- a/proofs/LucysMoonlight/main_recursive.c
++++ b/proofs/LucysMoonlight/main_recursive.c
+@@ -2,6 +2,9 @@
+ 
+    Build: gcc -O3 -std=c11 -D_POSIX_C_SOURCE=200809L main_recursive.c -lgmp -o probe
+    Run:   probe TARGET_COST MAX_STEPS OUTPUT_BINARY [MAX_SECONDS]
++   Resume: probe TARGET_COST MAX_STEPS OUTPUT_BINARY MAX_SECONDS START_STEPS START_COST INPUT_BINARY
++   Scratch research variant: enlarged caps, 250-million-step query chunks,
++   committed progress files, and import of an externally checked checkpoint.
+ 
+    F(3q)=8q+3; F(3q+1)=8q+11; F(3q+2)=8q+12.
+    Costs are 1,2,2. For every k and n=3^k*q+r:
+@@ -90,23 +93,55 @@
+   mpz_mul_2exp(quotient,quotient,3*k);mpz_add(n,n,quotient);mpz_clear(quotient);return cost;
+ }
+ static double seconds(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
++/* Scratch-only resumable progress: each binary has a unique step suffix;
++   publish the JSON pointer only after its binary is completely written. */
++static void save_progress(const char *base,mpz_t n,unsigned long target,
++                          unsigned long steps,unsigned long cost) {
++  char binary[512],temporary[512],record[512];
++  if(snprintf(binary,sizeof(binary),"%s.%lu.bin",base,steps)>=(int)sizeof(binary))abort();
++  if(snprintf(temporary,sizeof(temporary),"%s.progress.tmp",base)>=(int)sizeof(temporary))abort();
++  if(snprintf(record,sizeof(record),"%s.progress.json",base)>=(int)sizeof(record))abort();
++  size_t bytes=0;void *data=mpz_export(NULL,&bytes,1,1,1,0,n);
++  FILE *file=fopen(binary,"wb");
++  if(!file||fwrite(data,1,bytes,file)!=bytes||fclose(file))abort();
++  free(data);
++  file=fopen(temporary,"w");
++  if(!file)abort();
++  fprintf(file,"{\"target_cost\":%lu,\"main_steps\":%lu,\"cost_consumed\":%lu,\"remaining\":%lu,\"n_mod_3\":%lu,\"n_bits\":%zu,\"binary_bytes\":%zu,\"binary\":\"%s\",\"status\":\"unresolved completed prefix\"}\n",target,steps,cost,target-cost,mpz_fdiv_ui(n,3),mpz_sizeinbase(n,2),bytes,binary);
++  if(fclose(file)||rename(temporary,record))abort();
++}
++
+ int main(int argc,char **argv) {
+-  if(argc!=4&&argc!=5){fprintf(stderr,"Usage: probe TARGET_COST MAX_STEPS OUTPUT_BINARY [MAX_SECONDS]\n");return 2;}
++  if(argc!=4&&argc!=5&&argc!=8){fprintf(stderr,"Usage: probe TARGET_COST MAX_STEPS OUTPUT_BINARY [MAX_SECONDS [START_STEPS START_COST INPUT_BINARY]]\n");return 2;}
+   if(sizeof(unsigned long)!=8){fprintf(stderr,"Requires 64-bit unsigned long.\n");return 2;}
+   unsigned long target=argument(argv[1]),maxsteps=argument(argv[2]);
+-  if(maxsteps>200000000||target>400000000){fprintf(stderr,"Bounded parameters exceeded.\n");return 2;}
+-  unsigned long runtime_limit=argc==5?argument(argv[4]):570;
++  if(maxsteps>3000000000UL||target>5000000000UL){fprintf(stderr,"Bounded parameters exceeded.\n");return 2;}
++  unsigned long runtime_limit=argc>=5?argument(argv[4]):570;
+   if(runtime_limit<1||runtime_limit>600){fprintf(stderr,"Runtime limit must be 1..600 seconds.\n");return 2;}
+   double started=seconds();deadline=started+runtime_limit;build_tables();double built=seconds();
+   mpz_t n,work;mpz_init2(n,maxsteps*3/2+1024);mpz_init2(work,maxsteps*3/2+1024);mpz_set_ui(n,4);
+   unsigned long steps=0,cost=0,queries=0;
++  if(argc==8){
++    steps=argument(argv[5]);cost=argument(argv[6]);
++    if(steps>maxsteps||cost>target){fprintf(stderr,"Invalid resume counters.\n");return 2;}
++    FILE *input=fopen(argv[7],"rb");
++    if(!input||fseek(input,0,SEEK_END))abort();
++    long length=ftell(input);
++    if(length<=0||(unsigned long)length>(steps*3/2+1031)/8||fseek(input,0,SEEK_SET))abort();
++    unsigned char *bytes=malloc((size_t)length);if(!bytes)abort();
++    if(fread(bytes,1,(size_t)length,input)!=(size_t)length||fclose(input))abort();
++    mpz_import(n,(size_t)length,1,1,1,0,bytes);free(bytes);
++    if(mpz_cmp_ui(n,4)<0)abort();
++  }
+   const char *stop="step_limit",*action="unresolved";
++  save_progress(argv[3],n,target,steps,cost);
+   while(1){
+     unsigned long left=target-cost;
+     if(left==0){stop="boundary";action="zero_counter";break;}
+     if(left==1){unsigned long r=mpz_fdiv_ui(n,3);if(r!=0){stop="boundary";action=r==1?"reset":"halt";break;}}
+     if(steps==maxsteps)break;
+     unsigned long k=left<2?1:left/2;if(k>maxsteps-steps)k=maxsteps-steps;
++    if(k>250000000UL)k=250000000UL;
+     Power *p=power(k);
+     if(seconds()>=deadline){stop="time_limit";break;}
+     mpz_set(work,n);
+@@ -114,6 +149,7 @@
+     if(timed_out){stop="time_limit";break;}
+     if(consumed>left)abort();
+     mpz_swap(n,work);cost+=consumed;steps+=k;queries++;
++    save_progress(argv[3],n,target,steps,cost);
+   }
+   double ended=seconds();size_t bytes=0;
+   void *data=mpz_export(NULL,&bytes,1,1,1,0,n);FILE *file=fopen(argv[3],"wb");
