@@ -1,12 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
 \setlength\parindent{0pt}
 \setlength\parskip{5pt}
-\pagestyle{empty}
+\pagestyle{plain}
 \begin{document}
 {\small AUTOPROOFS / RESEARCH NOTES}\par
-{\LARGE\bfseries A tree criterion for Antihydra halting}\par\medskip
+{\LARGE\bfseries Tree certificates and even heights in Antihydra}\par\medskip
 Start at height $h_0=8$ with zero credit. At step $j$, set $h_{j+1}=\lfloor3h_j/2\rfloor$. An even height adds two units of credit and an odd height subtracts one. The machine halts at the first negative credit.
 
 \paragraph{Encoding.} Set $b_j=1$ for an even height and $b_j=0$ otherwise. Writing $y_j=h_j-1$ gives $2y_{j+1}=3y_j+b_j$ and $y_0=7$. Iteration gives a test for a proposed length-$N$ word:
@@ -19,5 +20,115 @@ This divisibility is equivalent to the word agreeing with the first $N$ parity b
 \paragraph{First halting time.} Interpret $1$ as an internal node with three children and $0$ as a leaf, in preorder. There is initially one unfilled node. An internal node increases the unfilled count by two and a leaf decreases it by one. Thus the count equals one plus the machine's credit, and the first negative credit corresponds to filling the last node. Seed 8 halts exactly when there exists a finite full ternary tree whose preorder word satisfies the divisibility test.
 
 \paragraph{What remains.} Finding such a tree would give a finite halting witness. Proving that every finite full ternary tree fails the test would prove nonhalting. The equivalence settles neither alternative.
-\paragraph{What a fixed modulus can detect.} Let $E(k)$ count the even heights in the first $k$ rounds of the seed-8 recurrence. For $N>k$, an $N$-node tree passes the numerator test modulo $2^k$ exactly when the seed survives the first $k$ rounds and $N=3E(k)+1+3j$ for some integer $j\ge0$. The finite test admits many false candidates. For example, at least $3^{20}=3{,}486{,}784{,}401$ distinct trees of size 166 have numerators divisible by $2^{64}$ but not by $2^{66}$. Each therefore fails the full $2^{166}$ test.
+\paragraph{What a fixed modulus can detect.} Let $E(k)$ count the even heights in the first $k$ rounds of the seed-8 recurrence. For $N>k$, some $N$-node tree passes the numerator test modulo $2^k$ exactly when the seed survives the first $k$ rounds and $N=3E(k)+1+3j$ for some integer $j\ge0$. The finite test admits many false candidates. For example, at least $3^{20}=3{,}486{,}784{,}401$ distinct trees of size 166 have numerators divisible by $2^{64}$ but not by $2^{66}$. Each therefore fails the full $2^{166}$ test.
+
+
+\paragraph{Exact sieve counts.} At size 166, there are
+$4{,}218{,}258{,}733{,}307{,}904{,}777{,}660$ trees passing 64 bits and
+$755{,}481{,}322{,}092{,}988{,}886{,}472$ passing 66 bits.
+Along the admissible sizes $N=3j+103$ as $j\to\infty$, the fraction of
+64-bit survivors failing by bit 66 tends to $125/162$.
+
+\paragraph{Finite seed certificate.} Over 65,536 rounds the minimum prefix
+credit, including the empty prefix, is zero. The final credit is 32,711,
+so exactly 32,749 of the heights are even. Every seed congruent to 8 modulo
+$2^{65{,}536}$ survives 98,247 rounds. Some seed in that class first halts
+at round 98,248, making the common bound sharp.
+
+\newpage
+{\LARGE\bfseries A lower bound for the seed-8 orbit}\par\medskip
+Let $E(n)$ count the even heights $h_i$ for $0\le i<n$ along the extended
+arithmetic orbit. Schlickewei's $S$-adic Subspace Theorem gives
+\[
+  E(2n)-E(n)\longrightarrow\infty,\qquad
+  \frac{E(n)}{\log n}\longrightarrow\infty .
+\]
+Lean checks the implication from a precise statement of that classical
+theorem. Its proof is external to this formalization.
+Nonhalting still requires $3E(n)\ge n$ at every prefix.
+
+\paragraph{Window identity.} Put $y_i=h_i-1$ and $b_i=1$ for an even
+height, $b_i=0$ for an odd one. Then $2y_{i+1}=3y_i+b_i$, and
+\[
+  2^n y_n=7\cdot3^n+\sum_{i<n} b_i2^i3^{n-1-i},
+  \qquad 7\cdot3^n\le 2^ny_n<8\cdot3^n.
+\]
+The upper bound follows by putting every digit equal to 1 in the sum.
+For $n\le i<2n$ put $W_i=2^i3^{2n-1-i}$ and put $B=3^n2^n y_n$. Iterating
+the same identity over the window gives
+\[
+ B+\sum_{\substack{n\le i<2n\\b_i=1}}W_i=2^{2n} y_{2n},
+ \qquad 7\cdot9^n\le B<8\cdot9^n,\quad 3^n\mid B.
+\]
+
+\paragraph{The product inequality.} Suppose infinitely many windows have
+at most $K$ even heights. Pass to a subsequence with the same count $r$.
+If $r=0$, then $4^n\mid B$. Since $B=3^n2^ny_n$, this forces
+$4^n\mid 2^ny_n$, whereas $0<2^ny_n<8\cdot3^n<4^n$ for large $n$.
+For $r>0$, write $W_1,\ldots,W_r$ for the weights at the even indices,
+and use the integer vector $(B,W_1,\ldots,W_r)$. At infinity and 3 take
+the coordinate forms. At 2 replace the first form by $B+\sum c_jW_j$,
+with all $c_j=1$ initially, and retain the other coordinates. At each
+place the forms are independent.
+
+Every weight is a positive integer with prime factors in $\{2,3\}$, so
+$W_j|W_j|_2|W_j|_3=1$. The product over all forms and places satisfies
+\[
+ B|B|_3\left|B+\sum c_jW_j\right|_2
+  \prod_j W_j|W_j|_2|W_j|_3\le 8(3/4)^n .
+\]
+All coordinates are at most $8\cdot9^n$. Since
+$9(3/4)^{10}<1$, the product is eventually at most
+$(8\cdot9^n)^{-1/10}$. The Subspace Theorem now gives a fixed proper
+rational hyperplane containing infinitely many of the vectors.
+
+\newpage
+{\LARGE\bfseries Eliminating the exceptional hyperplanes}\par\medskip
+Write the hyperplane equation $aB+\sum d_jW_j=0$. For a weight at index
+$i\ge n$,
+\[
+  \frac{W_i}{B}\le\frac1{21}\left(\frac23\right)^i
+  \le\frac1{21}\left(\frac23\right)^n .
+\]
+Dividing the hyperplane equation by $B$ and letting $n$ grow gives $a=0$.
+Some $d_j$ must be nonzero. Solve for its coordinate and substitute into
+the first 2-adic form. The modified form has fixed rational coefficients
+and retains exactly its value on the infinite subsequence in the hyperplane.
+
+Remove that coordinate. All other weights still contribute a factor of 1
+to the product over the three places. The same height and product bounds
+apply to the smaller vector. Whenever a weight remains, a fresh application
+of the Subspace Theorem eliminates another one. Eventually only $B$ remains,
+and $B|B|_2|B|_3\le8(3/4)^n$. The left side is the positive integer
+obtained from $B$ by removing all factors 2 and 3. This contradicts the
+bound for large $n$ and proves the first limit.
+
+\paragraph{Summing dyadic windows.} For any $M$, every sufficiently late
+interval $[2^j,2^{j+1})$ contributes at least $M$ even heights. Summing
+over these disjoint intervals gives $E(2^j)\ge M(j-O_M(1))$.
+For $2^j\le n<2^{j+1}$ we have $E(n)\ge E(2^j)$ and
+$\log n\le (j+1)\log 2$. As $M$ is arbitrary this proves the second limit.
+
+\paragraph{Formal scope.} \texttt{OrbitWindow.lean} proves the arithmetic
+window identities and dyadic summation. \texttt{Subspace.lean} states
+the rational $S$-adic theorem for arbitrary finite sets of prime places
+and independent rational forms. Lean checks its specialization, the
+product estimate, every hyperplane elimination, enumeration of the actual
+even positions, and the real-valued limit. The hypothesis is an explicit
+argument to the resulting theorem. The project adds no axiom.
+
+\paragraph{Literature.} P. P. Varj\'u gives the form of the classical
+theorem used here in Theorem 5 of
+\href{https://arxiv.org/abs/2104.04367}{\emph{On the Multiplicative Group Generated by Two Primes in
+$\mathbb{Z}/Q\mathbb{Z}$}} (2022), following
+\href{https://doi.org/10.1016/0022-314X(77)90073-7}{Schlickewei (1977)}.
+\href{https://doi.org/10.1017/S0017089508004655}{Dubickas (2009)} gives a
+lower bound for the number of distinct length-$m$ factors of the digit word.
+\href{https://arxiv.org/abs/2510.11723}{Andrieu, Eliahou and Vivion}
+conjecture normality of minimal words, which predicts frequency $1/2$ for
+each digit here. \href{https://arxiv.org/abs/2609.19007}{Stephan} studies the
+same ceiling recurrence and obtains transcendence and factor-complexity criteria.
+These results address different statistics. We make no priority claim for
+the window bound.
+
 \end{document}
