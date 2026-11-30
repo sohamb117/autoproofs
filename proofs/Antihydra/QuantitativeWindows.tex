@@ -20,13 +20,13 @@ $E(N)=\#\{0\le i<N:h_i\text{ is even}\}$. Count the arithmetic orbit for all
 indices, including indices beyond any hypothetical first halt.
 
 \paragraph{Theorem.} Put $L=\lfloor\log_2 N\rfloor$ and $v=\lfloor\log_2 L\rfloor$.
-For $v\ge40{,}002$,
+For every $N\ge1$,
 \[
-                  E(N)\ \ge\ \frac{Lv}{40{,}000}.
+ E(N)\ \ge\ L\left(\frac{v}{10{,}000}-4\right).
 \]
-In particular $E(N)\gg\log N\log\log N$. The proof counts all unusually sparse
-dyadic windows and gives an explicit threshold. It does not establish
-$3E(N)\ge N$ at every prefix, the condition needed for nonhalting.
+A complementary bound $E(N)\ge Lv/40{,}000$ holds for $v\ge40{,}002$.
+In particular $E(N)\gg\log N\log\log N$. Proving nonhalting still requires
+$3E(N)\ge N$ at every prefix. We use $v=0$ when $L=0$.
 
 \paragraph{The integer vector.}
 Write $b_i=1$ for an even height, $b_i=0$ otherwise, and $y_i=h_i-1$.
@@ -149,24 +149,28 @@ sum over $1\le r\le K$. For every integer $K\ge0$,
 This bounds the number of exceptions over the entire orbit without computing
 their last occurrence.
 
-\paragraph{Summing.}
-Among the first $L$ disjoint windows, at least $L-B(K)$ contain $K+1$ or
-more even heights. Thus $E(2^L)\ge(K+1)(L-B(K))$ when $L\ge B(K)$.
-For $L=\lfloor\log_2 N\rfloor$ and $L\ge2B(K)$,
+\paragraph{Summing over thresholds.}
+Write $C_j=E(2^{j+1})-E(2^j)$, $L=\lfloor\log_2 N\rfloor$, and
+$v=\lfloor\log_2 L\rfloor$. For each window, the thresholds $0\le k<m$
+with $C_j\le k$ pay for its deficit below $m$. Summing (4) over all thresholds gives
 \[
-                    2E(N)\ \ge\ (K+1)L.                            \tag{5}
+ mL\le E(2^L)+\sum_{k=0}^{m-1}B(k)\le E(N)+2\cdot2^{10000(m+1)} .
 \]
-Write $v=\lfloor\log_2 L\rfloor$ and $K=\lfloor v/20000\rfloor$.
-When $v\ge40002$, $10000(K+2)+1\le v$, hence $2B(K)\le2^v\le L$.
-Since $v\le20000(K+1)$, (5) proves the theorem.
+For $v>40000$ take $m=\lfloor v/10000\rfloor-1$. The last term is at most
+$2L$, and $v\le10000(m+2)$, so $vL\le10000E(N)+40000L$. For $v\le40000$
+the bound follows from $E(N)\ge0$.
+
+For the complementary bound, set $K=\lfloor v/20000\rfloor$. When $v\ge40002$,
+$10000(K+2)+1\le v$ ensures $2B(K)\le L$. At least $L/2$ of the first $L$
+windows have $K+1$ or more even heights. Since $v\le20000(K+1)$, this gives
+$Lv\le40000E(N)$.
 
 \paragraph{Verification scope.}
-Evertse and Ferretti supply the interval theorem. The normalization, rounding,
-and application of that theorem to obtain (4) are proved above. The file
-\texttt{QuantitativeWindows.lean} verifies the weight identities, the count
-of ordered profiles, and positivity of subset sums. Its final theorem assumes (4)
-explicitly and proves the stated lower bound for every qualifying prefix.
-The arithmetic window identities in (1) are checked in \texttt{OrbitWindow.lean}.
+Lean verifies the orbit arithmetic, normalized local exponents, ordered profiles,
+height-interval counting, and both summations. The external input is the rational
+specialization of Evertse and Ferretti's Corollary 1.3 stated in
+\texttt{QuantitativeEF.lean}. The written proof above specifies the forms, field,
+places, dimension, and exceptional subspace for that specialization.
 
 \paragraph{Reference.}
 J.-H. Evertse and R. G. Ferretti, \emph{A further improvement of the
