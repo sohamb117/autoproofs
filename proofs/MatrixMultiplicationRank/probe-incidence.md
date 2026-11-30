@@ -52,7 +52,7 @@ Hence |G|≥dim span{vᵢvᵢᵀ}+dim span{Cᵢ : i∈G}. Over the complex numbe
 
 In particular, the active directions with uAᵢη≠0 span X for every u≠0: otherwise all directions are covered by ker u and one more plane. The three independent forms eliminated above can therefore be chosen within the active support of each prescribed B(u). Since its slice has matrix rank 3 rank B(u), its support has size at least 3+3 rank B(u). In this family each rank-one test detects at least six terms and each rank-two test at least nine.
 
-If the images of H span Z, the last-factor span on G has dimension nine by the restricted output flattening. Thus **every full-output witness uses at least fourteen terms**. At |G|=14 the projected first-factor directions lie on a unique smooth conic, and H has a complex rank-one basis by the 3m/4m classification. The same exclusions apply to rational formulas by extending scalars. These constraints hold without requiring any coefficient images to concentrate in a plane.
+If the images of H span Z, the last-factor span on G has dimension nine by the restricted output flattening. Thus **every full-output witness uses at least fourteen terms**. At |G|=14 the projected first-factor directions lie on a unique smooth conic, and H has a complex rank-one basis by the 3m/4m classification. The same exclusions apply to rational formulas by extending scalars. These constraints hold without requiring any coefficient images to concentrate in a plane. The conic equality case can then be eliminated. At length at most 22 the resulting minimum is fifteen for full output support and thirteen for plane output support. [Proof of the stronger bounds](fourteen-witness.md)
 
 ## Eighteen prescribed pairs with minimum completion length 23
 
