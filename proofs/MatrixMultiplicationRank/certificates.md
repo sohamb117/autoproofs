@@ -33,3 +33,5 @@ The [two-product replacement search and dyadic residue study](dyadic-and-pair-co
 | [Three-product replacements](three-product-core.md) | All 9,067,520 marked triples in 256 selected formulas fail. The replacement core may have complex border rank three. |
 | [Three equal 2-adic poles](three-poles.md) | The residue is a restriction of three-dimensional square-zero algebra multiplication. All 2,095 eligible corpus examples were checked. |
 | [Rational basis changes](isotopy-obstructions.md) | A marked cycle invariant forces a nonintegral tensor coordinate at two under every indicated rational basis change in 3,785 formulas. |
+
+[Fixed factor lists for 100 formulas](fixed-factor-lists.md) excludes 6,893 of 6,900 lists. Every one of the 44 other factor vectors may vary freely. The seven remaining lists occur in three source formulas.
