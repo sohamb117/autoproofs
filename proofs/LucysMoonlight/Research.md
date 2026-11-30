@@ -16,6 +16,26 @@ or numerical kernel evaluations is not the main route. The existing finite
 exclusions are constraints on possible constructions, not the intended
 final proof.
 
+`PhaseGeometry.md` records a new closed relational invariant: a zero-phase
+shadow separated by at least three from adjacent universal main points
+remains between their successors, with gaps at least seven. The only aligned
+zero-entry seed comes from checkpoint 2, which blank ancestry cannot reach.
+The positive integer-affine cost-two embedding is unique. Thus the existing
+coupling cannot splice a blank zero excursion into a known main prefix;
+a successful cancellation must use additional structure. The note also
+records exact reset-section restrictions and the carry obligation in a
+balanced-digit representation. These are reviewed mathematical arguments,
+not a global invariant excluding halting or new Lean certificates.
+
+`PhaseCodes.md` gives the exact polynomial updates and the unresolved reset
+step of a proposed ordinal construction. Contracting inverse ancestry alone
+does not resolve that step: it makes the past of each fixed checkpoint
+finite, while forward reset depth increases. An injective exponentially
+growing map can have an infinite forward ray. A termination construction
+needs a proved forward decrease and control of intervening zero excursions;
+a nonhalting construction instead needs a reset-stable family disjoint from
+the main-phase halting gaps. Neither has been established.
+
 ## Certified starting point
 
 `Proof.lean` proves the known fourth checkpoint after 6,822 transitions and
