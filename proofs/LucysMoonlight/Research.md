@@ -105,6 +105,18 @@ side of the equivalence. `MachineBounds.lean` retains the positive raw
 step count of every macro rule and proves that any actual machine
 halting time exceeds `6824 + 4 * 10^2901`.
 
+An independent source audit checked the alternative
+[one-counter-plus-bit acceleration](https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_HHH0RA.lean#L729)
+in `google-deepmind/cryptids` (blob
+`0a59f135cf7a9033afb898d3c7fd30389f9452b5`). Its boundary states satisfy
+`L(false,b)=C(0,b)` and `L(true,b+2)=C(1,b)` in this repository's notation.
+The bit distinguishes the two old fuel boundaries, and `drainA` executes
+the same finite main phase in shifted coordinates. Its structural recursion
+proves termination of that drain, not termination of the iterated
+`highLevelNext` map. The source's final theorem is a halting equivalence,
+not a decision of the blank orbit. No dependency or new Lean claim is
+imported from that source.
+
 `Structure.lean` adds kernel-checked identities for the main orbit and resets.
 Put `n = b/2` during the main phase. From every checkpoint the same sequence
 starts at `n = 4` and follows
