@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{{\large\bfseries #1}\par}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Counting even heights from the endpoints of a block}\par
+\medskip
+Write $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $y_n=h_n-1$ and
+$b_n=y_n\bmod2$. Thus $2y_{n+1}=3y_n+b_n$, and
+$E(N)=\sum_{n<N}b_n$ counts even heights. The machine runs forever
+precisely when $3E(N)\ge N$ for all $N$.
+
+\sect{Pairing corresponding positions}
+Take a block of length $2d$, $d\ge1$, starting at $s$. Pair position
+$j$ in the first half with position $j$ in the second, and set
+\[
+ c_j=b_{s+j}+b_{s+d+j},\quad
+ g_j=2^j3^{d-1-j},\quad Q=3^d-2^d,\quad
+ V(c)=\sum_{j=0}^{d-1}c_jg_j .
+\]
+The $c_j$ are ternary digits and their sum is $E(s+2d)-E(s)$. Writing
+$u=y_s$, $v=y_{s+d}$ and $z=y_{s+2d}$, addition of the two affine
+half-block identities gives
+\[
+                 2^d(z-u)= Q(u+v)+V(c).                                  \tag{1}
+\]
+Consequently $V(c)\equiv R\pmod Q$, for $R=2^d(z-u)$.
+
+Every residue has a unique representative $f\in\{0,1,2\}^d$ having
+at least one zero digit. Let $S_d(R)=\sum f_j$. For the actual paired
+bits, with $m=\min_j c_j\in\{0,1,2\}$, equation (1) gives the exact count
+\[
+ \boxed{E(s+2d)-E(s)=S_d(R)+dm.}                                           \tag{2}
+\]
+In particular, whenever fewer than $d$ even heights occur, the endpoint
+residue gives their exact number. At length 24 from the seed the actual
+count is 14, while $S_{12}=2$. At length 64 the actual count and $S_{32}$
+both equal 33. Replacing the actual count by $S_d$ at every prefix
+would lose the correction in the first example.
+
+\sect{Exact recovery without the correction}
+The elementary band
+$3^d v\le 2^d z\le3^d(v+1)-2^d$ gives
+$v=\lfloor 2^d z/3^d\rfloor$. Thus the unreduced $V(c)$ is computable
+from $u,z,d$ by (1). At length $j+1$, the last digit is the unique
+$b\in\{0,1,2\}$ satisfying $2^j b\equiv V\pmod3$. Replace $V$ by
+$(V-2^j b)/3$ and recurse. A negative remainder or nonzero final
+numerator rejects an invalid lift. On actual endpoints this recovers
+the exact count for every double block.
+
+\newpage
+\sect{Why the normalized representative is unique}
+The weights sum to $Q$. For $j>0$, three copies of $g_j$ equal two
+copies of $g_{j-1}$. For $j=0$, three copies of $g_0$ equal two copies
+of $g_{d-1}$ modulo $Q$. Replacing three copies by two preserves the
+residue and decreases the number of copies, so the process terminates
+with digits at most two.
+
+Every residue is representable before this reduction since $3$ is
+invertible modulo $Q$ and $g_0=3^{d-1}$. Subtracting the smallest
+digit from all positions preserves the residue and produces a zero digit.
+Exactly $3^d-2^d=Q$ ternary profiles have a zero. Surjectivity and
+equal cardinalities prove uniqueness. Applying this to $c-m$ proves
+(2) and shows that $S_d$ is the least number of copies of the generators
+needed by any nonnegative representation of $R$.
+
+For an explicit evaluation of $S_d$, write $r$ for the least residue.
+A stable digit profile has $0\le V\le2Q$. The only lifts to test are
+$r$, $r+Q$, and $2Q$ when $r=0$. Apply the integer decoder on page 1
+and take the least sum of successful decodings.
+
+\sect{How many residues admit a low count?}
+Let $B_{d,t}$ be the number of residues with $S_d(R)\le t$. For $t<d$,
+every ternary profile of sum at most $t$ has a zero digit, so $B_{d,t}$
+is exactly the number of such profiles. Assign digit $j$ the weight
+$2^{2-j}$ and multiply the weights along a profile. The sum over all
+profiles is $(4+2+1)^d=7^d$. Each low profile has weight at least
+$2^{2d-t}$. It follows that
+\[
+ B_{d,t}2^{2d-t}\le7^d,\qquad
+ \left(\frac{B_{d,\lfloor2d/3\rfloor}}{Q}\right)^3
+     \le 27\left(\frac{343}{432}\right)^d .
+\]
+This counts residues across the full ring. For the actual even prefix
+the residue is $2^d(y_{2d}-7)$; for the odd prefix of length $2d+1$
+the block starts at $s=1$, with $y_1=11$ and $E(1)=1$. Determining
+whether the orbit reaches a low residue with zero correction at a
+failing prefix remains open.
+
+\sect{A count before the terminal height is known}
+At time 82, $y_{82}=2163398561964369$ and $E(82)=41$. The next 12
+steps put $y_{94}$ among the 129 integers from
+$280693040812721247$ through $280693040812721375$. These endpoints
+come from the integer band on page 1. For each candidate $z$ apply
+the decoder to the full block with $u=7$ and $d=47$. Every successful
+decoding gives at least 46 even heights. The actual endpoint always
+decodes, so at least five more even heights must occur between times
+82 and 94. This certificate uses the height and count at time 82.
+
+\newpage
+\sect{Excluding a whole block of first failures}
+At a checkpoint of surplus $D=3E(s)-s\ge0$, the first subsequent
+negative credit with $r$ additional even heights must occur at
+relative time $L=D+3r+1$. Index its event positions
+$t_0<\cdots<t_{r-1}$ from zero. Then $i\le t_i\le D+3i$.
+The lower bound is strict ordering. Passing $D+3i$ without observing
+the $(i+1)$-st event would produce an earlier negative prefix.
+The endpoint $z=y_{s+L}$ would satisfy
+\[
+       2^Lz=3^L y_s+\sum_{i<r}2^{t_i}3^{L-1-t_i}.                         \tag{3}
+\]
+The weights decrease with $t_i$, so the two extreme placements
+bound the possible $z$. Modulo $3^d-2^d$ a weight depends only on
+$t_i\bmod d$. Modulo $3^m$ only the final $m$ ordinary positions
+contribute. The finite computation keeps both residue sums while
+allowing each event to vary over its entire permitted interval.
+This relaxation includes every first-failure word.
+
+At $s=4$, $y_s=39$ and $D=5$. The following four tests eliminate
+all first failures through round 21.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$r$ & $L$ & $d$ & $m$ & Interval for $z$ \\
+\midrule
+0 &  6 & 1 & 0 & empty \\
+1 &  9 & 4 & 0 & $[1501,1512]$ \\
+2 & 12 & 3 & 3 & $[5068,5132]$ \\
+3 & 15 & 2 & 6 & $[17105,17386]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+No integer in the indicated interval passes the required pair of
+residues in (3). Credit at time 21 is nonnegative, forcing at least
+four even heights in the 17 ordinary rounds after time 4.
+
+\sect{Propagating time caps from a known odd return}
+For a separate test, start at an odd return of height $u$ and let
+$d$ be the unknown number of ordinary steps to a later return. Write
+$A=3^{d+1}u+2^d$, $W=3^{d+1}$. If the later gap is $a$, then an
+integer in $[A,A+W)$ is divisible by $2^{d+a}$. This follows from
+the ordinary seed band for the height at relative time $d$.
+When the interval misses every multiple of $2^{C+1}$, we conclude
+$d+a\le C$. Applying this test to each permitted previous elapsed
+time certifies the next cap.
+
+At return 64, $T_{64}=130$ and $u=613079749618061737336977$.
+The test gives upper bounds $2,5,9,17,28,46,75$ for the extra time
+through the next seven returns. Together with the anchor, these
+certify $3E(n)\ge n$ for $193\le n\le216$. For a given $d,C$, exactly
+$\max(2^{C+1}-W,0)$ of the $2^{C+1}$ possible anchor residues pass
+this interval test, since multiplication by $3^{d+1}$ permutes the
+residues. Once the previous cap $B\ge5$, a proposed next cap
+$C\le B+3$ always fails the test at $d=B$. Longer proofs need
+additional arithmetic information or further checkpoints.
+
+{\footnotesize\raggedright
+\textbf{Verification.} Lean 4.19 checks the constructions in
+\texttt{AcceleratedEnvelope.lean}, \texttt{AcceleratedForest.lean},
+\texttt{AcceleratedFold.lean}, \texttt{AcceleratedFoldReduce.lean},
+\texttt{AcceleratedFoldDecode.lean}, \texttt{AcceleratedFoldDigits.lean},
+\texttt{AcceleratedFoldEntropy.lean} and \texttt{AcceleratedDouble.lean}.
+All statements use standard Lean axioms and no external number-theoretic input.\par}
+\end{document}
