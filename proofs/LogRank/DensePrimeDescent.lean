@@ -94,7 +94,7 @@ private theorem monochrome_rank (M : Matrix X Y ℤ) (P : Finset X) (Q : Finset 
   exact (Matrix.rank_mul_le_left ..).trans (A.rank_le_card_width.trans (by simp))
 
 omit [Fintype X] [Fintype Y] in
-private theorem terminal_corner (M : Matrix X Y ℤ) (P : Finset X) (Q : Finset Y)
+theorem terminal_corner (M : Matrix X Y ℤ) (P : Finset X) (Q : Finset Y)
     (c : ℕ) (work : Works M P Q c) :
     ∃ L⊆P, ∃ S⊆Q, P.card*Q.card ≤ 2^c*(L.card*S.card) ∧ rk ℝ M L S ≤ 1 := by
   classical

@@ -9,7 +9,7 @@ namespace LogRank.DenseRankRepresentatives
 
 open Matrix
 
-private theorem representatives {U V : Type*} [Fintype U] (f : U → V) :
+theorem representatives {U V : Type*} [Fintype U] (f : U → V) :
     ∃ P : Finset U, ∃ send : U → P, Function.Injective (fun a : P ↦ f a.val) ∧
       ∀ x, f (send x).val = f x := by
   classical
