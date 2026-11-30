@@ -109,8 +109,43 @@ All polynomial certificates in the Lean source consist of rational identities
 and nonnegative homogeneous monomials on the specified intervals. The bounds on
 the initial endpoint use $0.864177262056<f_0<0.864177262057$.
 
-The exact optimality and attainment in (3)--(5) are proved in writing with
-the independent rational certificate. To establish the one-third inequality
-from (1) still requires a seed-specific uniform upper bound for
-$G_{13/10}(N)$ at the indicated slope. The halting question remains open.
+\texttt{MahlerOptimalBounds.lean} kernel-checks the exact attaining potential,
+the golden-ratio formula, and the matching upper limit for all local
+potentials. \texttt{MahlerOptimal.lean} instantiates the exact bound at
+every seed-eight prefix and checks its endpoint estimates.
+The Python certificate is an independent check of the equal-digit branches.
+
+\newpage
+\head\secname{A growing seed-specific gain at the optimal slope}
+Let $T_N=\#\{n<N:e_n\ne e_{n+2}\}$. The exact potential satisfies the
+stronger inequality
+\[
+ G_{13/10}(N)\ge N-\lambda E_N+P_{e_N}(u_N)-P_{e_0}(u_0)+T_N/1000 .
+\]
+Indeed, the equal-digit polynomial proof gives $R_{00}(v)\ge v/100$ and
+$R_{11}(v)\ge1/500$. At the start of a $001$ triple, $3f_{n+1}=2f_{n+2}$
+and $3f_{n+2}=1+2f_{n+3}$ give $v=f_{n+1}\ge2/9$. Thus the residual
+at the first position of either $001$ or $110$ is at least $1/500$.
+Write $s_n=\mathbf{1}_{e_n\ne e_{n+1}}$. These two triples are exactly the
+transitions $s_n=0$, $s_{n+1}=1$. The quantity $T_N$ counts all changes in
+$s$ before $N$. Since $s_0=0$, the number of upward transitions equals
+$(T_N+s_N)/2$.
+
+On $0\le u\le2/3$ both centered potentials are at least $-2.37$,
+while $P_{e_0}(u_0)<0.27$ for seed eight. The certificate verifies
+$T_{128}=67$ and uses the previous dyadic lag estimate
+$T_N\ge67+k$ if $128\cdot2^k\le N$. In particular
+\[
+ \begin{split}
+ G_{13/10}(N)\le c_*N-2.64+T_N/1000
+   &\quad\Longrightarrow\quad 3E_N\ge N,\\
+ N=3E_N+1,\quad 128\cdot2^k\le N
+   &\quad\Longrightarrow\quad G_{13/10}(N)>c_*N-2.18+(67+k)/1000 .
+ \end{split}
+\]
+\texttt{MahlerOptimalLag.lean} proves all three statements using only the
+standard Lean 4.19 foundational axioms. The gain over the exact linear
+slope diverges logarithmically in this effective estimate. To resolve
+nonhalting by this criterion requires an upper bound on the seed's
+$G_{13/10}(N)$ at the indicated threshold for every prefix.
 \end{document}
