@@ -34,6 +34,8 @@ Over an infinite field the generic maximum ranks of D and Z occur simultaneously
 
 In particular, at length at most 22 either every D probe has a nonzero kernel or every Z probe has one. More explicitly, one family has a nonzero polynomial vector in its kernel. If its generic rank is k, take k rows and k columns with a nonzero minor, append one further column, and use the signed k×k minors of the resulting k-by-(k+1) matrix as the kernel vector. The remaining rows annihilate this vector because its enlarged minors vanish identically. The entries have degree at most 17 in the D case or 26 in the Z case. These kernel conditions depend on the prescribed factors. They do not imply that an unrestricted pair of factor lists must give full ranks.
 
+A full-row, full-column symmetric witness supported on fewer than twelve terms has a diagonal physical test space after changes of bases. At nine terms this produces three disjoint rank-one tests of support three. [Symmetric witness restrictions](symmetric-witness.md)
+
 ### Every nonzero middle-factor witness is surjective at a generic probe
 
 The branch giving Z imposes more than the vanishing of its maximal minors. For generic η and every nonzero linear functional u on X, the middle factors Bᵢ with uAᵢη≠0 span all of Hom(Z,Y). Indeed, for every subset J whose middle span is proper, choose a nonzero map V:Y→Z annihilating that span under the trace pairing. Exclude the finitely many kernels ker V when choosing η. If the support of uAᵢη lay in such a subset, the algorithm would give zero for the product of the input V with the rank-one first input ηu, even though Vηu≠0.
