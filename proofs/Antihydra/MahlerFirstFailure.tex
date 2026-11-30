@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\begin{document}
+\hdr{\LARGE\bfseries Fourier scores at the first failing prefix}\par
+For $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, let $e_n$ be the indicator that
+$h_n$ is even, $E_N=\sum_{n<N}e_n$, and $S_N=\sum_{n<N}|e_n-e_{n+1}|$.
+A first failure at $N$ would satisfy $3E_N=N-1$ and $3E_t\ge t$ at every
+$t<N$. Write $w_n=\sum_{j=0}^{10}2^je_{n+j}$ and
+$W_N=\sum_{n<N}s(w_n)$ for the existing eleven-bit upper score.
+It bounds $10^4G(N)$, where $G$ is the sum of
+$\cos(2\pi x_n)+(13/10)\sin(2\pi x_n)$ in \texttt{MahlerBillion}.
+The required upper slope is approximately $0.53934$.
+
+\sect{Exact optimum of the score relaxation}
+Over all overlapping words satisfying every first-failure prefix constraint,
+\[
+ \limsup_{N\to\infty}\;\max\frac{W_N}{10000N}
+  =\frac{30947}{30000}=1.0315666\ldots ,
+ \qquad N\equiv1\pmod3 .
+\]
+For the upper bound define $u=w\bmod1024$, $v=\lfloor w/2\rfloor$,
+$e=w\bmod2$ and $d=|e-(v\bmod2)|$. An integer function
+$0\le P\le62873$ on the 1024 states satisfies, for all 2048 edges,
+\[
+ 2s(w)+944e+4317d+P(v)\le20946+P(u).
+\]
+To reconstruct $P$, initialize all its entries to zero. In each iteration
+replace $P(u)$ by the maximum of its current value and the two values
+$2s(w)+944e+4317d-20946+P(v)$ on outgoing edges, using the old array
+throughout. Twenty updates reach a fixed point. The initial seed vertex
+is 375 with $P(375)=0$. Telescoping and substituting the endpoint gives
+\[
+ 60000G(N)\le6W_N\le 61894N+944-12951S_N
+ \qquad(3E_N=N-1).
+\]
+General starting vertices add at most $3\cdot62873$ to the right side.
+The coefficient $4317$ in the local inequality is sharp with the other
+coefficients fixed. The eleven edges $w=2^j$, $0\le j\le10$, form a
+cycle with two switches and zero total slack. The previous bound directly
+on $G$, $G(N)<N+3.688-0.21S_N$, still gives the stronger asymptotic upper
+bound on the true projection.
+
+For the lower construction use $1^m0^{2m+1}$ followed by ten zero
+lookahead digits. The prefix has $E_t=\min(t,m)$ and first fails at
+$3m+1$. For $m\ge10$ the constant scores are $s(2047)=10001$ and
+$s(0)=10473$. The ten crossing windows subtract a total of 81687
+relative to charging 10001 at each of those positions. Consequently
+\[
+ W_{3m+1}=30947m-71214 .
+\]
+This also distinguishes the rounded score from the true harmonic. The
+local real recurrence $3f_i=e_i+2f_{i+1}$ has $0\le f_i\le1$ and phase
+$2\pi x_i=\pi(e_i+f_i)$ modulo $2\pi$. On a block of equal digits $e$,
+$|f_i-e|$ contracts backwards by $2/3$. Its sum on the block is at most
+two, so its harmonic sum differs from the block length by at most
+$2\pi(1+13/10)$. The two-block construction therefore has $G(N)/N\to1$.
+
+\newpage
+\hdr{\LARGE\bfseries Short, aperiodic high-score words}\par
+Each of the six-digit blocks $A=100100$, $B=101000$, $D=110000$ stays at
+nonnegative credit when starting at zero and ends at zero.
+Choose any $k$ blocks from this alphabet and append one zero.
+The result first fails at $N=6k+1$. Every such prefix has even runs of
+length at most two and odd runs of length at most five. There are $3^k$
+distinct choices, including prefixes of aperiodic block sequences.
+
+For every eleven-bit window take the integer floor of $10^4$ times the
+lower trigonometric enclosure on the same cylinder used for $s(w)$.
+Write $L(a,b,c)$ for the sum of six of these floors at the start of a
+triple of blocks. Their true harmonic contribution is at least
+$L(a,b,c)/10000$. All 27 triples satisfy $L\ge33359$. In the order $A,B,D$,
+the integer matrix
+\[
+ Q=\begin{pmatrix}0&78&250\\1341&1324&1244\\2515&2170&1650\end{pmatrix}
+ \quad\text{satisfies}\quad
+ 69233+Q_{bc}\le 2L(a,b,c)+Q_{ab}.
+\]
+Summing over $K$ consecutive blocks that have two full blocks of lookahead
+gives a true harmonic of at least $(69233K-2515)/20000$. The limiting
+lower mean is $69233/120000=0.5769416\ldots$. Alternating $A,B$ makes
+the bound on the floored minorants sharp. For a first-failure word take
+$K=k-2$, then bound the remaining thirteen terms below by $-23/10$
+each. In particular all $3^k$ prefixes satisfy $G(6k+1)>0.54(6k+1)$
+when $k\ge170$, for every continuation.
+
+\sect{What integrality excludes for seed eight}
+For a run of $m$ even heights starting at $t$ followed by $r$ odd heights,
+the seed must satisfy
+\[
+ 3^m h_t=2^m+2^{m+r}v \qquad(v\in\mathbb N).
+\]
+This fixes one incoming class modulo $2^{m+r}$. If the credit at $t$ is
+$C$ and the final odd step is the first failure, $r=C+2m+1$.
+The divisibility $2^r\mid h_{t+m}-1$, the growth bound
+$2^{t+m}h_{t+m}\le 8\cdot3^{t+m}$ and $3^{200}<2^{317}$ give
+\[
+                    200C+283m<117t+400.
+\]
+At the reported billion-round checkpoint this requires $m\le64{,}493{,}596$.
+For the short blocks the exact transitions use the same nonnegative
+integer $q$ in both height columns:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Block & Incoming height & Height after six rounds\\\midrule
+$A$ & $14+64q$ & $154+729q$\\
+$B$ & $10+64q$ & $109+729q$\\
+$D$ & $36+64q$ & $406+729q$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus every such block ends at height one modulo nine, and $B,D$ end at
+one modulo 27. For any fixed safe seed prefix of length $T$ and credit
+$C$, genuine integer seeds congruent to 8 modulo $2^T$ realize the
+two-run extremizers with $C$ extra odd steps and ten lookahead digits.
+The restrictions for the particular integer 8 do not yet exclude all
+high-harmonic first-failure words.
+
+\small
+\texttt{MahlerFirstFailureGraph}, \texttt{MahlerFirstFailure},
+\texttt{MahlerFirstFailureRuns}, \texttt{MahlerFirstFailureBlocks} and
+\texttt{MahlerFirstFailureResidues} verify the edge certificates,
+telescoping, extremal scores, block minorants, seed arithmetic and
+integer lifts in Lean. \texttt{MahlerFirstFailure.py} independently
+reconstructs the finite prices and inequalities.
+\end{document}
