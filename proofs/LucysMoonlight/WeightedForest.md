@@ -190,8 +190,11 @@ height-nonincreasing prune-and-copy interpretation of this particular
 encoding; it does not exclude other hereditary representations.
 
 Neither a reset-stable family excluding `H` nor a well-founded rewrite
-whose exhaustion implies `H` has been obtained. Non-immediate returns also
-require an argument about the intervening zero excursion. These remain
+whose exhaustion implies `H` has been obtained. A nonhalting family must
+contain the initial checkpoint and be closed under every finite first
+return; it need not prove zero termination, since an infinite zero
+excursion is already nonhalting. A halting construction must additionally
+prove that every zero excursion it encounters exits. These remain
 obligations for a proof of the blank machine's outcome.
 
 `ForestGap.md` strengthens the zero-return description: every completed

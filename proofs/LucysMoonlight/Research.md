@@ -24,8 +24,10 @@ their intervening guarded zero updates. A uniform binary expansion realizes
 weighted time as ordinary depth and reset fuel as a count of internal vertices. In creation labels
 `L_i` along the selected binary path, an immediate return has the exact
 rule `A=L_(a+1)`: the next phase uses that label as a depth. The construction
-does not yet determine the branch at that new depth, and zero excursions
-retain their own termination obligation.
+does not yet determine the branch at that new depth. A halting proof must
+also establish the exit of each zero excursion it uses. A nonhalting proof
+only needs closure under finite zero returns: an infinite zero excursion
+already gives nonhalting.
 
 `ForestGap.lean` proves a coupling across every finite nontrivial zero
 excursion: its output fuel lies strictly between two consecutive selected
@@ -81,8 +83,12 @@ does not resolve that step: it makes the past of each fixed checkpoint
 finite, while forward reset depth increases. An injective exponentially
 growing map can have an infinite forward ray. A termination construction
 needs a proved forward decrease and control of intervening zero excursions;
-a nonhalting construction instead needs a reset-stable family disjoint from
-the main-phase halting gaps. Neither has been established.
+a nonhalting construction instead needs a family containing the initial
+checkpoint, disjoint from the main-phase halting gaps, and closed under
+every finite first return. Every main phase ends after finitely many
+funded decreases, so the remaining possibility is an infinite zero
+excursion, which is itself nonhalting. Neither construction has been
+established.
 
 ## Certified starting point
 
