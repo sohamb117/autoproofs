@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\emergencystretch{1em}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries The first failure allowed by the exact real residual}\par
+\medskip
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and $b_n=1$ when $h_n$ is
+even. With the seed's Mahler constant $\xi$, its fractional parts
+$f_n=\{\xi(3/2)^n\}$ lie strictly between zero and one and satisfy
+$3f_n-2f_{n+1}=b_n$. The integer machine fails if
+$3\sum_{i<N}b_i<N$ at some prefix. Whether this happens remains open.
+
+We ask what the real recurrence alone forces when the initial residual
+is the exact number $f_0$. A word $a_0\ldots a_{N-1}$ is
+\emph{real-compatible} if there are $0<r_i<1$ with $r_0=f_0$ and
+$3r_i-2r_{i+1}=a_i$. A fractional part at every later index carries
+the additional condition $\xi(3/2)^i-r_i\in\mathbb Z$.
+
+\sect{The earliest possible real failure is 31}
+Every real-compatible word through round 30 has nonnegative credit.
+At round 31 the following real-compatible word has ten ones:
+\[
+          \texttt{1110111100000100001000001000000}.
+\]
+Its credit is $-1$. The true integer orbit has 17 ones and credit 20
+through that round. The two words first disagree at bit 7, numbering
+the initial bit zero.
+
+For a word $w$ of length $n$ set
+$P(w)=\sum_{i<n}2^i3^{n-1-i}w_i$. Its compatible initial interval is
+$(P(w)/3^n,(P(w)+2^n)/3^n)$. All intermediate residuals stay strictly
+between zero and one by the inverse step $r_i=(w_i+2r_{i+1})/3$.
+The first 36 true digits give the exact enclosure
+\[
+ \frac{129708365315280969}{150094635296999121}
+ < f_0 <
+ \frac{129708434034757705}{150094635296999121}.
+\]
+Cross multiplication puts this enclosure strictly inside the displayed
+31-bit word's interval. For the lower bound, the kernel checks both
+extensions of every prefix whose interval intersects the enclosure,
+up to depth 30. Appending $b$ replaces $P$ by $3P+2^n b$.
+Disjoint intervals are discarded. Every retained prefix has
+$n\le3\,\#\{i:w_i=1\}$.
+
+\sect{Failure remains possible after any genuine finite history}
+After any prescribed number of true seed-8 bits, the exact remaining
+real residual admits a continuation which exhausts any fixed amount
+of credit. In fact there is a single infinite real-compatible expansion
+starting at $f_0$ whose number of ones $A(N)$ obeys
+\[
+                         \boxed{\quad 4A(N)\le N+28\quad(N\ge0).\quad}
+\]
+The bound concerns a choice of digits in the real recurrence. The
+genuine digit is selected by integrality of its next shifted height.
+
+\newpage
+\sect{A finite interval cover supplies the infinite expansion}
+For $0<x\le1/2$ and a nonempty word $w$ of length $m$, an allowed
+terminal residual $0<z\le1/2$ satisfies $3^mx=P(w)+2^mz$ exactly
+when
+\[
+       x\in I(w)=
+        \left(\frac{P(w)}{3^m},\frac{P(w)+2^{m-1}}{3^m}\right].
+\]
+The Lean certificate contains 291 words of lengths at most 36.
+Each obeys $4\,\#1(w)\le m$ and
+$4\,\#1(w_{<k})\le k+16$ at every internal prefix. Their intervals
+cover $(0,1/2]$. The final right endpoint is $3287/6561>1/2$.
+On the scale $2\cdot3^{36}$ both endpoints are integers. Starting
+with frontier zero, the checker verifies that each new interval
+begins at or before the current frontier and extends coverage up to
+the larger right endpoint. This check uses exact integer arithmetic.
+The ordering preserves a positive terminal residual even at boundaries.
+
+Choose a covering word for $x$ and repeat at its terminal residual.
+Every block contains at least one bit, so the resulting concatenation
+is infinite. At every finite prefix its number of ones $A$ satisfies
+$4A\le n+16$. For arbitrary $x\in(0,1)$ one first uses consecutive
+ones until the residual enters $(0,1/2]$. In the seed enclosure four
+leading ones suffice, giving the stated constant 28. For a true
+prefix ending at $s$, apply the construction to $f_s$. Appending this
+tail preserves the exact initial $f_0$ and can consume any finite
+credit already accumulated.
+
+If the integer seed first fails at $N$, it then has $(N-1)/3$ ones.
+Compare it to the constructed sparse expansion through that same
+round. At least $(N-88)/12$ genuine ones occupy positions where this
+real expansion has a zero. This linear separation is compatible with
+a failing integer prefix, so the existence of the sparse expansion
+by itself does not decide the machine.
+
+\sect{Integrality distinguishes the continuations at every later depth}
+Suppose two residual sequences start at the same value and take different
+first bits. After $k\ge1$ steps their difference has the form
+$(2j+1)/2^k$ for an integer $j$. At the first step the numerator is
+$\pm1$. Each subsequent step multiplies the current numerator by three
+and adds an even integer. Hence the difference stays at least $2^{-k}$
+from every integer. For the 31-bit example the transported height
+at round 31 differs from the genuine shifted height by
+$-6641967/16777216$. Harmonic statistics of the actual fractional parts
+still retain the integrality condition.
+
+{\small\raggedright
+Lean 4.19 verification: \texttt{RealFiberCover}, \texttt{RealFiberStream},
+\texttt{RealFiberSeed}, and \texttt{RealFiberRigidity}. Both finite
+certificates use kernel reduction. For the broader setting of digit
+frequencies in real non-integer-base expansions, see
+\href{https://wrap.warwick.ac.uk/id/eprint/118397/}{Simon Baker,
+\emph{Exceptional digit frequencies and expansions in non-integer bases}}.\par}
+\end{document}
