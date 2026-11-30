@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries A weighted forest test for halting at seed eight}\par
+Let $H(h)=\lfloor3h/2\rfloor$. Each even height adds two units of credit and
+each odd height subtracts one. Write $I(h)=1$ when the credit from initial
+height $h$ and zero initial credit ever becomes negative, and $I(h)=0$ otherwise.
+Consider the absolutely convergent sum
+\[
+                 F=\frac23\sum_{x\ge0}3^{-x} I(8+x).
+\]
+The offset $x=0$ alone has weight $2/3$, while all positive offsets together
+have weight $1/3$. Every odd offset halts in one step and together they
+contribute $1/4$. Offset two starts at height 10 and halts in seven steps,
+contributing $2/27$. Consequently the two possible ranges are separated:
+\[
+ \begin{array}{ll}
+ \displaystyle 35/108\le F\le1/3, &\text{if seed eight runs forever},\\[2pt]
+ \displaystyle 107/108\le F\le1, &\text{if seed eight eventually halts}.
+ \end{array}
+\]
+An independent proof of $F>1/3$ would establish halting without specifying
+its round. The available lower bound $35/108$ falls short.
+
+\sect{An expression for the same sum using only finite trees}
+For a chronological first-passage word $w$ of length $d$ put
+$P(w)=\sum_{i<d}w_i2^i3^{d-1-i}$, with $w_i=1$ on an even height.
+These words are precisely the preorder words of full ordered ternary trees.
+Let $a_w$ be the unique residue in $[0,2^d)$ satisfying
+$3^d(7+a_w)+P(w)\equiv0\pmod{2^d}$. Successive reduction modulo two
+forces the actual parity word at every offset in this class. Distinct trees
+give disjoint offset classes because a digit stream has at most one first
+passage. Summing the weights of all nonnegative offsets in each class gives
+\[
+                   F=\frac23\sum_{w}
+                         \frac{3^{-a_w}}{1-3^{-2^{|w|}}}.
+\]
+Here the terms involve only finite integer trees. Positive terms permit
+rearrangement. Proving that this forest sum crosses the threshold still
+requires information about the representatives $a_w$; the number of
+classes at each length does not supply their geometric weights.
+
+\sect{What a uniform residue count predicts}
+After a fixed safe prefix with $r$ remaining tree slots (credit plus one),
+uniformly sampled $2$-adic lifts have independent fair future parity digits.
+For any finite depth this follows from the bijection between the possible
+future digit words and lift residues. Their first-passage mass $p_d(r)$ by
+depth $d$ satisfies $p_d(0)=1$, $p_0(r)=0$ for $r>0$, and
+$p_{d+1}(r+1)=(p_d(r)+p_d(r+3))/2$.
+For $\lambda=(\sqrt5-1)/2$, the identity $1+\lambda^3=2\lambda$ gives
+\[
+     0\le\lambda^r-p_d(r)\le (4/5)^r(189/200)^d .
+\]
+The upper bound follows by induction using
+$((4/5)^{-1}+(4/5)^2)/2=189/200$ and $\lambda<4/5$.
+Thus the mass of lifts ever halting is exactly $\lambda^r$. At the computed
+$2^{30}$-round checkpoint, $r=536{,}880{,}531$, giving base-ten logarithm
+about $-112{,}201{,}395.27$. This mass is a statement about uniformly
+sampled lifts. Seed eight is one fixed ordinary integer.
+
+{\small \texttt{HaltingMass.lean} verifies the uniform mass recursion
+estimate, the weighted threshold equivalence, and the two separated ranges.
+The finite-tree expansion above uses the previously checked parity-word
+divisibility. The seed-eight halting question remains open.\par}
+\end{document}
