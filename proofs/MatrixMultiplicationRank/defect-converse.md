@@ -32,3 +32,21 @@ In particular, one can construct a rational 22-product formula with saturated fi
 For an added triple \((X,Y,Z)\), the five off-diagonal equations \(A_iYC_iX=0\) imply \(X_{00}Y_{00}=0\). The proof supplies an explicit polynomial combination of eight scalar equations equal to \(Y_{00}^{3}X_{00}^{4}\). Each extra term then contributes zero to coefficient \(A_{00}B_{00}C_{11}\). The original five contribute one, whereas the target coefficient is zero.
 
 Both Lean files were checked with Lean 4.19.0. The printed theorem dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+## A bound for arbitrary completions
+
+Let \(S\) be any chosen subset of terms from an exact formula and \(K_S\) its mixed defect. Its entries depend only on the chosen terms. Therefore \(K_S\) is a principal submatrix of the full defect and
+
+\[
+n^3+\operatorname{rank}K_S\ \le\ \sum_{\text{all terms }i}\operatorname{rank}(A_i).
+\]
+
+This bound holds over any field and at every defect. For the explicit five triples above, the two cyclic choices of first axis yield local defect minors of sizes seven and eight with integer inverses. Consequently, for *every* rational completion by added triples \((a_j,b_j,c_j)\), their rank sums satisfy
+
+\[
+\sum_j \operatorname{rank}a_j\ge18,\qquad
+\sum_j \operatorname{rank}b_j\ge24,\qquad
+\sum_j \operatorname{rank}c_j\ge25.
+\]
+
+The first inequality uses the nonextension certificate to exclude equality at seventeen. The other inequalities follow by subtracting the existing rank sum ten from the two whole-formula bounds. A putative 22-term formula containing the five triples could still have seventeen added terms meeting all three budgets. [General proof](PartialDefect.lean) · [Verified minors and rank budgets](FiveTermBudgets.lean)
