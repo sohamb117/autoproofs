@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\hdr}{\noindent{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ex}{\varepsilon}
+\begin{document}
+\hdr
+{\LARGE\bfseries A quantitative lower bound on seed-8 even times}\par\medskip
+
+Set $h_0=8$, $h_{i+1}=\lfloor3h_i/2\rfloor$, and
+$E(N)=\#\{0\le i<N:h_i\text{ is even}\}$. Count the arithmetic orbit for all
+indices, including indices beyond any hypothetical first halt.
+
+\paragraph{Theorem.} Put $L=\lfloor\log_2 N\rfloor$ and $v=\lfloor\log_2 L\rfloor$.
+For $v\ge40{,}002$,
+\[
+                  E(N)\ \ge\ \frac{Lv}{40{,}000}.
+\]
+In particular $E(N)\gg\log N\log\log N$. The proof counts all unusually sparse
+dyadic windows and gives an explicit threshold. It does not establish
+$3E(N)\ge N$ at every prefix, the condition needed for nonhalting.
+
+\paragraph{The integer vector.}
+Write $b_i=1$ for an even height, $b_i=0$ otherwise, and $y_i=h_i-1$.
+Then $2y_{i+1}=3y_i+b_i$ with $y_0=7$. The geometric sum of all possible
+correction terms gives $7\cdot3^n\le 2^ny_n<8\cdot3^n$. Fix a dyadic start
+$n=2^j$ and list the $r$ even times in $[n,2n)$ in increasing order.
+Put
+\[
+ B=3^n2^ny_n,\quad W_t=2^t3^{2n-1-t},\quad
+ B+\sum_{t}W_t=2^{2n}y_{2n}.                                      \tag{1}
+\]
+The last identity follows by iterating the recurrence through the window.
+Also $3^n\mid B$, $7\cdot9^n\le B<8\cdot9^n$, and
+\[
+             21(3/2)^t\ \le\ B/W_t\ <\ 24(3/2)^t.                    \tag{2}
+\]
+With $r=0$, (1) gives $2^n\mid y_n$ and hence $2^n\le y_n<8(3/2)^n$,
+which is impossible for $n\ge64$. Henceforth let $n\ge64$, $r\ge1$,
+$d=r+1$, and $X=(B,W_{t_1},\ldots,W_{t_r})$.
+
+\paragraph{The product estimate.}
+At the real and 3-adic places use the coordinate forms. At 2 replace the first
+coordinate form by the sum of all coordinates, retaining all others.
+Use the standard absolute values, $|p|_p=p^{-1}$, and the maximum coordinate
+norm $\|X\|_w$ at each place $w$. Each $W_t$ is a positive $2,3$-unit.
+The unnormalized product of the $3d$ values is at most
+\[
+        B\,|B|_3\,\Big|B+\sum_t W_t\Big|_2\ \le\ 8(3/4)^n .
+\]
+The largest coordinate is $B$, so the projective height is $H=B/\gcd(X)$.
+At primes outside $2,3$ a pure unit coordinate gives local norm one.
+Thus $H$ equals the product of the three local norms.
+Equation (2) gives $e^{n/3}\le H\le 8\cdot9^n\le e^{3n}$.
+For $n\ge64$ we have $8(3/4)^n\le (8\cdot9^n)^{-1/16}\le H^{-1/16}$.
+It follows that
+\[
+ \prod_{w\in\{\infty,2,3\}}\prod_{i=0}^{d-1}
+   \frac{|L_{iw}(X)|_w}{\|X\|_w}\ \le\ H^{-d-1/16}.                 \tag{3}
+\]
+
+\newpage
+\hdr
+{\Large\bfseries Finitely many profiles for each even count}\par\medskip
+
+For each coordinate and place put
+\[
+ a_{iw}=\frac{\log\bigl(|L_{iw}(X)|_w/\|X\|_w\bigr)}{\log H}.
+\]
+All forms have positive integer values here. The normalized ratios are at most
+one, including the 2-adic sum by the ultrametric inequality. They are at least
+$e^{-3n}$. Indeed the real denominator is at most $e^{3n}$ and the real
+numerators are at least one. At the finite places the denominators are at most
+one and each form value is a nonzero integer at most $9\cdot9^n\le e^{3n}$.
+For the sum form this uses $\sum_t W_t\le 3^{2n}-2^{2n}$, obtained by extending
+the sum of weights to every time in $[0,2n)$. Consequently $-9\le a_{iw}\le0$.
+By (3), $\sum_{i,w}a_{iw}\le-d-1/16$.
+
+Round each $a_{iw}$ upward to a multiple $u_{iw}$ of $1/(128d)$. There are
+$1152d+1$ possibilities per entry. The sum increases by less than $3/128$,
+so $\sum u_{iw}<-d-1/32$. Multiply all $u_{iw}$ by
+$(d+1/32)/(-\sum u_{iw})\in(0,1)$. This gives fixed exponents $e_{iw}$
+for each rounded profile, with $a_{iw}\le e_{iw}\le0$ and
+$\sum e_{iw}=-d-1/32$.
+
+\paragraph{Counting the profiles.}
+At each place the $r$ entries for the $W_t$ are ordered. They decrease
+as $t$ increases at infinity and at 2, and increase at 3. The denominator
+and $\log H$ are common within each of these lists. Rounding preserves order.
+A nondecreasing list $0\le f_1\le\cdots\le f_r\le M$ is determined by the
+subset $\{f_i+i:1\le i\le r\}$ of $\{1,\ldots,M+r\}$. Reversing the list
+handles decreasing order. Thus for $M=1152d$ there are at most
+$2^{1154d}$ possibilities per ordered list. The three entries for index zero
+contribute at most $(1152d+1)^3\le 2^{36d}$ possibilities. There are in total
+fewer than $2^{4000d}$ profiles.
+
+\paragraph{The interval theorem.}
+Apply Evertse and Ferretti, Corollary 1.3, with field $\QQ$, places
+$\infty,2,3$, dimension $d$, and $\ex=1/32$. Each system consists of linearly
+independent forms selected from the coordinates and their sum. By construction
+each vector belonging to this profile satisfies all $3d$ individual inequalities
+\[
+             |L_{iw}(X)|_w/\|X\|_w\le H^{e_{iw}}.
+\]
+The corollary and equation (1.7) of that paper describe the proper exceptional
+space by vanishing subset sums of coordinates. At least one defining subset
+is nonempty. Every coordinate of $X$ is strictly positive, hence $X$ lies
+outside that space. Its height lies in the initial interval
+$[1,d^{d/\ex})$ or one of at most
+\[
+    m=\big\lfloor10^6 2^{2d}d^{12}\ex^{-2}\log(6d/\ex)\big\rfloor
+\]
+intervals $[A,A^{\omega})$, where $A>1$ and
+$\omega=2d\ex^{-1}\log(6d)$. The interval locations can be ineffective.
+Only their number and their relative widths enter the count.
+
+\newpage
+\hdr
+{\Large\bfseries From height intervals to a prefix bound}\par\medskip
+
+If $H\in[A,A^\omega)$, then the bounds on $\log H$ put $n$ between
+$(\log A)/3$ and $3\omega\log A$. The ratio of these endpoints is $9\omega$,
+so at most $1+\log_2(9\omega)$ dyadic starts occur in that interval.
+For the initial interval, $n<3d\ex^{-1}\log d$. For $d\ge2$ and $\ex=1/32$,
+the crude estimates
+\[
+   m\le2^{50d},\qquad
+   3d\ex^{-1}\log d\le2^{10d},\qquad
+   1+\log_2(9\omega)\le2^{10d}
+\]
+follow from $d\le2^d$ and the displayed constants. Thus one profile accounts
+for at most $2^{61d}$ windows. Multiplying by the profile count gives fewer
+than $2^{4100d}$ windows for this $r=d-1$.
+
+Let $S(K)$ be the number of dyadic windows $[2^j,2^{j+1})$, $j\ge0$, that
+contain at most $K$ even heights. Count the starts $n<64$ separately and
+sum over $1\le r\le K$. For every integer $K\ge0$,
+\[
+                 S(K)\ \le\ 2^{10000(K+2)}=:B(K).                  \tag{4}
+\]
+This bounds the number of exceptions over the entire orbit without computing
+their last occurrence.
+
+\paragraph{Summing.}
+Among the first $L$ disjoint windows, at least $L-B(K)$ contain $K+1$ or
+more even heights. Thus $E(2^L)\ge(K+1)(L-B(K))$ when $L\ge B(K)$.
+For $L=\lfloor\log_2 N\rfloor$ and $L\ge2B(K)$,
+\[
+                    2E(N)\ \ge\ (K+1)L.                            \tag{5}
+\]
+Write $v=\lfloor\log_2 L\rfloor$ and $K=\lfloor v/20000\rfloor$.
+When $v\ge40002$, $10000(K+2)+1\le v$, hence $2B(K)\le2^v\le L$.
+Since $v\le20000(K+1)$, (5) proves the theorem.
+
+\paragraph{Verification scope.}
+Evertse and Ferretti supply the interval theorem. The normalization, rounding,
+and application of that theorem to obtain (4) are proved above. The file
+\texttt{QuantitativeWindows.lean} verifies the weight identities, the count
+of ordered profiles, and positivity of subset sums. Its final theorem assumes (4)
+explicitly and proves the stated lower bound for every qualifying prefix.
+The arithmetic window identities in (1) are checked in \texttt{OrbitWindow.lean}.
+
+\paragraph{Reference.}
+J.-H. Evertse and R. G. Ferretti, \emph{A further improvement of the
+quantitative Subspace Theorem}, Annals of Mathematics 177 (2013), 513--590,
+Corollary 1.3 and equation (1.7).
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{Publisher's PDF}.
+
+\end{document}
