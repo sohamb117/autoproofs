@@ -1,0 +1,92 @@
+{
+  "status": "no_certificate_found",
+  "trust": "native Python; not a Lean theorem",
+  "tuple_comparisons": 91770,
+  "random_candidate_checks": 300,
+  "random_candidate_results": {
+    "halt": 279,
+    "closure": 21
+  },
+  "relation_automata": [
+    {
+      "name": "main0",
+      "states": 21,
+      "untrimmed_states": 21,
+      "edges": 189,
+      "bounds": [
+        2,
+        18
+      ]
+    },
+    {
+      "name": "main1",
+      "states": 33,
+      "untrimmed_states": 33,
+      "edges": 297,
+      "bounds": [
+        2,
+        40
+      ]
+    },
+    {
+      "name": "main2",
+      "states": 37,
+      "untrimmed_states": 37,
+      "edges": 333,
+      "bounds": [
+        2,
+        50
+      ]
+    },
+    {
+      "name": "zero1",
+      "states": 10,
+      "untrimmed_states": 10,
+      "edges": 30,
+      "bounds": [
+        1,
+        1,
+        11
+      ]
+    },
+    {
+      "name": "zero2",
+      "states": 10,
+      "untrimmed_states": 10,
+      "edges": 30,
+      "bounds": [
+        1,
+        1,
+        11
+      ]
+    },
+    {
+      "name": "reset0",
+      "states": 8,
+      "untrimmed_states": 8,
+      "edges": 24,
+      "bounds": [
+        1,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "reset1",
+      "states": 9,
+      "untrimmed_states": 9,
+      "edges": 27,
+      "bounds": [
+        1,
+        8,
+        8
+      ]
+    }
+  ],
+  "independent_audit": {
+    "input_states": 568,
+    "negative_or_random_comparisons": 5148,
+    "large_digit_boundaries": "near powers 3^k for k<=40",
+    "findings": "No arithmetic/BFS/padding flaw. Explicit nonzero start now rejected."
+  }
+}

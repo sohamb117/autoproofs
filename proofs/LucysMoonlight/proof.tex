@@ -231,7 +231,15 @@ output residue is disjoint from the immediate-reset family.
 
 Lean checks this interlacing theorem, uniqueness of explicit single-phase
 reset certificates, the actual macro runs they certify, and strict growth
-from parent to output. Completeness
+from parent to output. The stronger bound
+\[
+ \operatorname{ResetCertificate}(a,A)
+ \quad\Longrightarrow\quad 4\cdot2^{\lfloor a/2\rfloor}\le A
+\]
+is also checked: main values grow at least as \(4\cdot2^j\), their cost
+is at most \(2j\), and the two certificate equations yield the inequality.
+This logarithmic contraction of reverse ancestry neither guarantees a next
+reset nor bounds the length of a forward chain. Completeness
 of the first-return classification is argued above but is not yet a
 Lean theorem. The Python inverse is tested independently, not extracted
 from Lean.
@@ -404,6 +412,11 @@ checkpoint, lower bound, and acceleration above do not supply that missing
 argument. A bounded optional Z3 Spacer search also returned unknown; its
 exact clauses, diagnostics, limits, and reproduction commands are retained
 in \texttt{spacer\_results.json}. No solver cover is treated as a proof.
+A separate search reads paired positional ternary digits of the two
+counters, allowing nonsemilinear predicates. Its finite carry-automaton
+checker and bounded search are documented in \texttt{PositionalAutomata.md}.
+No invariant has been verified; the checker itself is native code, not
+a Lean soundness theorem.
 
 \textbf{Sources.} Checked November 30, 2026.
 \begin{itemize}

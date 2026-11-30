@@ -305,6 +305,12 @@ parents either.
 Lean checks the interlacing theorem, uniqueness of explicit single-phase
 reset certificates, that each certificate gives an actual macro run, and
 that its parent counter is strictly smaller than its output counter.
+The stronger checked bound is `4 * 2^(a/2) <= A` for every
+`ResetCertificate a A`. Main-orbit values grow at least as `4*2^j`,
+while the cost through `j` steps is at most `2*j`; the exact reset
+equations give the bound in both certificate families. This makes reverse
+ancestry logarithmically contracting. It gives neither existence of a next
+reset nor a bound on the number of forward resets.
 The first-return classification above is a mathematical argument; its
 completeness as a characterization of all return traces is not yet a Lean
 theorem. The Python inverse is independently tested, not extracted from Lean.
@@ -458,3 +464,53 @@ search commands are recorded in `spacer_results.json`; they are not
 required by the Lean proof. The semilinear obstruction above explains why
 increasing a search for a finite Presburger safety invariant cannot produce
 a valid blank-safety certificate, even if the machine is nonhalting.
+
+## Positional ternary invariants
+
+A separate search uses automata on the paired ternary digits of `(a,b)`,
+read least significant digit first. This class can describe nonsemilinear
+sets (for example, powers of three), so the obstruction above does not
+exclude it. It is distinct from automata reading the unary tape blocks and
+from the earlier one-input rational-base outcome experiments.
+
+`positional_checker.py` constructs the exact step relation as seven finite
+carry automata. For example, the first main case is the conjunction
+`a-a'=1` and `3*b'-8*b=18`; natural output counters and reduction modulo
+three enforce the branch guards. The checker exhausts finite products to
+test initial inclusion, zero-padding consistency, exclusion of every
+halting pair, and closure under every live transition. It returns concrete
+counterexamples or an explicit resource-limit result. This is an audited
+native checker, not a Lean soundness theorem, and no verified invariant is
+currently available. `PositionalAutomata.md` gives the exact encoding and
+the carry argument; its dedicated tests compare against the independent
+macro implementation, including large ternary digit boundaries.
+
+The first learner used integer arrays and timed out at four states.
+Replacing those arrays with Boolean transition and prefix-state variables
+made the same four-state class decidable in the bounded experiment. A
+five-state run also returned UNSAT. These are native finite-class search
+results, not a halting decision or a formal exclusion of all positional
+automata. The six-state run returned UNKNOWN at the shared deadline after
+52 refuted candidates; seven and eight states were not attempted. The
+final 304 exact transition implications and 33 explicit halting negatives
+can seed a future search without repeating the discarded candidates.
+Search budgets, counterexamples, and reproduction commands are preserved
+with the learner artifacts.
+
+## Other exact restrictions found during this search
+
+`MainOrbitObstructions.md` gives mathematical proofs that the universal
+main residue word is not eventually periodic and that the exact main
+counters satisfy no eventual fixed-order constant-coefficient linear
+recurrence, even with real or complex coefficients. It also excludes a
+single scaling constant with a fixed rounding offset for the whole orbit.
+The short prefix already makes the required rounding-error interval too
+wide. These arguments do not prove a complexity lower bound for arbitrary
+residue queries and do not exclude eventual or state-dependent decoding.
+
+`OrdinalCandidates.md` records exact failures of the direct Goodstein
+analogy, including every fixed natural fuel coefficient as a uniform rank
+over all funded checkpoint phases for `B_next=ceil(8*B/3)`. The general
+counterexample need not be blank-reachable; other ordinal codings and
+narrower reachable invariants remain open. Both notes
+are mathematical arguments, not Lean theorems or decisions of the machine.

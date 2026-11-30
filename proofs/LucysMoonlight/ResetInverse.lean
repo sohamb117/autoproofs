@@ -360,4 +360,51 @@ theorem reset_certificate_sound (a A : Nat) (h : ResetCertificate a A) :
     rw [run_add, run_add, run_add, hmain]
     simp only [run_one, hfirst, hzero, hlast]
 
+theorem half_step_growth_three (n : Nat) : 2*n+3 ≤ halfStep n := by
+  unfold halfStep
+  repeat (first | split | omega)
+
+theorem half_run_power_lower (j : Nat) : 4*2^j ≤ halfRun j 4 := by
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    have hg := half_step_growth_three (halfRun j 4)
+    simp only [halfRun, Nat.pow_succ]
+    omega
+
+theorem phase_weight_upper (j : Nat) : phaseWeight j ≤ 2*j := by
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    have hc : mainCost (2*halfRun j 4) ≤ 2 := by
+      unfold mainCost
+      split <;> omega
+    simp only [phaseWeight]
+    omega
+
+/-- An exponential lower bound on each certified reset's output.
+This constrains backwards ancestry, not the existence of a next reset. -/
+theorem reset_certificate_exponential_growth (a A : Nat)
+    (h : ResetCertificate a A) : 4*2^(a/2) ≤ A := by
+  cases h with
+  | immediate j hj _ horbit hweight =>
+    cases j with
+    | zero => omega
+    | succ j =>
+      have hw := phase_weight_upper (j+1)
+      have he : a/2 ≤ j := by omega
+      have hp := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_right (by decide : 0 < 2) he)
+      have hg := half_run_power_lower j
+      have hstep := half_step_growth_three (halfRun j 4)
+      simp only [halfRun] at horbit
+      omega
+  | zero j t y hy horbit hweight _ hexit houtput =>
+    have hw := phase_weight_upper j
+    have he : a/2 ≤ j := by omega
+    have hp := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_right (by decide : 0 < 2) he)
+    have hg := half_run_power_lower j
+    have hz := zeroRun_ge t y
+    unfold zeroSeedParent at horbit
+    omega
+
 end Autoproofs.LucysMoonlight
