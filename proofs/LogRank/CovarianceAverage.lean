@@ -8,7 +8,7 @@ namespace LogRank.CovarianceAverage
 
 open Finset Matrix IntegerVarianceFloor
 
-private theorem half_good {Y : Type*} [Fintype Y] (D : Y→ℤ) (B : ℕ)
+theorem half_good {Y : Type*} [Fintype Y] (D : Y→ℤ) (B : ℕ)
     (nonneg : ∀ y,0≤D y) (average : 2*(∑ y,D y)≤(B:ℤ)*Fintype.card Y) :
     Fintype.card Y≤2*(Finset.univ.filter (fun y ↦ D y≤(B:ℤ))).card := by
   classical

@@ -27,12 +27,24 @@ theorem mem_neighbors (H : I→X→Z) (x y : X) : y∈neighbors H x ↔ Bad H y 
   classical
   simp [neighbors]
 
-/-- There is an anchor and one coordinate outside which every
-nonexceptional row agrees with the anchor. The B/N term counts the
-anchor's bad neighbors; sqrt(B) bounds the other discarded rows. -/
-theorem approximate [Nonempty I] [Nonempty X] (H : I→X→Z) :
-    ∃ (a : X) (i : I) (E : Finset X),
-      E.card ≤ badPairs H/Fintype.card X+Nat.sqrt (badPairs H) ∧
+/-- Rows differing from the anchor in exactly one block. -/
+noncomputable def changing (H : I→X→Z) (a : X) : Finset X := by
+  classical
+  exact univ.filter (fun x ↦ ¬Bad H x a ∧ ∃ j,H j x≠H j a)
+
+theorem mem_changing (H : I→X→Z) (a x : X) :
+    x∈changing H a ↔ ¬Bad H x a ∧ ∃ j,H j x≠H j a := by
+  classical
+  simp [changing]
+
+/-- Removing the anchor's bad neighbors and v single-block changes
+outside its largest fiber leaves one varying coordinate. Each discarded
+fiber is charged against all rows changing a single coordinate. -/
+theorem fiber_witness [Nonempty I] [Nonempty X] (H : I→X→Z) :
+    ∃ (a : X) (i : I) (E : Finset X) (v : ℕ),
+      (neighbors H a).card ≤ badPairs H/Fintype.card X ∧
+      E.card ≤ (neighbors H a).card+v ∧ v≤(changing H a).card ∧
+      (changing H a).card*v≤badPairs H ∧
       ∀ x∉E,∀ j,j≠i → H j x=H j a := by
   classical
   let B := badPairs H
@@ -75,14 +87,13 @@ theorem approximate [Nonempty I] [Nonempty X] (H : I→X→Z) :
     obtain ⟨inG,out⟩ := Finset.mem_sdiff.mp hy
     apply (mem_neighbors ..).mpr
     exact separated x hx y inG (fun eq ↦ out (Finset.mem_filter.mpr ⟨inG,eq.symm⟩))
-  have sq : extra.card≤Nat.sqrt B := by
-    apply Nat.le_sqrt.mpr
+  have charge : G.card*extra.card≤B := by
     calc
-      _ ≤ G.card*extra.card := Nat.mul_le_mul_right _ (Finset.card_le_card Finset.sdiff_subset)
       _ = ∑ _x∈G,extra.card := by simp
       _ ≤ ∑ x∈G,(neighbors H x).card := Finset.sum_le_sum lower
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by intros; omega)
-  refine ⟨a,i,neighbors H a ∪ extra,(Finset.card_union_le ..).trans (Nat.add_le_add anchor sq),?_⟩
+  refine ⟨a,i,neighbors H a ∪ extra,extra.card,anchor,Finset.card_union_le ..,
+    Finset.card_le_card Finset.sdiff_subset,charge,?_⟩
   intro x kept j other
   by_cases changes : moves x
   · have good : x∈G := Finset.mem_filter.mpr ⟨Finset.mem_univ _,fun bad ↦
@@ -93,6 +104,17 @@ theorem approximate [Nonempty I] [Nonempty X] (H : I→X→Z) :
     have tagEq := (Finset.mem_filter.mp member).2
     exact off x good j (tagEq ▸ other)
   · exact by_contra (fun ne ↦ changes ⟨j,ne⟩)
+
+/-- There is an anchor and one coordinate outside which every
+nonexceptional row agrees with the anchor. The B/N term counts the
+anchor's bad neighbors; sqrt(B) bounds the other discarded rows. -/
+theorem approximate [Nonempty I] [Nonempty X] (H : I→X→Z) :
+    ∃ (a : X) (i : I) (E : Finset X),
+      E.card ≤ badPairs H/Fintype.card X+Nat.sqrt (badPairs H) ∧
+      ∀ x∉E,∀ j,j≠i → H j x=H j a := by
+  obtain ⟨a,i,E,v,anchor,size,le,charge,ok⟩ := fiber_witness H
+  have small := Nat.le_sqrt.mpr ((Nat.mul_le_mul_right v le).trans charge)
+  exact ⟨a,i,E,size.trans (Nat.add_le_add anchor small),ok⟩
 
 variable {Y : Type*} {T : I→Type*} [∀ i,Fintype (T i)]
 
