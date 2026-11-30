@@ -96,3 +96,11 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.zero_prefix
 #print axioms Autoproofs.LucysMoonlight.reset_certificate_sound
 #print axioms Autoproofs.LucysMoonlight.reset_certificate_parent_lt
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.reset_12
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.halt_4232
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.halt_12
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.zero_reset_16
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.halt_from_zero_16
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.reset_106
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.reset_110
+#print axioms Autoproofs.LucysMoonlight.Counterexamples.zero_reset_order_reversal

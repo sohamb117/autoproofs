@@ -71,7 +71,7 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.ResetInverse proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
@@ -138,6 +138,20 @@ computes a full integer; it is not a compressed proof of that phase.
   most 32. These results do not exclude larger alphabets or other codings.
 - Finite factor counts and sampled subsequence kernels show no small
   automatic description. They do not prove nonautomaticity.
+
+`Counterexamples.lean` now checks the two explicit halting examples above
+by kernel evaluation, without axioms. It also certifies a failure of
+monotonicity within the eligible even-parent zero-reset family:
+
+```
+106 -> 140798331682995129670378273542958830
+110 -> 57420441154205565143604374910
+```
+
+The first phase takes 61 main steps and 19 zero updates; the second takes
+64 main steps and one zero update. Both have guarded single-phase reset
+certificates, yet the smaller parent produces the larger output. Neither
+parent is asserted to occur on the blank-tape orbit.
 
 The narrower family of zero resets actually produced by the universal
 checkpoint orbit still deserves examination. Small completed examples
