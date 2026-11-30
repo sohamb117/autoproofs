@@ -5,6 +5,17 @@ The target is the actual blank-tape machine, not an arbitrary starting state
 of its arithmetic reduction. All numerical step counts below are macro steps
 unless explicitly stated otherwise.
 
+## Research objective
+
+The goal is an elegant structural construction explaining the actual blank
+orbit: for example, a symbolic invariant, a well-founded ranking, or a
+recursively defined family with proved base, closure, and terminal behavior.
+Finite computation should test and falsify proposed structure; Lean should
+verify the resulting mathematical argument. Increasing exhaustive searches
+or numerical kernel evaluations is not the main route. The existing finite
+exclusions are constraints on possible constructions, not the intended
+final proof.
+
 ## Certified starting point
 
 `Proof.lean` proves the known fourth checkpoint after 6,822 transitions and
@@ -71,12 +82,7 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.SemilinearSafety \
-  proofs.LucysMoonlight.MainPhaseCertificate \
-  proofs.LucysMoonlight.MainPhaseAutomata \
-  proofs.LucysMoonlight.PairedTernary \
-  proofs.LucysMoonlight.AffineClock proofs.LucysMoonlight.CheckpointParity \
-  proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.Audit
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
