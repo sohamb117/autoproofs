@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\hdr {\LARGE\bfseries One Fourier frequency for seed 8}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and $e_n=1-(h_n\bmod 2)$.
+Write $E_N=\sum_{n<N}e_n$. Seed 8 survives every round precisely when
+$3E_N\ge N$ for every prefix. For
+$\xi=\lim_n(2/3)^nh_n$, introduce the first harmonic at the half scale:
+\[
+ x_n=\{\xi(3/2)^n/2\},\qquad
+ H_N=\sum_{n<N}\bigl(\cos(2\pi x_n)+2\sin(2\pi x_n)\bigr).
+\]
+For every $N\ge0$, a finite-state certificate gives
+\[
+ \boxed{\displaystyle 3E_N\ \ge\ 2N-2H_N-\frac{35973}{5000}.}
+\]
+Thus a counterexample requires $H_N>(N-7.1946)/2$. It suffices to prove the
+opposite inequality on the outstanding tail. This estimate concerns the real
+projection $\operatorname{Re}((1-2i)\sum_{n<N}\exp(\pi i\xi(3/2)^n))$.
+The seed's all-time growth in this direction remains open.
+
+\sect{Where the frequency estimate comes from}
+Writing $f_n=\{\xi(3/2)^n\}$ gives $0<f_n<1$ and
+$3f_n=e_n+2f_{n+1}$. The exact relation $3x_n=2e_n+f_{n+1}$
+places $x_n$ in one of two thirds. Eleven successive bits narrow the
+interval to length $(2/3)^{10}/3$. If
+$w=\sum_{j=0}^{10}e_{n+j}2^j$, its interval is $[a_w,a_w+\delta]$, where
+\[
+ a_w=\frac{2e_n}3+\frac19\sum_{j=1}^{10}(2/3)^{j-1}e_{n+j},
+ \qquad \delta=\frac13(2/3)^{10}.
+\]
+The edge $w$ goes from $w\bmod1024$ to $\lfloor w/2\rfloor$. Let
+$g(x)=\cos(2\pi x)+2\sin(2\pi x)$. An integer potential $V$ on the
+1,024 states satisfies all 2,048 inequalities
+\[
+ V(\lfloor w/2\rfloor)-V(w\bmod1024)
+ \ \le\ 10000\bigl(3(w\bmod2)+2g(x)-2\bigr)
+ \quad(a_w\le x\le a_w+\delta).
+\]
+The smallest potential is $-71946$. The first ten bits from seed 8 encode
+state $375$, with potential zero. Summing the edge inequalities makes all
+interior potentials cancel. Only the final potential contributes the error.
+
+\sect{What the fair-digit comparison measures}
+Under independent fair bits, the half-scale mean is
+\[
+ \mathbb E\,g(x_n)=\tfrac12\prod_{j\ge0}\cos\bigl(\pi(2/3)^j/9\bigr)
+ \ \in (0.4473576,0.4473578).
+\]
+Indeed the leading bit and the future bits factor in the complex expectation,
+and the phases multiply to a positive real. For the product past index 15,
+$1-\prod\cos u_j\le\sum u_j^2/2$. The displayed interval follows using
+rational Taylor bounds. The comparison measures the margin in the criterion.
+It supplies no distribution assumption for the deterministic seed.
+
+\newpage
+\hdr\sect{How to check all edges with rational arithmetic}
+Choose the integer $k$ nearest to $4(a_w+\delta/2)$ and reduce the angle
+by $k\pi/2$. Bound the residual angle $z=2\pi x-k\pi/2$ between rationals
+$l,r$ using $3.1415<\pi<3.1416$. Every edge has $-1\le l\le r\le1$.
+Put $R=\max(-l,r)$, $D=\max(l,-r,0)$, and $\varepsilon=5R^4/96$.
+The trigonometric enclosures are
+\begin{align*}
+ 1-R^2/2 &\le\cos z\le1-D^2/2+\varepsilon,\\
+ l-l^3/6-\varepsilon &\le\sin z\le r-r^3/6+\varepsilon .
+\end{align*}
+They follow from the Taylor bounds for $\sin$ and $\cos$ on $[-1,1]$,
+$\cos z\ge1-z^2/2$, and monotonicity of $t-t^3/6$ there. Rotating by
+$k\pi/2$ gives rational lower and upper bounds $L_w,U_w$ on $g(x)$.
+For the all-zero word use $L_0=1$. Its entire interval lies in the first
+quadrant, where $\sin,\cos\ge0$ and $\sin+\cos\ge1$.
+
+Let $c_w=\lfloor10000(3(w\bmod2)+2L_w-2)\rfloor$. The potential can be
+reconstructed by starting all states at zero and repeatedly replacing the
+value at each state $t$ by the minimum of its old value and the values
+$V(s)+c_w$ on edges $s\to t$. A candidate solution is certified by checking
+$V(t)-V(s)\le c_w$ on every edge. The proof depends on these inequalities
+alone. The supplied integer table makes the check independent of the
+search for the potential.
+
+\sect{The same constant gives an exact count at the quarter scale}
+Let $y_n=\{\xi(3/2)^n/4\}$. The two-bit identity and its carry give
+\[
+ 9y_n=3e_n+5e_{n+1}+f_{n+2},\qquad
+ x_{n+1}=x_n+y_n-e_n,\qquad
+ E_N=\left\lfloor x_0+\sum_{n<N}y_n\right\rfloor .
+\]
+Consequently $00$ occurs exactly on $0<y_n<1/9$ and $11$ on $8/9<y_n<1$.
+The two remaining words occupy the intervals $(1/3,4/9)$ and $(5/9,2/3)$.
+The excess of visits to the first ninth over visits to the last ninth equals
+$N-2E_N+1-e_N$. These identities are exact at both endpoints of every prefix.
+
+\sect{A second real observable}
+Define $\Phi(y)=u(1-u^2)(1-3u^2)(1-7u^2)$ with $u=1-2y$,
+$M_N=\sum_{n<N}\Phi(y_n)$ and $R_N=\#\{n<N:h_n\equiv1\pmod{16}\}$.
+The indicated class detects four consecutive odd heights. Then
+\[
+ E_N\ge \frac25N-\frac12M_N-\frac25R_N+\frac{1-e_N}{2}.
+\]
+Hence $M_N\le N/30$ and $R_N\le N/8$ suffice. The proof bounds the
+reflection-odd polynomial on the four possible quarter-scale intervals.
+On the exceptional four-odd interval it allows an additional $4/5$ error.
+
+\newpage
+\hdr\sect{A positive degree-31 majorant for the four-odd interval}
+Put $z_n=\{\xi(3/2)^n/16\}$. Exactly the four-odd word satisfies
+$z_n<1/81$. In fact $z_n=\{\xi(3/2)^{n+4}/81\}$, and the integer part
+of the numerator is $h_{n+4}-1$. This integer is divisible by 81
+precisely when $h_n\equiv1\pmod{16}$. Define
+\[
+ K(z)=\left(\frac{1}{32}\sum_{j=0}^{31}
+     \cos\bigl(\pi(2j-31)(z-1/162)\bigr)\right)^2.
+\]
+On $[0,1/81]$, $K\ge87/100$: the inner average is at least
+$1-341\pi^2/(2\cdot162^2)>467/500$ by the quadratic cosine bound.
+The degree-31 Fourier expansion is the normalized Fej\'er kernel centered at
+$1/162$. It gives the unconditional purely real estimate
+\[
+ E_N\ge\frac25N-
+ \sum_{n<N}\left(\tfrac12\Phi(y_n)+\tfrac{40}{87}K(z_n)\right)
+ +\tfrac{1-e_N}2 .
+\]
+The two coordinates are evaluated at $\xi(3/2)^n/4$ and
+$\xi(3/2)^n/16$. If the displayed sum is at most $N/15$, then $3E_N\ge N$.
+
+\sect{Finite computation and scope}
+The rational upper endpoints $U_w$ also certify individual harmonic sums.
+Using $G_w=\lceil10000U_w\rceil$, compute
+$H_N\le\sum_{n<N}G_{w_n}/10000$ with exact seed digits. For every
+$9846\le N\le8{,}388{,}608$, this upper bound is at most $(N-7.1946)/2$.
+The last prefix where this upper certificate misses the threshold is $N=9845$.
+At $N=8{,}388{,}608$ it gives
+$H_N/N\le41132477557/83886080000<0.491$. At this endpoint the exact
+even count is $4{,}191{,}831$ and the credit is $4{,}186{,}885$.
+Since $E_N$ is nondecreasing, safety extends to $N=12{,}575{,}493$.
+These extended finite calculations use exact Python arithmetic. The earlier
+four-million Lean certificate covers all prefixes through $6{,}287{,}916$.
+
+\texttt{MahlerQuarter.lean}, \texttt{MahlerReflection.lean}, and
+\texttt{MahlerFejer.lean} verify the carry, reflection, and kernel
+bounds. \texttt{MahlerHarmonicBounds.lean} gives the word intervals,
+rational angle enclosures and analytic Taylor bounds.
+\texttt{MahlerHarmonicCertificate.lean} contains the state potential and
+checks every edge. \texttt{MahlerHarmonic.lean} telescopes these inequalities
+and proves the displayed one-frequency bound for each $N$.
+
+The independent Python scripts use rational arithmetic.
+\texttt{MahlerHarmonic.py} constructs the potential and can check seed prefixes
+when given their maximum length.
+\texttt{MahlerFairKernel.py} encloses the fair-digit expectations of the first
+harmonic and the Fej\'er kernel. The latter is between $0.098511$ and $0.098513$.
+These expectations describe a probability model. Natural density on positive
+integers and time averages of seed 8 require separate arguments.
+\end{document}
