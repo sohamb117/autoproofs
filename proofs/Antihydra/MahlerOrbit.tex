@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{{\large\bfseries #1}\par}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries The seed-8 orbit as fractional parts of powers of $3/2$}\par
+\medskip
+Set $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $p_n=h_n\bmod 2$, and
+$E_N=\sum_{n<N}(1-p_n)$. Write $q=2/3$. There is a real number $\xi$
+with $7.864177262056<\xi<7.864177262057$ such that, for $f_n=\{\xi(3/2)^n\}$,
+\[
+      E_N=\sum_{n<N}f_n+2(f_0-f_N).                                      \tag{1}
+\]
+Thus the exact nonhalting criterion is
+$3\sum_{n<N}f_n+6(f_0-f_N)\ge N$ for every $N$.
+
+\sect{The seed determines $\xi$}
+Define
+\[
+  d_n=\tfrac13\sum_{j=0}^\infty p_{n+j}q^j,\qquad \xi=8-d_0.
+\]
+The series converges by comparison with the geometric series of sum $3$.
+Removing its first term gives $3d_n=p_n+2d_{n+1}$. The orbit satisfies
+$2h_{n+1}+p_n=3h_n$, so induction gives
+\[
+     \xi(3/2)^n=h_n-d_n.                                                   \tag{2}
+\]
+Every tail of the orbit contains both parities. If an all-even run of length
+$r$ starts at $s$, then $2^rh_{s+r}=3^rh_s$, hence $2^r\mid h_s$.
+On an all-odd run, $2^r(h_{s+r}-1)=3^r(h_s-1)$, hence $2^r\mid h_s-1$.
+Both $h_s$ and $h_s-1$ are positive. Consequently the series contains a
+positive term and omits a positive term of its geometric majorant. This gives
+$0<d_n<1$, $\xi=\lim_n h_nq^n$, and $f_n=1-d_n$.
+Substitution into the one-step identity gives $1-p_n=3f_n-2f_{n+1}$.
+Summation proves (1).
+
+Equation (2) also gives a rational enclosure after any number of steps:
+\[
+        (h_t-1)q^t<\xi<h_tq^t.                                             \tag{3}
+\]
+Lean checks $h_{128}=272479888719138549927546$ and the stated twelve-decimal
+bounds by integer arithmetic. Even the first three heights $8,12,18$ give
+$d_0<q^3$ and $f_0>19/27>1/2$.
+
+\sect{What remains}
+Equation (1) converts the exact prefix condition into a question about the
+arithmetic mean of the $f_n$, with an explicit endpoint correction. The
+effective lower bound overleaf grows logarithmically. The one-third threshold
+for every prefix remains open.
+
+\newpage
+\sect{An effective bound from any seed-8 checkpoint}
+Put $g=\log_2 3$. For any nonnegative integers $M,N,k$,
+\[
+      (M+7)g^k\le N+7\quad\Longrightarrow\quad E_N\ge E_M+k.              \tag{4}
+\]
+In particular,
+\[
+     \sum_{n<N} f_n > E_M+k-1.728354524114.                                \tag{5}
+\]
+Taking $M=0$ gives a bound for every $N$. Taking $M=2^{20}$ uses the
+kernel-verified count $E_M=523720$. At this checkpoint, whenever
+$(N+7)/1048583\ge g^k$, the fractional-part sum exceeds
+$523718.271645475886+k$.
+
+To prove (4), suppose that every height in $[s,s+r)$ is odd.
+The divisibility $2^r\mid h_s-1$, together with $2^sh_s\le 8\cdot3^s$,
+gives the strict inequality
+\[
+                       2^{s+r}<8\cdot3^s.
+\]
+Therefore $s+r<gs+3$. Set $D(s)=\lceil gs+3\rceil$. Each interval
+$[s,D(s))$ contains an even height. Since $3^7\ge 2^{11}$, we have
+$7g\ge11$ and
+\[
+                         D(s)+7\le g(s+7).
+\]
+Starting with $t_0=M$, define $t_{i+1}=D(t_i)$. The first $k$ disjoint
+intervals contribute at least $k$ new evens, and
+$t_k+7\le (M+7)g^k$. Under the hypothesis of (4), $t_k\le N$, which proves
+the count bound. Finally (1), $f_N>0$, and $2f_0<1.728354524114$ give (5).
+
+\sect{Verification}
+The module \texttt{MahlerOrbit.lean} proves the series identity, the strict
+tail bounds, the limit for $\xi$, (1), and the exact equivalence of nonhalting
+with the fractional-part prefix inequality. The module
+\texttt{MahlerEffective.lean} proves (3)--(5) and the numerical specialization.
+Both use Lean 4.19. The million-round specialization imports the existing
+kernel certificate in \texttt{SeedMillion.lean}. Every result on these two
+pages is unconditional.
+
+\newpage
+\sect{Classical results and their scope}
+Mahler calls $\alpha>0$ a $Z$-number when $\{\alpha(3/2)^n\}<1/2$ for
+every $n\ge0$. He proves that the set of such numbers is at most countable
+and leaves its existence open [1]. The seed-8 value fails the defining
+inequality at $n=0$. Mahler's condition concerns membership in an interval
+at every time, whereas (1) takes a sum over the prefix.
+
+Flatto, Lagarias and Pollington prove, for every $\alpha>0$ [2, (1.2)],
+\[
+    \limsup_n\{\alpha(3/2)^n\}-\liminf_n\{\alpha(3/2)^n\}\ge1/3.
+\]
+This controls the range of subsequential limits. A frequency estimate
+for visits to the upper part of that range would require additional input.
+There is also an elementary obstruction to any lower bound uniform in
+$\alpha$ with a common onset. For $T\ge1$ take $\alpha=(2/3)^T$.
+For every $n<T$ the fractional part is $(2/3)^{T-n}$, and the whole sum
+is $2(1-(2/3)^T)<2$. The range theorem still applies to each such $\alpha$.
+
+Odlyzko and Wilf show that the ceiling orbit $D_0=1$,
+$D_{n+1}=\lceil 3D_n/2\rceil$ has the exact representation
+$D_n=\lfloor K(3)(3/2)^n\rfloor$ [3, Corollary 1].
+Here $h_n-1$ follows the same ceiling map with initial value $7$ and
+(2) gives $h_n-1=\lfloor\xi(3/2)^n\rfloor$. The two starting values
+belong to different orbits: $7$ has no integer predecessor under the
+ceiling map, which is injective on positive integers.
+
+\sect{Haar measure and integer seeds}
+For a starting height distributed according to Haar probability on
+$\Z_2$, its first $m$ parity bits are uniform on all $2^m$ words. Indeed,
+a length-$m$ parity word picks one residue modulo $2^m$, and its two
+lifts give opposite next parities since their heights after $m$ rounds
+differ by $3^m$. Under Haar sampling, credit is a random walk with
+increments $+2,-1$ of probability $1/2$ each.
+Set $r=(\sqrt5-1)/2$, the root in $(0,1)$ of
+$(r^2+r^{-1})/2=1$. For starting credit $c\ge0$, the process
+$r^{C_{n\wedge\tau}+1}$ is a bounded martingale, where $\tau$ is the
+first visit to $-1$. The strong law gives $C_n\to+\infty$ on survival;
+bounded convergence gives $\Pr(\tau<\infty)=r^{c+1}$.
+
+The integer seeds that fail by any fixed time form a periodic set with
+the same natural density as its Haar probability. Taking the increasing
+union gives a lower natural density of at least $r$ for integer seeds
+that ever fail from credit zero. An equality of natural density would
+require control of the remaining integer seeds. This measure calculation
+does not decide the orbit of the given seed. The literature and measure
+discussion on this page is separate from the Lean proofs.
+
+\small
+[1] K. Mahler, \emph{An unsolved problem on the powers of $3/2$},
+J. Austral. Math. Soc. 8 (1968), 313--321.
+\href{https://doi.org/10.1017/S1446788700005371}{doi:10.1017/S1446788700005371}.\par
+[2] L. Flatto, J. C. Lagarias and A. D. Pollington, \emph{On the range of
+fractional parts $\{\xi(p/q)^n\}$}, Acta Arith. 70 (1995), 125--147.
+\href{https://doi.org/10.4064/aa-70-2-125-147}{doi:10.4064/aa-70-2-125-147}.\par
+[3] A. M. Odlyzko and H. S. Wilf, \emph{Functional iteration and the Josephus
+problem}, Glasgow Math. J. 33 (1991), 235--240.
+\href{https://doi.org/10.1017/S0017089500008272}{doi:10.1017/S0017089500008272}.
+\end{document}
