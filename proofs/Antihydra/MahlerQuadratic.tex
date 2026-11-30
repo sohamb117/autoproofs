@@ -91,7 +91,57 @@ argument in \texttt{MahlerUniformLag.pdf} further gives
 $S_N\gg\log N\log\log N$. These estimates leave the all-time one-third
 density and the machine's halting status open.
 
-The two-sided theorem in this note is proved in writing with the exact rational
-certificate above. The underlying digit identities, seed enclosure and effective
-dyadic switch lemma have Lean 4.19 kernel proofs in this repository.
+The two-sided estimate, both seed thresholds, and the dyadic switch consequence
+are kernel-verified in Lean 4.19. The files \texttt{MahlerQuadraticBounds.lean}
+and \texttt{MahlerQuadratic.lean} verify the Taylor bounds, polynomial signs
+and orbit telescoping. The independent Lean polynomial certificate uses
+integer interval arithmetic on a grid of width $1/1024$.
+
+\newpage
+\hdr\sect{The Bernoulli Fourier product on the seed frequency ray}
+Let $q=2/3$, $\beta=3/2$, and let $\mu$ be the law of
+$\sum_{j\ge0}\omega_jq^j$ for independent digits with
+$\Pr(\omega_j=1)=1/4$. For
+$B(u)=(5+3\cos(2\pi u))/8$, independence gives
+$|\widehat\mu(t)|^2=\prod_{j\ge0}B(tq^j)$ under the Fourier convention
+$e^{-2\pi itx}$. At $t_N=\xi\beta^{N-1}$, $N\ge1$, this reads
+\[
+ |\widehat\mu(t_N)|^2 = C_\xi e^{-L_N},\qquad
+ L_N=\sum_{n<N}-\log B(f_n),\quad
+ C_\xi=\prod_{j\ge1} B(\xi q^j)>0.
+\]
+The positive constant follows from $B\ge1/4$ and
+$1-B(\xi q^j)=O(q^{2j})$.
+For all $N$, the seed switch count satisfies
+\[
+ S_N\log(16/13)\ \le L_N\ \le 6\pi(S_N+1).                    \tag{1}
+\]
+At a switch, $9f_n=3e_n+2e_{n+1}+4f_{n+2}$ gives
+$1/6\le f_n\le5/6$. Thus $B(f_n)\le13/16$. At other positions
+$-\log B(f_n)\ge0$. For the upper bound put $d_n=|f_n-e_n|$. The digit
+recurrence yields $3d_n\le2d_{n+1}+2\mathbf{1}_{e_n\ne e_{n+1}}$, hence
+$\sum_{n<N}d_n\le2S_N+2(d_N-d_0)\le2S_N+2$. The symmetry $B(f_n)=B(d_n)$
+and $1-\cos t\le t$ for $t\ge0$ give
+\[
+ -\log B(f_n)\le B(f_n)^{-1}-1
+ \le4(1-B(f_n))\le3\pi d_n,
+\]
+proving (1). Since $\log t_N=N\log\beta+O(1)$, (1) gives the exact
+equivalence
+\[
+ \liminf_{N\to\infty} S_N/N>0
+ \quad\Longleftrightarrow\quad
+ \exists\delta>0:\ |\widehat\mu(t_N)|=O(t_N^{-\delta}).
+\]
+Even positive switch frequency alone leaves its magnitude to be determined
+before it could yield a one-third even-digit bound.
+
+The seed has $S_{128}=64$. For every $128\cdot 2^k\le N$, the effective
+dyadic lag estimate gives $S_N\ge64+k$ and therefore
+\[
+ G_N<N+0.641-(64+k)/40,\qquad (64+k)\log(16/13)\le L_N.
+\]
+\texttt{MahlerFourierLoss.lean} checks (1), the seed count, and these two
+explicit estimates in Lean 4.19. The identification with the infinite Fourier
+product and the equivalence of the asymptotic statements are given above.
 \end{document}
