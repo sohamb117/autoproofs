@@ -138,8 +138,10 @@ At $N=8{,}388{,}608$ it gives
 $H_N/N\le41132477557/83886080000<0.491$. At this endpoint the exact
 even count is $4{,}191{,}831$ and the credit is $4{,}186{,}885$.
 Since $E_N$ is nondecreasing, safety extends to $N=12{,}575{,}493$.
-These extended finite calculations use exact Python arithmetic. The earlier
-four-million Lean certificate covers all prefixes through $6{,}287{,}916$.
+The harmonic prefix caps were computed using exact Python arithmetic.
+\texttt{MahlerEightMillion.lean} independently verifies the even count,
+credit and complete safety range in Lean. It continues the published
+four-million endpoint with another 512 kernel-checked blocks.
 
 \texttt{MahlerQuarter.lean}, \texttt{MahlerReflection.lean}, and
 \texttt{MahlerFejer.lean} verify the carry, reflection, and kernel
