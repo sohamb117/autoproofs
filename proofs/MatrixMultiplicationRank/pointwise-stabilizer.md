@@ -1,6 +1,6 @@
 # Pointwise symmetries of short matrix multiplication formulas
 
-Every exact complex 3×3 matrix multiplication formula with at most 22 nonzero products has **trivial pointwise stabilizer** in \(G=\mathrm{PGL}_3^3\). Thus the subgroup preserving its unordered summands acts faithfully on their projective lines. The statement applies to every rational formula after extending scalars. It puts no condition on the ranks of the individual coefficient matrices or on their rank sums.
+Every exact complex 3×3 matrix multiplication formula with at most 23 nonzero products has **trivial pointwise stabilizer** in \(G=\mathrm{PGL}_3^3\). Thus the subgroup preserving its unordered summands acts faithfully on their projective lines. The statement applies to every rational formula after extending scalars. It puts no condition on the ranks of the individual coefficient matrices or on their rank sums.
 
 Here a summand line is the line of a tensor \(A_t\otimes B_t\otimes C_t\). A change of bases \((P,Q,R)\) acts by \((A,B,C)\mapsto(PAQ^{-1},QBR^{-1},RCP^{-1})\) on the three factor lines. This action preserves the multiplication tensor \(\sum_{i,j,k}E_{ij}\otimes E_{jk}\otimes E_{ki}\).
 
@@ -35,18 +35,18 @@ The matching upper construction uses matrix units outside the exceptional rectan
 | Exceptional shape | Volume outside the rectangle | Lower bound inside | Total lower bound |
 |---|---:|---:|---:|
 | \((2,2,2)\) | 19 | 7 | 26 |
-| \((2,2,3)\) | 15 | 10 | 25 |
-| \((2,3,3)\) | 9 | 14 | 23 |
+| \((2,2,3)\) | 15 | 11 | 26 |
+| \((2,3,3)\) | 9 | 15 | 24 |
 
-The three inside bounds follow from the complex border ranks, which also lower-bound ordinary rank. These are external theorems of Conner, Harper and Landsberg. The integer 14 in the last row is a lower bound on ordinary rank; the proof uses their equality for border rank. [Published paper](https://doi.org/10.1017/fmp.2023.14) · [Author preprint](https://arxiv.org/abs/1911.07981)
+The entries are ordinary ranks. The singleton split attains the 24-term lower bound with a nonidentity pointwise symmetry by using an optimal 15-term rectangular formula. The rank bounds and the strengthened crossing theorem are given in the [rectangular restriction argument](hyperplane-cuts.md).
 
 ## Consequences for a putative 22-product formula
 
 The lower bounds rule out every nonidentity element fixing all the summand lines. The unordered stabilizer consequently embeds in a permutation group on at most 22 objects, and the change-of-basis orbit has dimension 24. For ordered, individually scaled rank-one tensors the same dimension bound holds, since their stabilizer is contained in the stabilizer of their lines. On the smooth space of 22 nonzero rank-one summands, of dimension \(22(3\cdot9-2)=550\), the Jacobian of the sum map therefore has rank at most 526 at an exact formula. The tangent directions to the orbit lie in the kernel.
 
-There is also a small linear test on any proposed factor list. Write \(X,Y,Z\) for infinitesimal changes of basis modulo scalars. Require \(XA_t-A_tY\in\langle A_t\rangle\) and the cyclic analogues for all \(t\). In characteristic zero a nonzero solution exponentiates to a nonconstant pointwise symmetry, which has just been excluded. Thus every exact formula of length at most 22 has column rank 24 in this system. Rational candidate lists can be tested by rational elimination. The matrix-unit 27-product formula is a control with column rank 18 and pointwise stabilizer dimension six. Full column rank alone does not establish exactness. [Exact-arithmetic checker](stabilizer_rank.py)
+There is also a small linear test on any proposed factor list. Write \(X,Y,Z\) for infinitesimal changes of basis modulo scalars. Require \(XA_t-A_tY\in\langle A_t\rangle\) and the cyclic analogues for all \(t\). In characteristic zero a nonzero solution exponentiates to a nonconstant pointwise symmetry, which has just been excluded. Thus every exact formula of length at most 23 has column rank 24 in this system. Rational candidate lists can be tested by rational elimination. The matrix-unit 27-product formula is a control with column rank 18 and pointwise stabilizer dimension six. Full column rank alone does not establish exactness. [Exact-arithmetic checker](stabilizer_rank.py)
 
-At length 23, a nonidentity pointwise symmetry forces shape \((2,3,3)\). Only one of the three index spaces can then have a nonscalar transformation. The formula separates into a nine-product singleton block and a rectangular block of at most fourteen products. Conversely, a fourteen-product ordinary formula for \(\langle2,3,3\rangle\) gives such a 23-product formula by adjoining the nine singleton products. This equivalence concerns complex formulas.
+At length 24, a nonidentity pointwise symmetry forces shape (2,3,3). Only one of the three index spaces can have a nonscalar transformation. Its two eigenspaces give a nine-product singleton block and a fifteen-product rectangular block.
 
 ## Verification and remaining gap
 
@@ -54,10 +54,10 @@ Lean 4.19 checked `remove_spanning_axis`, `common_shift_iff`, and `repeated_uniq
 
 ## Orders of symmetries of rational formulas
 
-Suppose now that the summand lines of a formula of length at most 22 are rational. For any prescribed permutation of those lines, at most one element of \(G(\mathbb C)\) realizes the permutation: the ratio of two such elements fixes every summand line. The equations for realizing a fixed permutation are polynomial over \(\mathbb Q\) on \(G\). A singleton complex solution is algebraic, and every Galois conjugate is the same projective point. Thus that point is rational. Concretely, in each projective matrix chart its ratios of entries are rational. Every complex sandwich symmetry of a rational formula is therefore represented by a triple of rational matrices.
+Suppose now that the summand lines of a formula of length at most 23 are rational. For any prescribed permutation of those lines, at most one element of \(G(\mathbb C)\) realizes the permutation: the ratio of two such elements fixes every summand line. The equations for realizing a fixed permutation are polynomial over \(\mathbb Q\) on \(G\). A singleton complex solution is algebraic, and every Galois conjugate is the same projective point. Thus that point is rational. Concretely, in each projective matrix chart its ratios of entries are rational. Every complex sandwich symmetry of a rational formula is therefore represented by a triple of rational matrices.
 
 Let \([P]\) be one component of such a symmetry. It has finite order \(d\); thus a rational representative \(P\) satisfies \(P^d=cI\) for some \(c\ne0\). The polynomial \(t^d-c\) is separable, so \(P\) is diagonalizable. Its eigenvalues lie in the splitting field \(L\) of its rational cubic characteristic polynomial. Their ratios generate a finite cyclic group of roots of unity whose order is exactly \(d\), since a power of \(P\) is scalar precisely when it makes every ratio one. Consequently \(L\) contains a primitive \(d\)-th root of unity.
 
 The Galois group of \(L/\mathbb Q\) embeds in \(S_3\). The cyclotomic extension generated by this primitive root is an abelian Galois subextension, so its Galois group, of order \(\varphi(d)\), is an abelian quotient of a subgroup of \(S_3\). The possible orders of those quotients are 1, 2 and 3. Since the totient is even for \(d>2\), this gives \(\varphi(d)\le2\), hence \(d\in\{1,2,3,4,6\}\). [Lean proof of the totient implication](RationalSymmetryOrders.lean)
 
-The order of the full triple is the least common multiple of the three component orders and therefore divides 12. Its permutation of the summand lines has the same order by faithfulness. In particular, a rational formula with at most 22 products can admit no sandwich symmetry acting by a permutation with a cycle of length five or seven, and the only primes dividing its sandwich symmetry group order are two and three. More generally, adjoining symmetries that permute the three tensor axes still introduces only the primes two and three: the kernel of the map to axis permutations is the sandwich subgroup, and the image is contained in \(S_3\).
+The order of the full triple is the least common multiple of the three component orders and therefore divides 12. Its permutation of the summand lines has the same order by faithfulness. In particular, a rational formula with at most 23 products can admit no sandwich symmetry acting by a permutation with a cycle of length five or seven, and the only primes dividing its sandwich symmetry group order are two and three. More generally, adjoining symmetries that permute the three tensor axes still introduces only the primes two and three: the kernel of the map to axis permutations is the sandwich subgroup, and the image is contained in \(S_3\).

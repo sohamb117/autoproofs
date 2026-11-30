@@ -18,7 +18,7 @@ Choose a complement \(V\) of \(U\). Projecting the first tensor factor to maps i
 
 Both outer factors are nonzero for each indexed term. If the \(B_t\) on \(D_U\) are independent, applying their dual coordinate forms separately forces \(D_U\) to be empty. More generally every \(B_t\) in a nonempty crossing set lies in the span of the other middle factors in the set.
 
-If \(D_U\) is empty, project the multiplication tensor separately to the two diagonal blocks for \(U\) and \(V\). A term active on both would have \(C_t(U)\ne0\) and \(\pi_V A_t\ne0\), contrary to emptiness. The disjoint sets of active products must therefore compute \(\langle1,3,3\rangle\) and \(\langle2,3,3\rangle\), in some order. The first has rank nine by its nine-dimensional flattening. The second has complex border rank fourteen. Ordinary rational and complex rank are at least fourteen. Consequently \(r\ge9+14=23\). This proves that the crossing set of every line and plane must be nonempty and dependent at length at most 22. No restriction is placed on axis rank sums. [Rectangular border-rank theorem](https://doi.org/10.1017/fmp.2023.14)
+If \(D_U\) is empty, project the multiplication tensor separately to the two diagonal blocks for \(U\) and \(V\). A term active on both would have \(C_t(U)\ne0\) and \(\pi_V A_t\ne0\), contrary to emptiness. The disjoint sets of active products must therefore compute \(\langle1,3,3\rangle\) and \(\langle2,3,3\rangle\), in some order. The first has rank nine by its nine-dimensional flattening. The second has ordinary rank fifteen. Consequently the two diagonal blocks require at least 24 terms in total. This proves that every line and plane has a nonempty dependent crossing set at length at most 23. [Ordinary rectangular rank and crossing bounds](hyperplane-cuts.md)
 
 The coordinate proof in Lean defines the rectangular multiplication tensor, restricts a formula to the active terms in a chosen block, and proves that independent crossing terms cancel separately. Its `independent_separator_bound` combines these facts with the two rectangular lower bounds supplied as hypotheses. It also proves that if the two block ranks are at least \(k,l\), then at least \(k+l-r\) terms must serve both diagonal blocks. [Lean proof](RestrictionCuts.lean)
 
@@ -37,7 +37,7 @@ The deletion theorem also holds when the **distinct projective lines** of the de
 \leq \operatorname{rank}C_U+\operatorname{rank}A_V\leq n.
 \]
 
-Each unit of diagonal matrix rank gives one tensor product with the group's common middle factor. The group serves the two restrictions using at most its original number of products. Every noncrossing term already serves at most one. The two rectangular lower bounds again give \(r\ge23\). Every crossing set at length at most 22 must consequently contain at least three distinct, dependent middle-factor directions. The exhaustive checker below uses this stronger test. [Lean rank inequality](CrossingRanks.lean)
+Each unit of diagonal matrix rank gives one tensor product with the group's common middle factor. The group serves the two restrictions using at most its original number of products. Every noncrossing term already serves at most one. The two rectangular lower bounds again give \(r\ge24\). Every crossing set at length at most 22 must consequently contain at least three distinct, dependent middle-factor directions. The exhaustive checker below uses this stronger test. [Lean rank inequality](CrossingRanks.lean)
 
 After any allowed deletion, let \(U_k\) be the span of the images of first factors reachable from a surviving vertex \(u\) in at most \(k\) edges. Every nonzero proper \(U_k\) strictly expands at the next step. Otherwise each surviving \(t\) with \(C_t U_k\ne0\) has \(\operatorname{im} A_t\subseteq U_k\); all crossing indices would have been deleted. Therefore \(\dim U_k\ge\min(3,\operatorname{rank}A_u+k)\). Once \(\dim U_k>3-\operatorname{rank} C_t\), some reached image has nonzero product with \(C_t\). For any two surviving vertices this gives
 
@@ -59,10 +59,10 @@ q=\dim\operatorname{span}\{a_t\otimes B_t:t\in D_U\}.
 The crossing terms serve the \(U\) diagonal block in at most \(p\) products: take a basis of pairs from the displayed list and absorb their expansion coefficients into the first factors. The other diagonal block uses at most \(q\) products by the same argument on its last factors. The \(r-m\) other terms serve at most one block each. Moreover the off-diagonal tensor is zero in both flattenings, so \(p+\dim\operatorname{span}\{a_t\}\le m\) and \(q+\dim\operatorname{span}\{c_t\}\le m\). Together these inequalities give
 
 \[
-23\le r-m+p+q\le r+m-\dim\operatorname{span}\{a_t\}-\dim\operatorname{span}\{c_t\}.
+24\le r-m+p+q\le r+m-\dim\operatorname{span}\{a_t\}-\dim\operatorname{span}\{c_t\}.
 \]
 
-A 22-product formula with exactly three terms crossing a line or plane must therefore have all three projected first factors proportional and all three restricted last factors proportional. Its three distinct middle-factor lines span a two-dimensional space. [Lean pair refactorization and rank budgets](CrossingRanks.lean)
+Combining this inequality with the large diagonal restricted to a quotient excludes every crossing set of size at most four at length 22. [Pair refactorization and rank budgets](CrossingRanks.lean) · [Quotient proof](hyperplane-cuts.md)
 
 ## Testing all complex subspaces of a rational candidate
 
