@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\hdr {\LARGE\bfseries Uniform parity separation at growing lags}\par
+Let $h_0=8$, $h_{i+1}=\lfloor 3h_i/2\rfloor$ and $p_i=h_i\bmod2$.
+At a lag $a>0$, call a start $i$ a match when $p_i=p_{i+a}$, and a
+mismatch otherwise. Write $M(n,a)$ and $D(n,a)$ for the two counts
+with $n\le i<2n$.
+
+\sect{Theorem}
+The following minimum grows without bound:
+\[
+  \min_{1\le a\le n/2}\min\{M(n,a),D(n,a)\}
+       \longrightarrow\infty\qquad(n\longrightarrow\infty).
+\]
+For $j\ge1$ put $u_j=\min_{1\le a\le2^{j-1}}\min\{M(2^j,a),D(2^j,a)\}$.
+There is an absolute constant $C>0$ such that
+\[
+   \#\{j\ge1:u_j\le K\}\le \exp(C(K+1)),\qquad
+   \sum_{j=1}^{J}u_j\gg J\log J.
+\]
+Hence an independently chosen lag and choice of sign on each dyadic scale
+still give $\gg\log N\log\log N$ occurrences up to $N$. In particular both
+signs satisfy this bound for any fixed positive lag. The implied constants
+in the adaptive statement do not depend on the choices. This is a
+support estimate and gives no positive limiting frequency.
+
+\sect{Two integer recurrences}
+For mismatches set $v_i=h_{i+a}-h_i$ and $b_i=p_i-p_{i+a}$.
+For matches set $v_i=h_{i+a}+h_i-1$ and $b_i=1-p_i-p_{i+a}$.
+In either case $2v_{i+1}=3v_i+b_i$, and $|b_i|$ is the indicator of
+the selected sign. The seed growth bounds give
+\[
+ \tfrac72(3/2)^n\le v_n\le 16(15/8)^n\qquad(1\le a\le n/2).
+\]
+Indeed $2v_n\ge h_n-1\ge 7(3/2)^n$, using
+$h_{n+a}\ge h_{n+1}$ in the difference case. For the upper bound use
+$v_n\le2h_{n+a}\le16(3/2)^{n+a}$ and
+$(3/2)^a\le(5/4)^n$. With $B=3^nv_n$ and $W_j=2^j3^{n-1-j}$,
+iteration gives the integer identity
+\[
+     B+\sum_{j<n} b_{n+j}W_j=2^n v_{2n}.
+\]
+All $W_j$ are positive $2,3$-units and their sum is $3^n-2^n<B$.
+If the selected sign never occurs then $2^n\mid v_n$, contradicting
+$v_n\le16(15/8)^n$ for all sufficiently large $n$.
+
+\newpage
+\hdr \sect{The $S$-adic height saving}
+Suppose there are exactly $r\ge1$ selected starts, with offsets
+$j_1<\dots<j_r$. Form the signed integer vector
+$X=(B,b_{n+j_1}W_{j_1},\ldots,b_{n+j_r}W_{j_r})$ of dimension $d=r+1$.
+Use the coordinate forms at infinity and three. At two replace the first
+coordinate form by the sum of all coordinates. These are independent
+systems selected from the coordinates and their sum. The product of
+all $3d$ unnormalized form values in the respective absolute values is
+\[
+ P=B|B|_3\left|2^n v_{2n}\right|_2\le v_n\,2^{-n}
+       \le16(15/16)^n.
+\]
+All tail factors have product one. Since $B\le16(45/8)^n$, one obtains
+$P^{64}B\le1$ for $n\ge100$. For instance
+$(45/8)(15/16)^{64}\le1/8$ and $16^{65}\,8^{-100}<1$.
+
+The projective height $H$ is $B/\gcd(X)$ and is the product of the three
+local maximum norms. Every prime apart from two and three has a unit
+coordinate. As the gcd divides each $W_j\le3^n$, we have
+$v_n\le H\le B$. Thus $e^{n/3}\le H\le e^{2n}$ for $n\ge100$.
+The normalized product is at most $H^{-d-1/64}$.
+
+The exceptional subspace in Evertse--Ferretti, Corollary 1.3 and (1.7),
+requires some nonempty coordinate subset to sum to zero. A subset
+containing $B$ has positive sum because $B>\sum_{j<n}W_j$.
+In a tail-only subset, the coordinate of smallest offset has uniquely
+minimal 2-adic order, even with signs. This excludes a zero sum.
+
+\sect{Counting profiles uniformly in the lag}
+At each place, divide each form magnitude by the local maximum coordinate
+norm. For every such positive ratio $q$ write $s=\log(q)/\log H$.
+Here $-9\le s\le0$. At the archimedean place the ratio is at least $1/B$.
+At a finite place the denominator is at most one and the nonzero form
+value is an integer of ordinary magnitude at most $2B\le e^{3n}$.
+The ultrametric inequality bounds the sum ratio by one at two.
+
+Round each of the $3d$ exponents upward to a multiple of $1/(1024d)$.
+The original sum is at most $-d-1/64$ and rounding loses less than
+$3/1024$, leaving the sum strictly below $-d-1/128$.
+Multiply all rounded exponents by a common positive factor at most one
+so their sum is exactly $-d-1/128$. This gives the fixed inequalities
+required by the corollary.
+
+\newpage
+\hdr \sect{The scale count and its consequences}
+At infinity and two, tail magnitudes decrease with $j$. At three,
+they increase. The corresponding exponent lists have these same orders,
+even though the coordinates carry signs. Rounding preserves order.
+A monotone list of $r$ integers between 0 and $9216d$ has at most
+$\binom{9216d+r}{r}\le2^{9217d}$ choices. The three other entries
+give at most $(9216d+1)^3$ choices. Consequently at most $\exp(O(d))$
+fixed exponent profiles arise, independently of $n$, $a$, and which sign
+was selected.
+
+Apply Evertse--Ferretti over $\mathbb Q$ with places $\infty,2,3$ and
+$\varepsilon=1/128$. Outside the excluded subspace, each fixed profile
+puts $H$ either in the initial interval $[1,d^{d/\varepsilon})$ or in
+one of at most
+\[
+  \left\lfloor10^6 2^{2d}d^{12}\varepsilon^{-2}
+           \log(6d/\varepsilon)\right\rfloor
+\]
+intervals of the form $[A,A^\omega)$ with
+$\omega=2d\varepsilon^{-1}\log(6d)$. For fixed $r$ all these intervals
+are bounded, and $H\ge e^{n/3}$. There are thus no such windows beyond
+some finite $n$, uniformly over all of the allowed lags and both signs.
+Since the union over $r\le K$ is finite, the first assertion follows.
+
+In the initial interval $n<3d\varepsilon^{-1}\log d$. In another interval
+$\frac12\log A\le n<3\omega\log A$, which allows at most
+$1+\log_2(6\omega)$ dyadic values of $n$. The number of intervals and
+profiles is $\exp(O(d))$, and the remaining factors are polynomial in $d$.
+Summing this scale count over $1\le r\le K$ and adjoining the bounded
+initial range, including cases $r=0$, gives $\exp(C(K+1))$. For large $J$
+take $K=\lfloor(\log J)/(2C)\rfloor$. At most $e^C\sqrt J$ of the
+first $J$ scales have $u_j\le K$, proving $\sum_{j\le J}u_j\gg J\log J$.
+The locations of the exceptional scales may be ineffective.
+
+The same argument allows $a\le\alpha n$ for each fixed
+$0<\alpha<\log(4/3)/\log(3/2)=0.70951\ldots$. In fact the original
+bound $v_n\le16(3/2)^{n+a}$ gives
+$P\le16[(3/4)(3/2)^\alpha]^n$. The base is strictly below one, while
+$B$ grows at most exponentially in $n$, so a sufficiently large fixed
+power replaces 64. The profile-count and height-interval arguments then
+have constants depending on $\alpha$.
+
+\sect{Verification and reference}
+\texttt{MahlerUniformLag.lean} verifies the two seed recurrences, the
+window identity, the nonzero signed tail subsums, the uniform bounds on
+$v_n$, and the $64$th-power saving. The application of the published
+corollary and the final scale count are proved in writing on pages 2--3.
+They require no algebraicity or normality assumption on the seed constant.
+The $N/3$ lower bound for the number of even heights remains open.
+
+J.-H. Evertse and R. G. Ferretti, \emph{A further improvement of the
+Quantitative Subspace Theorem}, Annals of Mathematics 177 (2013), 513--590,
+Corollary 1.3 and equation (1.7).
+\hfill\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{Publisher's PDF}
+\end{document}
