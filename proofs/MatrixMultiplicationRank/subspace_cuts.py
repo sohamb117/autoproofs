@@ -1,4 +1,4 @@
-"""Find a line or plane whose crossing terms have independent middle factors."""
+"""Find a line or plane whose distinct crossing middle-factor lines are independent."""
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
@@ -67,7 +67,8 @@ def check(terms):
                 indices = [i for i in range(len(terms))
                            if any(any(cross(v, point)) for v in images[i])
                            and any(dot(w, point) for w in kernels[i])]
-                if len(indices) <= 9 and row_basis(middle[i] for i in indices) == len(indices):
+                directions = {canonical(middle[i]) for i in indices}
+                if len(directions) <= 9 and row_basis(directions) == len(directions):
                     return checked, (axis, kind, point, indices)
     return checked, None
 
@@ -87,4 +88,4 @@ if __name__ == '__main__':
         axis, kind, point, indices = witness
         print(f'axis {axis}, {kind} {tuple(map(str,point))}, crossing indices {indices}')
     else:
-        print('Every line and plane has a dependent crossing set on every axis.')
+        print('Every line and plane has dependent distinct crossing directions on every axis.')

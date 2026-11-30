@@ -28,6 +28,42 @@ Delete a collection \(H\) with independent middle factors. If the remaining grap
 
 Taking \(H=\varnothing\) also shows that the operators \(A_t M C_t\), for all \(t\) and all intermediate linear maps \(M:Z\to Y\), have no common nonzero proper invariant subspace in \(X\). Invariance of \(U\) under every such operator is precisely \(D_U=\varnothing\).
 
+## Distinct middle-factor directions and short paths
+
+The deletion theorem also holds when the **distinct projective lines** of the deleted middle factors are independent. Arbitrarily many terms from each selected line may be removed. To prove this, consider a crossing set with independent distinct middle-factor lines and group the crossing terms by line. The vanishing off-diagonal tensor splits by these independent directions. In a group of size \(n\), absorb middle-factor scalars into the first factors and write the sum of the remaining endpoint pairs as a matrix product through an \(n\)-dimensional space. If the endpoint blocks are \(A_U,A_V,C_U,C_V\), the off-diagonal equation gives \(A_VC_U=0\). The two diagonal matrices in this group then satisfy
+
+\[
+\operatorname{rank}(A_UC_U)+\operatorname{rank}(A_VC_V)
+\leq \operatorname{rank}C_U+\operatorname{rank}A_V\leq n.
+\]
+
+Each unit of diagonal matrix rank gives one tensor product with the group's common middle factor. The group serves the two restrictions using at most its original number of products. Every noncrossing term already serves at most one. The two rectangular lower bounds again give \(r\ge23\). Every crossing set at length at most 22 must consequently contain at least three distinct, dependent middle-factor directions. The exhaustive checker below uses this stronger test. [Lean rank inequality](CrossingRanks.lean)
+
+After any allowed deletion, let \(U_k\) be the span of the images of first factors reachable from a surviving vertex \(u\) in at most \(k\) edges. Every nonzero proper \(U_k\) strictly expands at the next step. Otherwise each surviving \(t\) with \(C_t U_k\ne0\) has \(\operatorname{im} A_t\subseteq U_k\); all crossing indices would have been deleted. Therefore \(\dim U_k\ge\min(3,\operatorname{rank}A_u+k)\). Once \(\dim U_k>3-\operatorname{rank} C_t\), some reached image has nonzero product with \(C_t\). For any two surviving vertices this gives
+
+\[
+\operatorname{dist}(u,t)\le1+\max(0,4-\operatorname{rank}A_u-\operatorname{rank}C_t)\le3.
+\]
+
+In particular all three graphs have diameter at most three after deleting **any two** vertices. If \(C_tA_u=0\) and the endpoint ranks sum to three, then \(\operatorname{im}A_u=\ker C_t\). The intermediate vertices on two-edge paths from \(u\) to \(t\) are exactly the crossing set of this subspace, so their distinct middle-factor lines must be dependent. [Lean proof of two-step span growth](ReachableImages.lean)
+
+## Quantitative crossing inequality
+
+Put \(m=|D_U|\), \(a_t=\pi_{X/U}A_t\), and \(c_t=C_t|_U\) for the crossing terms. Define
+
+\[
+p=\dim\operatorname{span}\{B_t\otimes c_t:t\in D_U\},\qquad
+q=\dim\operatorname{span}\{a_t\otimes B_t:t\in D_U\}.
+\]
+
+The crossing terms serve the \(U\) diagonal block in at most \(p\) products: take a basis of pairs from the displayed list and absorb their expansion coefficients into the first factors. The other diagonal block uses at most \(q\) products by the same argument on its last factors. The \(r-m\) other terms serve at most one block each. Moreover the off-diagonal tensor is zero in both flattenings, so \(p+\dim\operatorname{span}\{a_t\}\le m\) and \(q+\dim\operatorname{span}\{c_t\}\le m\). Together these inequalities give
+
+\[
+23\le r-m+p+q\le r+m-\dim\operatorname{span}\{a_t\}-\dim\operatorname{span}\{c_t\}.
+\]
+
+A 22-product formula with exactly three terms crossing a line or plane must therefore have all three projected first factors proportional and all three restricted last factors proportional. Its three distinct middle-factor lines span a two-dimensional space. [Lean pair refactorization and rank budgets](CrossingRanks.lean)
+
 ## Testing all complex subspaces of a rational candidate
 
 For a line \(U\), any nonzero image of \(A_t\) contained in \(U\) determines \(U\) itself. Otherwise retain all constraints \(C_t(U)=0\) that held at the original line. Their common kernel has dimension at least one and is defined over \(\mathbb Q\). The span of its defining coefficient rows has rank zero, one or two. Choose a coordinate line when the rank is zero, any rational line in a row kernel when the rank is one, and the intersection of the two independent row kernels when the rank is two. At this rational representative the crossing set is contained in the original one, so independence persists. The plane case follows by passing to annihilators and exchanging the transposed endpoint factors. Enumerating these representatives tests every possible independent crossing set witness, even on nonrational subspaces. There are \(O(r^2)\) representatives per axis. [Exact checker and its corpus input format](subspace_cuts.py)
