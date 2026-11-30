@@ -180,6 +180,66 @@ These two identities are proved in Lean. After one such update, write
 Growth of \(y\) alone does not prove that this exit occurs. No universal
 zero-phase termination claim is assumed here.
 
+\textbf{Recovering a checkpoint's parent.} Let \(F\) be the main map on
+\(n=b/2\):
+\[
+ F(3q)=8q+3,\qquad F(3q+1)=8q+11,\qquad F(3q+2)=8q+12.
+\]
+Put \(u_j=F^j(4)\), and let \(w_j\) be the sum of the first \(j\) costs,
+where the cost at \(n\) is one when \(3\mid n\) and two otherwise.
+A supplied checkpoint \(C(A,8)\) has at most one parent under the
+\emph{first-return} map on checkpoints. This does not assert uniqueness
+of all earlier checkpoints or of arbitrary machine-state predecessors.
+
+An immediate reset, with no zero-loop update, has \(4\mid A\). It comes
+from a unique \(u_j=2A+3\), \(j\ge1\), and its parent counter is
+\(w_j-1\). To see this, consider the preceding main value. If its cost
+is one, the remaining counter is zero and the residue-zero boundary
+resets. If its cost is two, the remaining counter is one and the
+residue-one boundary resets. These are exactly the two immediate-reset
+rules: \(u_j=2A+3\equiv3\pmod8\) excludes a residue-two predecessor,
+whose main output would be four modulo eight.
+The universal main sequence is strictly increasing, so \(j\)
+is unique.
+
+For a reset after at least one zero update, \(A\equiv14\pmod{16}\).
+Write \(Z_0(y)=\lfloor8y/3\rfloor\) and
+\(N(y)=\lfloor(3y-1)/2\rfloor\). The terminal zero coordinate is
+\(y=3(A+2)/16\). A legal predecessor of \(y\), excluding an earlier
+exit, exists only at residues two and five modulo eight; it is respectively
+\((3y+2)/8\) and \((3y+1)/8\). These predecessors are unique and smaller.
+A point of this reverse chain is an entry seed exactly when
+\(N(y)=u_j\), and its checkpoint parent is \(w_j\).
+
+The key inequality, checked in \texttt{ResetInverse.lean}, is
+\[
+ F^k(N(y))+6\ \le\ N(Z_0^{k+1}(y))
+ \ \le\ F^{k+1}(N(y))-4
+ \qquad(y\ge3,\ k\ge0).
+\]
+For completeness, the one-step bounds are
+\(5\le F(N(y))-N(Z_0(y))\le9\),
+\(N(Z_0(y))\ge N(y)+6\), and
+\(F(v)\le F(v')+1\) for \(v\le v'\).
+Together with \(F(v+6)=F(v)+16\), these give the displayed inequality
+by induction. Hence a transformed zero orbit, once it meets the universal
+main orbit, thereafter lies strictly between consecutive points of that
+orbit. It cannot meet it again. The bounds \(u_j\ge4\) exclude the small
+seeds \(y=1,2\). Thus there is at most one zero-family parent; its
+output residue is disjoint from the immediate-reset family.
+
+Lean checks this interlacing theorem, uniqueness of explicit single-phase
+reset certificates, the actual macro runs they certify, and strict growth
+from parent to output. Completeness
+of the first-return classification is argued above but is not yet a
+Lean theorem. The Python inverse is tested independently, not extracted
+from Lean.
+
+This inverse recovers the known ancestry
+\(A\leftarrow11292\leftarrow14\leftarrow0\) without evaluating any
+phase beyond \(A\). It does not locate \(A\)'s successor. Injectivity
+and a contracting inverse do not imply termination of a forward chain.
+
 \textbf{Verification and remaining gap.} \texttt{Proof.lean} imports only
 Lean's core \texttt{omega} tactic, so its checks do not require the mathlib
 cache. The main theorem is \texttt{blank\_halting\_time\_lower\_bound}
@@ -190,7 +250,7 @@ extra axioms in this development.
 
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.ZeroPhase \
+lake build proofs.LucysMoonlight.ResetInverse \
   proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'

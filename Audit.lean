@@ -87,3 +87,12 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.balanced_mod_five
 #print axioms Autoproofs.LucysMoonlight.class_cost_two_step
 #print axioms Autoproofs.LucysMoonlight.class_cost_one_step
+#print axioms Autoproofs.LucysMoonlight.zero_seed_reconstruction
+#print axioms Autoproofs.LucysMoonlight.zero_orbit_interlacing
+#print axioms Autoproofs.LucysMoonlight.zero_orbit_no_return
+#print axioms Autoproofs.LucysMoonlight.zero_origin_unique
+#print axioms Autoproofs.LucysMoonlight.reset_certificate_parent_unique
+#print axioms Autoproofs.LucysMoonlight.main_prefix
+#print axioms Autoproofs.LucysMoonlight.zero_prefix
+#print axioms Autoproofs.LucysMoonlight.reset_certificate_sound
+#print axioms Autoproofs.LucysMoonlight.reset_certificate_parent_lt

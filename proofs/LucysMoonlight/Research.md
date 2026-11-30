@@ -71,7 +71,7 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.ZeroPhase proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.ResetInverse proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
@@ -87,16 +87,23 @@ No budget or size limit is interpreted as a nonhalting result.
 the low remainder in two halves, using the same exact affine identity.
 It requires GCC and GMP. `test_main_probe.py` cross-checks its endpoints,
 costs, boundaries, and budgets against the Python implementation.
-`main_probe_results.json` records three larger probes and their binary
+`main_probe_results.json` records six larger probes and their binary
 hashes and reproduction commands. Cooperative time limits discard an
 unfinished query and retain the last completed state.
 
 The larger probes start at the zero-reset successors of **odd** arbitrary
-checkpoint parents 23, 25, and 21. They finish after 17,328,122,
-46,209,368, and 123,229,040 main transitions respectively, all at another
-reset boundary or zero phase. Their parents cannot themselves be reset
+checkpoint parents 13, 19, 21, 23, 25, and 29. Their parents cannot themselves be reset
 checkpoints on the blank-tape orbit, since every reset produces an even
 first counter. These computations test a broader hypothesis only.
+
+| Parent | Supplied successor counter | Main transitions | Following zero updates | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| 13 | 76,983,134 | 46,187,745 | 0 | Reset |
+| 19 | 1,523,070 | 913,923 | 1 | Reset |
+| 21 | 205,383,518 | 123,229,040 | 2 | Reset |
+| 23 | 28,882,142 | 17,328,122 | 1 | Reset |
+| 25 | 77,019,102 | 46,209,368 | 0 | Reset |
+| 29 | 205,384,350 | 123,229,542 | 20 | Reset |
 
 ```
 gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L \
@@ -137,7 +144,7 @@ checkpoint orbit still deserves examination. Small completed examples
 alone cannot establish closure. In particular, testing arbitrary states
 with the right congruence is not a substitute for testing that family.
 
-## Current structural lead
+## Coupling the two phases
 
 `ZeroPhase.lean` connects the two types of dynamics exactly. With
 `Z(y) = floor(8*y/3)`, for positive `y` not divisible by three,
@@ -158,10 +165,83 @@ Five cost-one events return to the original class, but the intervening
 floor maps still depend on the orbit. No induction, invariant, or ranking
 argument deciding the particular reset sequence has yet been obtained.
 
-The next theoretical question is whether this coupling restricts zero-reset
-outputs from eligible even checkpoints enough to determine their subsequent
-phase. Treating every value `14 mod 16` as such an output is already refuted;
-neither the congruence nor finite successful probes supply that restriction.
+## Recovering checkpoint ancestry
+
+The partial first-return map from `C(a,8)` to the next `C(A,8)` has a
+contracting inverse. Here a first return must be reached in finitely many
+macro transitions; a phase that halts or stays forever in its zero loop
+has no return. This is a statement about checkpoint parents, not arbitrary
+machine-state predecessors or all earlier checkpoints on a trajectory.
+
+For an **immediate reset**, meaning one with no zero-loop update, `A` is
+divisible by four. It has a parent exactly when `2*A+3 = F^j(4)` for some
+`j >= 1`. Its parent is then `w_j-1`. This includes both the zero-counter
+boundary with `n % 3 = 0` and the one-counter boundary with `n % 3 = 1`.
+The checked inverse of the balanced map recovers the index and weight
+from the supplied endpoint.
+
+For a reset **after one or more zero updates**, `A % 16 = 14`. The terminal
+normalized zero value is `y = 3*(A+2)/16`. Its possible predecessors under
+`Z(y) = floor(8*y/3)`, excluding a prior zero exit, are
+
+```
+current y % 8 = 2: predecessor = (3*y+2)/8
+current y % 8 = 5: predecessor = (3*y+1)/8
+otherwise: no legal predecessor
+```
+
+At each reversed point, put `N(y) = floor((3*y-1)/2)`. It is a valid
+zero-entry seed precisely when `N(y) = F^j(4)` for some `j`; the checkpoint
+parent is `w_j`. Every candidate on the universal orbit has `y >= 3`.
+Each reverse chain contracts and is finite.
+
+The new ingredient in `ResetInverse.lean` is an interlacing inequality:
+for `y >= 3` and `k >= 0`,
+
+```
+F^k(N(y)) + 6 <= N(Z^(k+1)(y))
+N(Z^(k+1)(y)) + 4 <= F^(k+1)(N(y)).
+```
+
+Thus, once a transformed zero orbit meets the universal main orbit, its
+later points lie strictly between consecutive main-orbit points and cannot
+meet it again. There is at most one zero-family parent. Immediate and
+zero-family output residues are disjoint, so they cannot provide competing
+parents either.
+
+Lean checks the interlacing theorem, uniqueness of explicit single-phase
+reset certificates, that each certificate gives an actual macro run, and
+that its parent counter is strictly smaller than its output counter.
+The first-return classification above is a mathematical argument; its
+completeness as a characterization of all return traces is not yet a Lean
+theorem. The Python inverse is independently tested, not extracted from Lean.
+
+`reset_inverse.py` implements the finite reverse search with a work budget.
+An exhausted budget reports incomplete ancestry rather than no parent.
+Its default predecessor domain is all natural counters; the ancestry mode
+restricts to even parents, as required along a blank-tape reset chain.
+
+```
+python proofs/LucysMoonlight/reset_inverse.py 4232
+python proofs/LucysMoonlight/reset_inverse.py \
+  --checkpoint-file proofs/LucysMoonlight/checkpoints.json --ancestry
+```
+
+Independent comparison with `search.step` checks all possible outputs up
+to one million, including outputs with no parent. It also checks small
+forward phases, work limits, and the known large checkpoint ancestry.
+
+This recovers the supplied large checkpoint's ancestry
+`A <- 11292 <- 14 <- 0` using small reverse steps. It does **not** compute
+the successor of `A` or prove that its phase resets. An injective, growing
+partial map with a contracting inverse can have either finite or infinite
+forward chains; ancestry uniqueness alone does not decide this root's chain.
+
+The remaining question is whether the actual halt set
+`{w_j+1 : F^j(4) % 3 = 2}` has a provable intersection with, or exclusion
+from, that specific chain. Treating every value `14 mod 16` as a reachable
+zero-family output is already refuted. Neither a residue condition nor
+finite successful probes supplies the required relation.
 
 The zero phase itself reduces to `y -> floor(8*y/3)`, exiting when `3 | y`.
 The main and zero-phase maps are instances of rational-base arithmetic;
@@ -171,6 +251,12 @@ not settle the specific reachable orbit. Relevant primary literature is
 [Dubickas, On integer sequences generated by linear maps](https://doi.org/10.1017/S0017089508004655),
 and [Andrieu–Eliahou–Vivion, rational-base normality](https://arxiv.org/abs/2510.11723v2).
 None is being invoked here as a proof that Lucy's Moonlight halts.
+
+For related binary-splitting methods, see Elsenhans,
+[Numerical verification of the Collatz conjecture for billion digit random numbers](https://doi.org/10.1007/s40993-026-00811-5),
+Lemma 5.6. Its construction of a residue-class affine iterate is relevant
+prior art for recursive evaluation. It does not provide a query whose cost
+is logarithmic in the number of Moonlight transitions.
 
 Completion requires an argument deciding the specific infinite orbit.
 The machine bridge is now checked. The certified lower bound and the
