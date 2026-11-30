@@ -1,0 +1,256 @@
+{
+  "prefix_digits": 8,
+  "low_fuel": 3906,
+  "modulus": 6561,
+  "tail_values": 27,
+  "rows": [
+    {
+      "q": 0,
+      "fuel": 3906,
+      "main_steps": 2368,
+      "cost": 3906,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 1,
+      "fuel": 10467,
+      "main_steps": 6304,
+      "cost": 10467,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 2,
+      "fuel": 17028,
+      "main_steps": 10255,
+      "cost": 17028,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 3,
+      "fuel": 23589,
+      "main_steps": 14193,
+      "cost": 23589,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 4,
+      "fuel": 30150,
+      "main_steps": 18129,
+      "cost": 30150,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 5,
+      "fuel": 36711,
+      "main_steps": 22047,
+      "cost": 36711,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 6,
+      "fuel": 43272,
+      "main_steps": 25977,
+      "cost": 43272,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 7,
+      "fuel": 49833,
+      "main_steps": 29920,
+      "cost": 49833,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 8,
+      "fuel": 56394,
+      "main_steps": 33849,
+      "cost": 56394,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 9,
+      "fuel": 62955,
+      "main_steps": 37820,
+      "cost": 62955,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 10,
+      "fuel": 69516,
+      "main_steps": 41731,
+      "cost": 69516,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 11,
+      "fuel": 76077,
+      "main_steps": 45668,
+      "cost": 76077,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 12,
+      "fuel": 82638,
+      "main_steps": 49598,
+      "cost": 82637,
+      "remaining": 1,
+      "n_mod3": 1,
+      "outcome": "immediate_reset"
+    },
+    {
+      "q": 13,
+      "fuel": 89199,
+      "main_steps": 53538,
+      "cost": 89199,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 14,
+      "fuel": 95760,
+      "main_steps": 57523,
+      "cost": 95760,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 15,
+      "fuel": 102321,
+      "main_steps": 61481,
+      "cost": 102320,
+      "remaining": 1,
+      "n_mod3": 1,
+      "outcome": "immediate_reset"
+    },
+    {
+      "q": 16,
+      "fuel": 108882,
+      "main_steps": 65413,
+      "cost": 108882,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 17,
+      "fuel": 115443,
+      "main_steps": 69338,
+      "cost": 115442,
+      "remaining": 1,
+      "n_mod3": 1,
+      "outcome": "immediate_reset"
+    },
+    {
+      "q": 18,
+      "fuel": 122004,
+      "main_steps": 73264,
+      "cost": 122004,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 19,
+      "fuel": 128565,
+      "main_steps": 77209,
+      "cost": 128565,
+      "remaining": 0,
+      "n_mod3": 1,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 20,
+      "fuel": 135126,
+      "main_steps": 81153,
+      "cost": 135126,
+      "remaining": 0,
+      "n_mod3": 2,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 21,
+      "fuel": 141687,
+      "main_steps": 85081,
+      "cost": 141687,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 22,
+      "fuel": 148248,
+      "main_steps": 89059,
+      "cost": 148248,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 23,
+      "fuel": 154809,
+      "main_steps": 92997,
+      "cost": 154809,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 24,
+      "fuel": 161370,
+      "main_steps": 96946,
+      "cost": 161370,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 25,
+      "fuel": 167931,
+      "main_steps": 100868,
+      "cost": 167931,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    },
+    {
+      "q": 26,
+      "fuel": 174492,
+      "main_steps": 104817,
+      "cost": 174492,
+      "remaining": 0,
+      "n_mod3": 0,
+      "outcome": "zero_boundary"
+    }
+  ],
+  "verified_main_prefix_length": 104818,
+  "verified_endpoint_bits": 148325,
+  "verified_residue_prefix_sha256": "8449577ef31fd889bb42bfc0ab822cfa7a191562256f65c58dd8d7f1f7391bc7",
+  "elapsed_seconds": 1.6167789720002474,
+  "status": "Exact Python integer verification; not a Lean certificate."
+}

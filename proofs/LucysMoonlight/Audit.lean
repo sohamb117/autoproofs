@@ -6,6 +6,9 @@ import proofs.LucysMoonlight.SemilinearSafety
 import proofs.LucysMoonlight.MainPhaseCertificate
 import proofs.LucysMoonlight.MainPhaseAutomata
 import proofs.LucysMoonlight.PairedTernary
+import proofs.LucysMoonlight.TernaryPumping
+import proofs.LucysMoonlight.MainPhaseNegatives
+import proofs.LucysMoonlight.JointOrbit
 
 -- This standalone audit needs only the new core-Lean module.
 #print axioms Autoproofs.LucysMoonlight.step_eq_halt_iff
@@ -91,3 +94,14 @@ import proofs.LucysMoonlight.PairedTernary
 #print axioms Autoproofs.LucysMoonlight.PairedTernary.exists_decode
 #print axioms Autoproofs.LucysMoonlight.PairedTernary.joint_numeric_preservation
 #print axioms Autoproofs.LucysMoonlight.PairedTernary.numeric_main_phase_certificate
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.four_state_short_path
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.checkpoint_low_eight
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.four_state_checkpoint_completion
+#print axioms Autoproofs.LucysMoonlight.PairedTernary.four_state_checkpoint_excluded
+#print axioms Autoproofs.LucysMoonlight.MainPhaseCertificate.universal_prefix_mem
+#print axioms Autoproofs.LucysMoonlight.MainPhaseCertificate.excludes_weight_checkpoint
+#print axioms Autoproofs.LucysMoonlight.MainPhaseCertificate.excludes_reset_checkpoint
+#print axioms Autoproofs.LucysMoonlight.phase_weight_next_of_zero_residue
+#print axioms Autoproofs.LucysMoonlight.reset_free_halt_of_half_residue_two
+#print axioms Autoproofs.LucysMoonlight.JointOrbit.iterate_base
+#print axioms Autoproofs.LucysMoonlight.JointOrbit.rejects_of_checkpoint

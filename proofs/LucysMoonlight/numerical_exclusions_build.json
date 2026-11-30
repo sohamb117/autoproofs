@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "status": "kernel_checked",
+  "scope": "Exclusion of all 27 small checkpoints from every MainPhaseCertificate; together with pumping, no padding-invariant paired-ternary DFA with at most four states supplies such a certificate containing checkpointCounter. This does not decide blank halting.",
+  "lean_toolchain": "leanprover/lean4:v4.19.0",
+  "compiler_version": "Lean 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release",
+  "method": "Each segment equality uses decide +kernel; proved composition and cost bridges connect the results. No native_decide, sorry, or new axiom.",
+  "build": {
+    "completed_modules": 35,
+    "segment_count": 131,
+    "chunk_module_count": 33,
+    "wall_budget_seconds": 600.0,
+    "memory_budget_gib": 8.0,
+    "elapsed_seconds": 114.802,
+    "peak_sampled_process_tree_rss_bytes": 1835302912,
+    "rss_sample_interval_seconds": 0.25,
+    "rss_scope": "compiler and launcher process tree plus Python monitor",
+    "thread_stack_kib": 65536,
+    "lean_threads": 1,
+    "successful_chunks_repeated": false
+  },
+  "orbit": {
+    "initial_half_counter": 4,
+    "initial_cost": 0,
+    "witness_count": 27,
+    "fuel_formula": "3906 + 6561*q, 0 <= q < 27",
+    "last_witness_step": 104817,
+    "last_witness_half_counter_bits": 148324,
+    "native_hashed_residue_positions": 104818,
+    "native_extra_successor_step": 104818,
+    "native_extra_successor_half_counter_bits": 148325,
+    "residue_prefix_sha256": "8449577ef31fd889bb42bfc0ab822cfa7a191562256f65c58dd8d7f1f7391bc7"
+  },
+  "theorems": {
+    "Autoproofs.LucysMoonlight.NumericalExclusions.excludes_all": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "Autoproofs.LucysMoonlight.FourStateExclusion.checkpoint_excluded": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Autoproofs.LucysMoonlight.FourStateExclusion.no_certificate": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "core_dependency_digest": "88f18f1580d294c3e247dd7e4092714b6cd54dc22e4cf56a5a916cd8380e0bff",
+  "supporting_source_sha256": {
+    "proofs/LucysMoonlight/JointOrbit.lean": "7da5f0032087186921cc2186190757eb056a74afacdc62f625a721b45fc51402",
+    "proofs/LucysMoonlight/generate_numerical_exclusions.py": "fa4a634881f0487ad11a8c161f81751ca9976008eb5fc67c41aa9af42147cb72",
+    "proofs/LucysMoonlight/build_numerical_exclusions.py": "e3e8a64d297a1d8d7fc4d8defaf8fb023bf098273ce96322f3da9f46706c614e",
+    "proofs/LucysMoonlight/numerical_exclusions.json": "c4bddcc1fc4e403d4b2bcbcea7fff9a1c8279e8612b874a2314f721020c99137",
+    "proofs/LucysMoonlight/TernaryPumping.lean": "fb38f6d52f098cd49e8e634ddddc625974148599694e9e8de18b1339b0e1f8a3",
+    "proofs/LucysMoonlight/FourStateExclusion.lean": "fdaa7de139814eeb3d6b135b76ba043a7b6d2c36691694c2f1020ef42e4588a1"
+  },
+  "modules": [
+    {
+      "source": "proofs/LucysMoonlight/JointOrbit.lean",
+      "source_sha256": "7da5f0032087186921cc2186190757eb056a74afacdc62f625a721b45fc51402",
+      "olean_sha256": "c189e3f012500ee0af422db0ba369b3608094b0403084218e27648b1b2f9dc3f",
+      "source_chain": "0cc7f132b438bbb6c32449588d29d6f48ede75880f2af43595586c2ef3e68ca9",
+      "elapsed_seconds": 1.514,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk000.lean",
+      "source_sha256": "3b5ddcb9ea0c14845ee1b1dc199627349d3306731ca8ea06141597d9a836b79b",
+      "olean_sha256": "4683a1b9a2e97334e4b1a5aed5dc6f1b70ef3940f835b9959bbecbad0e173d3d",
+      "source_chain": "8f196f05723186d8c727faf4cd948886f49b3889561b229622a685cb0f7b940c",
+      "elapsed_seconds": 2.014,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk001.lean",
+      "source_sha256": "b88f29ed7535095dd4eeef83227954966ce977f304c33ace5a9e909d76331976",
+      "olean_sha256": "542528dd9a70de158306718febdf59357487f3c4b4eb0448a8e5497e29b8740c",
+      "source_chain": "db45271a5ab28951360e9ec473a6d26cd0cc9003b8432fb542fbf1a9021fe047",
+      "elapsed_seconds": 2.265,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk002.lean",
+      "source_sha256": "89eb1144894cc3450b32071a361a88b2b9ea6ddeef8f9a330e069775ffbe85c9",
+      "olean_sha256": "f7c34244d255d0955978c303cc9302e4e77974d77cfc04f8eb95feeb6c5c8acb",
+      "source_chain": "09812bea14db432bcfd61435b3667785c08616591e58f003bd0efb73fbba6d3d",
+      "elapsed_seconds": 2.267,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk003.lean",
+      "source_sha256": "3495e99f819d27d15ba0b1174b018ceb0db79e21c55fd43c6425279e74f5d161",
+      "olean_sha256": "3cfea9c2b0bd1bb38d993fa9b03ff8a91c88b8d9bc13e4302aea961647975965",
+      "source_chain": "9be42f845ab18e628325572ae66458e348b2b4392f322b9ed2337f1e8b26af4f",
+      "elapsed_seconds": 2.269,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk004.lean",
+      "source_sha256": "50df3f5c6ca5d0d3deec1c375b72ce9164cd4224c81d4125ab84c6e13fa120d8",
+      "olean_sha256": "08a859a101e2de6b2b731583c501ae0120a938c18ca4000f8c0c16dd28839cf1",
+      "source_chain": "1709189dcc3f2fbe8c35e26318adf55541be65caf579d75837ead999bd66ed9d",
+      "elapsed_seconds": 2.018,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk005.lean",
+      "source_sha256": "70b3ee18af07205df2b8518a4a876873ed366bda86d03985fadbe09c457254d6",
+      "olean_sha256": "8bc5abe1cb59afb51247277cfbf9afcafb33645ac2bcc8cbc8944337dfa57099",
+      "source_chain": "53814ca00431b3cd33844aa1ca70cad971787d39390999b6a3019ad8d93b4fcb",
+      "elapsed_seconds": 2.263,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk006.lean",
+      "source_sha256": "f02d94079845c0b165a881d6a0744efb971725c0f2e6adc4d623fd5355f28ccd",
+      "olean_sha256": "95a85c14fbf2d6670d10610596c65ded488652c2849794f9ebb7c51c06306649",
+      "source_chain": "097ffc5eb82b665a1069f4aff9b2ed6af6ce2dcfd7fdceb7c5111fca7936ed1e",
+      "elapsed_seconds": 2.265,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk007.lean",
+      "source_sha256": "43cb2b153a033540b5c77d2798dbf8653ca28336cce45ce56e2ed2b4ee73822f",
+      "olean_sha256": "1b31cde4fcfda01c69f3283cee12ac257a65c65551787660b57f5ca0a325e289",
+      "source_chain": "4c05f0ed372e7bb74a5491c5109a81e4970ad50e6f7781d14013129e5fe0ad6b",
+      "elapsed_seconds": 2.769,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk008.lean",
+      "source_sha256": "6a03ccee2d19900bc35ccfcdf462b53382ceed8ed3ec763c0139139025962963",
+      "olean_sha256": "fa0dc45e0690903cf832f63cc80acc901059895e2116e780f373d8d0de0fa438",
+      "source_chain": "17a5f202f07179c171daeeec95f49e0a7ab33cb1e4ea2ff9346ca5f606f90cc0",
+      "elapsed_seconds": 2.269,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk009.lean",
+      "source_sha256": "7276b034213e7faf205880193b18fb6712ee1c307ed8c91b1d3d5abab8016ec4",
+      "olean_sha256": "96be35e915cf4a480fb7cc75e15f7d2cace90e25d5a505d24fbfede25e8ecde4",
+      "source_chain": "27cb4503a425f5d24eb745cc8dcc377c121d5927df5a01dbfd4191edfe2ef32b",
+      "elapsed_seconds": 2.52,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk010.lean",
+      "source_sha256": "8ffd99d94ae476791c3a2eb35c371ee48d223611bcfa37cbdf8bf2d13fb4592d",
+      "olean_sha256": "f6100dd6183e505e506cc05bdf1e8706d45bfa10cb35d803e7a2cd47af944e8e",
+      "source_chain": "018e171c1286c973b1be9b93b12acb33b906987b5f113055593ad01a837265e7",
+      "elapsed_seconds": 2.517,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk011.lean",
+      "source_sha256": "ce9681629c17cc987dff4e3ea03c449c3243f16928234cacacb34912d7aaeb89",
+      "olean_sha256": "df2ad4c59ff3cfd1af296a2febd0714948278c74ff4b83a47475c6e4f5925fa4",
+      "source_chain": "3d16546c953cd12dfbcfe5ec6926aa6f55716981f439055e0169e09b1daa4ee4",
+      "elapsed_seconds": 2.766,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk012.lean",
+      "source_sha256": "01ce96e0bc4bd23e8ac129a0a2e18d70b579de591eea10754af69e8ef948ab73",
+      "olean_sha256": "4e3d8f060bd99caab72673521e7aa899e65ef1985ffdb3b642b2d97ee7fd23c5",
+      "source_chain": "d9235fc6000a1f535b208cfae4884425a5a7751fe9bea3c02eb3a232337b0c85",
+      "elapsed_seconds": 3.018,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk013.lean",
+      "source_sha256": "814c5ffa045c5fb7724d19d024fc20ad8b4398aea32c9b19ffc7600f7e110524",
+      "olean_sha256": "efcfc23d7c180ee19f936b8f3fae93c58e09abb8c32fdec7d0ebc5f84fdc69cd",
+      "source_chain": "f7855a1a574fce671df2e4819f58991fe95de9fb42cf7c1b104bb4959c032a6a",
+      "elapsed_seconds": 3.026,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk014.lean",
+      "source_sha256": "88901c9164214c98359f0afe3e6616101ce60e6e737022f6ae2e340802f77cf7",
+      "olean_sha256": "bbb18c80944ecd823272c934f557df4b1c9f314a7a92c741a4207c47ace2cc1d",
+      "source_chain": "6cf7f15589b545f2e1134a730c35c37181ebdf73fd0f7194f0441a38c4a34022",
+      "elapsed_seconds": 2.779,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk015.lean",
+      "source_sha256": "c5252c65b8a0252ce5c39ccb6833cf79325420db38ef6900bff53b4b353d19cf",
+      "olean_sha256": "71e6e5cbb4a883738b42d675119fd2f06f8ab0f7fa77f83f73c32280b4a123f4",
+      "source_chain": "ea2cdd22c5e1f1e18537d0c5b87761da0e2182b4d78411e4e8481574a0f91d67",
+      "elapsed_seconds": 3.022,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk016.lean",
+      "source_sha256": "3a03d871c9828b9ad223824a4e9eeb8a8d0cc358de6f41340edecb6d5afddeed",
+      "olean_sha256": "a5c69d763b77fe48c6db1df4ec25552fada7a1988d94829d35beb257881b34b0",
+      "source_chain": "ead5f24b6c30782071b1e9c4cb44bcd51e9890c4dd7829cf1b88320eb4fbff18",
+      "elapsed_seconds": 3.037,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk017.lean",
+      "source_sha256": "173b793661d881bc1a37676fbd22c3da4cbb35697dab28d13458371a84200771",
+      "olean_sha256": "115beb4a074a4a73c9848c2d81447cd78f5daf5b7c7e506235901b3f666615dc",
+      "source_chain": "89fdea7e967f080d49160db01bbee8c572e79999e5895f935b4a2b2ede0a1ba4",
+      "elapsed_seconds": 3.271,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk018.lean",
+      "source_sha256": "56f8667e758a9b03c8d3a16f751f1ce0c46ca0e0aca2a64bed3c7fbdcedf4c58",
+      "olean_sha256": "48f7a8323db2bf1a3649f8ef51f3dae1f46b544a59a0e81ae7338cebcb36fa7e",
+      "source_chain": "851314fc125417754366395cf1c2a3f68058f2364cf9aabd0787a90314601adb",
+      "elapsed_seconds": 3.523,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk019.lean",
+      "source_sha256": "caec83037d8e5adb226357b32940bb0304a048eef83fb0d589d7e6bc1aae2372",
+      "olean_sha256": "32acdb0e9cca51ab8b3504033f95a30e880ea62ce2339e16558be8077067740d",
+      "source_chain": "2ffe860b933236e048b129cfabe25912a0aadfd4e319c16737c7e2ef643a848f",
+      "elapsed_seconds": 3.56,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk020.lean",
+      "source_sha256": "edf5ccb74483be1cc5c142de3e74872a81477bc974bc3cd5f876ee81a32947ef",
+      "olean_sha256": "a78eb54b5ff5f9e41c32bf9b784e4b216040ef093d3e10fa90d6f38986411514",
+      "source_chain": "d0c2903294293e653ae276927fd4a7fff575e6b3ea917eef65e0d11975eb3b68",
+      "elapsed_seconds": 4.026,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk021.lean",
+      "source_sha256": "4942bf752e177802ab84259ae644df0a703f89cb7113a67ba88100ec39d9bd46",
+      "olean_sha256": "4fece1fd218861167890d75d1d6cbf7c31cd4fc0bed539b32d99108391e4c24f",
+      "source_chain": "c045c8567b0c2224f7e6d998a819bddbeee1d21c2af4e37fcc99d27ae769af8f",
+      "elapsed_seconds": 4.032,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk022.lean",
+      "source_sha256": "dfa392b6fdb1883fda16c238f64cdd1d8be2544407754ec3c094c494bbb0d2f5",
+      "olean_sha256": "fc4edbe54ecdf4dbe563eb7cdce6922af4ee1e0123df4c4a290174aa474b5a65",
+      "source_chain": "e9c72619fe7477188cffe2804f678c0c7614439d88b553cd285206500fa23c73",
+      "elapsed_seconds": 4.284,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk023.lean",
+      "source_sha256": "8f071689ad4e52b84de04c7923a29b8a97dfe756abb460b7628dcae2e785a726",
+      "olean_sha256": "c3b07fc19866b6b54171c5502231834a7054f6269fbad8582a46cc1adf51bf24",
+      "source_chain": "4387242a18663c47347186f53a172deb8c9c75fcd8d957f3b2c8765963b456eb",
+      "elapsed_seconds": 4.549,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk024.lean",
+      "source_sha256": "4115e3895c1fcfb94f541d0385f8a3d9502980df605e0f3a17d9830fc353ee0b",
+      "olean_sha256": "ec249b88eb7e0e454fe466592923fcda4170494a90425fc13acddab7d4d42b27",
+      "source_chain": "67be0915b23f56dd30fe28c033d147a22915a985b115e0701f18f05e1d5f3000",
+      "elapsed_seconds": 4.04,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk025.lean",
+      "source_sha256": "6f2f63672ffb5fec4043d188979a7c6ea9ee94a614afa4659b963850ab7ad171",
+      "olean_sha256": "cc687b64485cced50c3072d272314e2542623dba49a15a63f2377f982cfea60c",
+      "source_chain": "012991c74b835645164670da2434c51e19d2b4ff7aa4ff1f0fc14b848a12e451",
+      "elapsed_seconds": 4.29,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk026.lean",
+      "source_sha256": "2e4a48ac61a7354ab6ab9f656355163a3704c8b70d603eacc2f83b13e104f75d",
+      "olean_sha256": "0d671f715a737f8bd195f621cced6d68d492327552858085dfe8a3e0e9701ec8",
+      "source_chain": "2d6034a26df6e57b329ca0c5e75eae9747b74898238f6e0e81e0c3d5ed1c0511",
+      "elapsed_seconds": 4.302,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk027.lean",
+      "source_sha256": "47cb0cf3c2fcf7f1dbf3e66d83e85af736120f8d57744b96b61eb6259074875a",
+      "olean_sha256": "613f88b17e3161de15598d9f8e473cf8a8f3a2f64797a2e48b9b915fb3b3c4a7",
+      "source_chain": "85a613b021182e9e5d680488fefbb84e2cc7011aae9a1c833357ad65b720d08f",
+      "elapsed_seconds": 4.276,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk028.lean",
+      "source_sha256": "3b15172b52c45e37ddb0cb8da1d4d612fc85e8128191859a5a56a85db8700883",
+      "olean_sha256": "8c8db90d7efdf1d68c533121304833bf0b27d9c7a4cb4cd826451d59fff45d38",
+      "source_chain": "806856f7e445d0a799d368d6b8fe0daf47c8926e96272266d97fafa725294bed",
+      "elapsed_seconds": 4.794,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk029.lean",
+      "source_sha256": "383cd5a9a764adeaf2eadf1907332418450bf971f0547816ca093d7f8fb6e500",
+      "olean_sha256": "a6616bfbb225d64ed49205d9a4ba92e420c4c4b634265134b95ce979fccdf230",
+      "source_chain": "62620f02da90fbb8c211531e6c09ebb6e7b48db5a1619aca97877b363690fc39",
+      "elapsed_seconds": 4.531,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk030.lean",
+      "source_sha256": "d17354adb160ae513e763c74ca0037751fc6129dcca46fb7fd7678786c9b8da1",
+      "olean_sha256": "fec0ebfe0849989652e0e19fda916d670bfd2da761dcccb9bc055fc4a1a105f9",
+      "source_chain": "b6fc6d7bbd2f8c2507eba9ac310ecf9ede645c7233643379259205f954e0eb7f",
+      "elapsed_seconds": 4.784,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk031.lean",
+      "source_sha256": "d1d8f5a0ce02ea9b996dbb873e10ecf741b134dda4efc0fe780112cd4d558b5f",
+      "olean_sha256": "ab9cd191ecbdc181245de65478023649959c9394f55a7f42bc16684f3a63ae26",
+      "source_chain": "3d060cc9a9cf7d063dd220e7f4e1711210ac560965315b326515bfb20d89f745",
+      "elapsed_seconds": 5.038,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions/Chunk032.lean",
+      "source_sha256": "c663cbd589d8e727eb47cfa5a5d269f1e2a6b95ec7a5ea46ca315eb0622d70cf",
+      "olean_sha256": "00349e3e28de7f6c7ff8480debbf64e3859c4275ab60b52ae1543aef924c9783",
+      "source_chain": "f93b48a1f6fa45ef17f636a833fae3c72b968d39a6c5b5ea0ea36172bffbd74b",
+      "elapsed_seconds": 4.554,
+      "exit_code": 0
+    },
+    {
+      "source": "proofs/LucysMoonlight/NumericalExclusions.lean",
+      "source_sha256": "422e0f5bae358882beb520d0f8f2cd69ebb1468ca80047239a8c331d60f09234",
+      "olean_sha256": "5a48ff01cca8a5f5090f1ddd63c1c5dd938fa17fdc536485cf41a1e77b045293",
+      "source_chain": "b30af154d64bb4866cda81e23d1c0e0f11ab0cae8e912694e76fcdb53f635f87",
+      "elapsed_seconds": 2.278,
+      "exit_code": 0
+    }
+  ]
+}

@@ -17,9 +17,16 @@ Examples from the repository root, using new output directories:
   python proofs/LucysMoonlight/main_phase_synth.py --check-results proofs/LucysMoonlight/main_phase_results.json
   python proofs/LucysMoonlight/main_phase_synth.py --first-state 2 --last-state 6 --seconds 110 --external-seconds 120 --seed-edges proofs/LucysMoonlight/positional_results.json --seed-trial boolean_six_resume --output /tmp/lucy-main-phase
   python proofs/LucysMoonlight/main_phase_synth.py --first-state 4 --last-state 5 --batch-per-branch 32 --target-state-one --seed-edges proofs/LucysMoonlight/main_phase_results.json --seed-trial batched_four_five --output /tmp/lucy-main-phase-continue
+  python proofs/LucysMoonlight/main_phase_synth.py --first-state 5 --last-state 6 --batch-per-branch 32 --target-state-one --pumping-accepting-bound --negative-corpus proofs/LucysMoonlight/main_phase_negative_samples.json --seed-edges proofs/LucysMoonlight/main_phase_results.json --seed-trial batched_four_five --output /tmp/lucy-main-phase-negative-corpus
 
 The seed loader reuses only independently checked main-branch implications.
 It never imports positive or negative samples from the nonhalting search.
+The optional --negative-corpus independently regenerates proven checkpoint
+rejections inside the shared deadline. It adds no positive samples and does
+not duplicate the corpus rows in each trial record.
+With all 27 verified completions of the target's first eight ternary digits,
+--pumping-accepting-bound adds the necessary bound of at most s-4 accepting
+states in an s-state DFA. The flag checks its numerical premises before use.
 """
 from __future__ import annotations
 import argparse
@@ -45,6 +52,21 @@ def digits(a, b):
 def is_main(point):
     a, b = point
     return a >= 2 or (a == 1 and b % 3 == 0)
+
+def validate_pumping_assumptions(a, b, target_state_one, negative_points):
+    """Require all numerical premises of the optional accepting-state bound."""
+    required = {(3906 + 6561*q, 8) for q in range(27)}
+    if not (target_state_one and b == 8 and a >= 6561 and a % 6561 == 3906
+            and required.issubset(negative_points)):
+        raise ValueError('Pumping optimization requires the verified target prefix, endpoint pin, and all 27 negative completions')
+
+def validate_sample_labels(dfa, positive_points, negative_points):
+    """Independently replay required labels on an extracted finite model."""
+    from positional_checker import accepts
+    if any(not accepts(dfa, *point) for point in positive_points):
+        raise ValueError('Candidate rejects a required positive seed')
+    if any(accepts(dfa, *point) for point in negative_points):
+        raise ValueError('Candidate accepts a negative checkpoint sample')
 
 class MainLearner:
     """One-hot finite DFA with exact regular reset-boundary exclusion.
@@ -82,6 +104,7 @@ class MainLearner:
         self.expressions = {}
         self.word_nodes = {}
         self.positive = set()
+        self.negative = set()
         self.implications = set()
         self.build_checks = 0
 
@@ -127,6 +150,20 @@ class MainLearner:
         self.add_positive(point)
         self.solver.add(self.nodes[self.word_nodes[tuple(point)]][1])
 
+    def add_negative(self, point):
+        """Reject one independently validated main-phase checkpoint sample."""
+        point = tuple(point)
+        if point not in self.negative:
+            expression = self.expression(point)
+            self.solver.add(self.z3.Not(expression))
+            self.negative.add(point)
+
+    def restrict_accepting_bound(self):
+        """The 27 negative completions force at least four rejecting states."""
+        if self.states < 5:
+            raise ValueError('The pumping exclusion already rules out fewer than five states')
+        self.solver.add(self.z3.PbLe([(flag, 1) for flag in self.accepting], self.states - 4))
+
     def add_implication(self, source, target):
         source, target = (tuple(source), tuple(target))
         if (source, target) in self.implications:
@@ -155,7 +192,8 @@ class MainLearner:
         return ('sat', {'start': 0, 'transitions': transitions, 'accepting': [self.z3.is_true(model.eval(a, model_completion=True)) for a in self.accepting]})
 
     def stats(self):
-        return {'positive_points': len(self.positive), 'main_implications': len(self.implications), 'trie_nodes': len(self.nodes)}
+        return {'positive_points': len(self.positive), 'negative_points': len(self.negative),
+                'main_implications': len(self.implications), 'trie_nodes': len(self.nodes)}
 
 def load_main_edges(path, trial, step):
     """Read only exact main edges; ignore the other task's labeled samples."""
@@ -216,6 +254,13 @@ def check_results(path, checkpoint):
     for name, trial in runs.items():
         if metadata['a_decimal_sha256'] != trial['target']['a_decimal_sha256']:
             raise ValueError('Artifact target differs from the supplied checkpoint')
+        negative_points = ()
+        if trial.get('negative_corpus') is not None:
+            from main_phase_negatives import load_corpus
+            reference = trial['negative_corpus']
+            negative_points, regenerated = load_corpus(path.parent / reference['file'])
+            if regenerated != reference:
+                raise ValueError('Negative corpus reference disagrees with its exact regeneration')
         for record in trial['trials']:
             facts = record['constraints']
             if facts['positive'] != [[a, b]]:
@@ -224,6 +269,7 @@ def check_results(path, checkpoint):
                 if not is_main(x) or step(tuple(x)) != tuple(y):
                     raise ValueError('Invalid recorded main implication')
             if 'last_candidate' in record:
+                validate_sample_labels(record['last_candidate'], [(a, b)], negative_points)
                 outcome = checker.test(record['last_candidate'], a, b)
                 expected_verified = record['stop'] == 'native_verified_main_phase_candidate'
                 if (outcome['ok'] is True) != expected_verified:
@@ -257,9 +303,22 @@ def worker(args):
         a, b, metadata = (args.target_a, args.target_b, {'a': args.target_a, 'b': args.target_b})
     positive = [(a, b)]
     retained = load_main_edges(args.seed_edges, args.seed_trial, step)
+    negative_points, negative_reference = (), None
+    corpus_started = time.monotonic()
+    if args.negative_corpus is not None:
+        from main_phase_negatives import load_corpus
+        negative_points, negative_reference = load_corpus(args.negative_corpus)
+        if (a, b) in negative_points:
+            raise ValueError('The supplied positive target is a proven negative checkpoint')
+    corpus_seconds = time.monotonic() - corpus_started
+    if args.pumping_accepting_bound:
+        validate_pumping_assumptions(a, b, args.target_state_one, negative_points)
     result = {'status': 'unresolved', 'certificate_kind': 'main-phase halting by decreasing first counter', 'target': metadata, 'target_ternary_digits': sum((1 for _ in digits(a, b))), 'positive_seed_policy': 'target only; no blank-prefix or earlier-phase positives', 'negative_policy': 'exact regular exclusion of all a=0 and all a=1,b%3=2; halting states allowed', 'internal_seconds': args.seconds, 'address_limit_bytes': 2 * 1024 ** 3, 'solver_version': z3.get_full_version(), 'seed_main_edges': len(retained), 'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'checker_sha256': hashlib.sha256(Path(checker.__file__).read_bytes()).hexdigest(), 'trials': []}
     result['batch_per_branch'] = args.batch_per_branch
     result['target_state_one'] = args.target_state_one
+    result['negative_corpus'] = negative_reference
+    result['negative_corpus_regeneration_seconds'] = corpus_seconds
+    result['pumping_accepting_bound'] = args.pumping_accepting_bound
     for states in range(args.first_state, args.last_state + 1):
         folder = args.output / f'states{states}'
         folder.mkdir()
@@ -272,8 +331,13 @@ def worker(args):
                 learner.add_positive(point)
             if args.target_state_one:
                 learner.pin_target_state_one((a, b))
+            if args.pumping_accepting_bound:
+                learner.restrict_accepting_bound()
+                trial['accepting_state_upper_bound'] = states - 4
             for source, target in sorted(retained):
                 learner.add_implication(source, target)
+            for point in negative_points:
+                learner.add_negative(point)
             trial['build_seconds'] = time.monotonic() - start
             for iteration in range(2000):
                 solve_started = time.monotonic()
@@ -286,8 +350,10 @@ def worker(args):
                 else:
                     (folder / 'last_candidate.json').write_text(json.dumps(dfa, indent=2) + '\n')
                     accepts = lambda p: checker.accepts(dfa, *p)
-                    assert all((accepts(p) for p in learner.positive))
+                    validate_sample_labels(dfa, learner.positive, learner.negative)
                     assert all((not accepts(x) or accepts(y) for x, y in learner.implications))
+                    if args.pumping_accepting_bound:
+                        assert sum(dfa['accepting']) <= states - 4
                     if args.target_state_one:
                         target_state = 0
                         for symbol in digits(a, b):
@@ -335,6 +401,10 @@ def worker(args):
         if learner is not None:
             trial['final_samples'] = learner.stats()
             trial['constraints'] = {'positive': sorted(learner.positive), 'main_implications': sorted(learner.implications)}
+            if negative_reference is not None:
+                trial['constraints']['negative_corpus_sha256'] = negative_reference['file_sha256']
+                trial['constraints']['negative_corpus_points_added'] = len(learner.negative)
+                trial['constraints']['negative_corpus_complete'] = len(learner.negative) == len(negative_points)
             retained = learner.implications
         (folder / 'results.json').write_text(json.dumps(trial, indent=2) + '\n')
         result['trials'].append(trial)
@@ -360,10 +430,14 @@ def main():
     parser.add_argument('--target-a', type=int)
     parser.add_argument('--target-b', type=int, default=8)
     parser.add_argument('--solver-path', type=Path)
+    parser.add_argument('--negative-corpus', type=Path,
+                        help='exactly regenerate and load negative checkpoint samples inside the shared budget')
     parser.add_argument('--batch-per-branch', type=int, default=0,
                         help='0 uses one witness; 1..32 batches up to this many per main branch')
     parser.add_argument('--target-state-one', action='store_true',
                         help='rename the supplied target accepting endpoint to state1')
+    parser.add_argument('--pumping-accepting-bound', action='store_true',
+                        help='use the verified 27-negative pumping consequence: at least four states reject')
     parser.add_argument('--check-results', type=Path)
     parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -376,6 +450,8 @@ def main():
         parser.error('require 2 <= first-state <= last-state <= 6')
     if not 0 <= args.batch_per_branch <= 32:
         parser.error('require 0 <= batch-per-branch <= 32')
+    if args.pumping_accepting_bound and args.first_state < 5:
+        parser.error('the pumping bound requires starting at five or more states')
     if args.target_b < 0 or (args.target_a is not None and args.target_a < 0):
         parser.error('target counters must be natural numbers')
     if args.seed_trial is not None and args.seed_edges is None:
@@ -392,6 +468,8 @@ def main():
     command.extend(['--batch-per-branch', str(args.batch_per_branch)])
     if args.target_state_one:
         command.append('--target-state-one')
+    if args.pumping_accepting_bound:
+        command.append('--pumping-accepting-bound')
     if args.seed_edges:
         command.extend(['--seed-edges', str(args.seed_edges.resolve())])
     if args.seed_trial:
@@ -400,9 +478,13 @@ def main():
         command.extend(['--target-a', str(args.target_a)])
     if args.solver_path:
         command.extend(['--solver-path', str(args.solver_path.resolve())])
+    if args.negative_corpus:
+        command.extend(['--negative-corpus', str(args.negative_corpus.resolve())])
     files = {'source': Path(__file__), 'checkpoint': args.checkpoint}
     if args.seed_edges:
         files['seed_edges'] = args.seed_edges
+    if args.negative_corpus:
+        files['negative_corpus'] = args.negative_corpus
     plan = {'command': command, 'internal_seconds': args.seconds, 'external_seconds': args.external_seconds, 'address_limit_bytes': 2 * 1024 ** 3, 'positive_seed_policy': 'supplied target only', 'source_and_input_sha256': {k: hashlib.sha256(v.read_bytes()).hexdigest() for k, v in files.items()}}
     (args.output / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n')
     began = time.monotonic()

@@ -569,6 +569,40 @@ states. At four states it rejected 65 candidates and timed out, retaining
 endpoint by state renaming and learned a batch of nine counterexamples
 from one candidate; its next solver call returned UNKNOWN. The latest
 `main_phase_results.json` seed `batched_four_five` retains 418 main edges.
-Five and six states were not attempted. These results do not establish
+At that point five and six states were not attempted. These results do not establish
 whether the checkpoint halts or resets. All concrete constraints and
 counterexamples were independently replayed against the recurrence.
+
+The concrete `Phase30Fixture.lean` now checks the entire carry-table,
+product-invariant, padded-word, and numeric-certificate pipeline for the
+known first-phase halter `(30,8)`. Its final theorem proves halting within
+30 macro steps using the generic certificate, with only the standard Lean
+axioms. The input JSON and generator are not trusted. This separate fixture
+check takes about three minutes and 7.1 GiB; its exact command is in
+`MainPhaseCertificates.md`. A corresponding certificate containing the
+large checkpoint remains missing.
+
+The next finite-class result is now kernel-checked. The large checkpoint
+has low eight ternary digits equal to 3906. Any accepting tail in a DFA
+with at most four states can be shortened to at most three letters, forcing
+acceptance of some `(3906+6561*q,8)` with `q<27`. Every one of these 27
+starts reaches a forbidden zero or reset boundary in its first main phase.
+`TernaryPumping.lean` checks the pumping and representation argument;
+`NumericalExclusions.lean` checks all 27 numerical witnesses through a shared
+104817-update orbit, split into 131 independently checked segments. This
+rules out every padded paired-ternary main-phase halting certificate with
+at most four states. It does not rule out larger certificates or determine
+Lucy's outcome.
+
+The exact negative corpus now contains 8051 distinct checkpoint samples,
+combining all 8025 necessary rejections through fuel 10000 with these 27
+targeted values (one overlap). The learner leaves first-phase halters
+unlabeled and retains only the actual giant checkpoint as a positive.
+The same shortest-path argument bounds the number of accepting states by
+`s-4`, so a five-state candidate has a single accepting state. That
+generalized bound is independently reviewed mathematics, not yet a Lean
+theorem. A bounded five-state search using it returned UNKNOWN in its first
+solver call, without a candidate. Six states was not attempted; all 418
+main edges remain available. Exact provenance, scope, resource bounds, and
+reproduction commands are in `MainPhaseCertificates.md` and the search
+artifacts.

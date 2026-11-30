@@ -28,3 +28,6 @@ import proofs.LucysMoonlight.SemilinearSafety
 import proofs.LucysMoonlight.MainPhaseCertificate
 import proofs.LucysMoonlight.MainPhaseAutomata
 import proofs.LucysMoonlight.PairedTernary
+import proofs.LucysMoonlight.TernaryPumping
+import proofs.LucysMoonlight.MainPhaseNegatives
+import proofs.LucysMoonlight.JointOrbit

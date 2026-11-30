@@ -385,12 +385,7 @@ extra axioms.
 \begin{samepage}
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.PairedTernary \
-  proofs.LucysMoonlight.SemilinearSafety \
-  proofs.LucysMoonlight.AffineClock \
-  proofs.LucysMoonlight.CheckpointParity \
-  proofs.LucysMoonlight.Counterexamples \
-  proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.Audit
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py \
@@ -404,24 +399,30 @@ implementation; they do not replace the checked universal simulation proofs.
 Budget exhaustion and size limits always report \texttt{unresolved}, never
 nonhalting. Rebuild this PDF with \texttt{latexmk -pdf proof.tex} in its folder.
 
-To decide the machine, one still needs a proof that its specific orbit
-eventually uses the halting branch, or a proof that it avoids that branch
-forever. A probability-one heuristic is not such a proof. The finite
-checkpoint, lower bound, and acceleration above do not supply that missing
-argument. A bounded optional Z3 Spacer search also returned unknown; its
-exact clauses, diagnostics, limits, and reproduction commands are retained
-in \texttt{spacer\_results.json}. No solver cover is treated as a proof.
-A separate search reads paired positional ternary digits of the two
-counters, allowing nonsemilinear predicates. Its finite carry-automaton
-checker and bounded search are documented in \texttt{PositionalAutomata.md}.
-No invariant has been verified; the checker itself is native code, not
-a Lean soundness theorem.
-A separate main-phase certificate instead excludes resets and allows
-halting states. If such a predicate contains the large checkpoint and is
-closed under the three main rules, decreasing fuel proves a halt in at
-most \(A\) further macro transitions. \texttt{MainPhaseCertificate.lean}
-checks that conditional argument and its actual-machine consequence;
-it supplies no predicate containing the large checkpoint.
+The specific blank orbit's eventual outcome remains unproved; neither a
+finite prefix nor a probability-one heuristic decides it. Bounded Spacer
+and positional ternary safety-invariant searches produced no verified
+invariant. Exact native results and limitations are retained in
+\texttt{spacer\_results.json} and \texttt{PositionalAutomata.md}.
+
+A main-phase certificate excludes zero and reset boundaries, allows
+halting states, and is closed under the three main rules. Decreasing fuel
+then proves a halt within \(A\) macro transitions from an accepted
+\(C(A,8)\). \texttt{MainPhaseCertificate.lean} checks this conditional
+argument and its actual-machine consequence. No such predicate containing
+the large checkpoint has been found.
+
+The full table-to-predicate pipeline is also checked on the known halting
+start \(C(30,8)\), which is a validation fixture rather than a blank-tape
+claim. A separate kernel-checked pumping obstruction excludes all such
+padded paired-ternary certificates with at most four states: the checkpoint
+has residue 3906 modulo \(3^8=6561\), and all 27 shortened completions
+\(3906+6561q\), \(0\le q<27\), reach forbidden main-phase boundaries.
+Their shared 104817-update orbit is checked in bounded segments.
+A five-state search returned unknown. These are restrictions on one
+certificate method; the machine's eventual outcome remains open.
+The separate heavier numerical and fixture checks are reproduced in
+\texttt{MainPhaseCertificates.md}.
 
 \begingroup\small
 \textbf{Sources.} Checked November 30, 2026.
