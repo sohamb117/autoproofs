@@ -80,6 +80,15 @@ theorem jordan_lower
   simp only [Module.finrank_pi, Fintype.card_coe] at count rem
   omega
 
+/-- In a ten-term restriction with full nine-dimensional middle output, the
+paired endpoint factors modulo the target span have rank at most one. -/
+theorem residual_rank_at_most_one {J K : Type} [Fintype J] [Fintype K]
+    (P : Matrix J T F) (B : Matrix T K F) (cancel : P * B = 0)
+    (outputRank : 9 ≤ B.rank) (lengthBound : Fintype.card T ≤ 10) : P.rank ≤ 1 := by
+  have budget := Matrix.rank_add_rank_le_card_of_mul_eq_zero cancel
+  omega
+
+#print axioms residual_rank_at_most_one
 #print axioms triangular_cost
 #print axioms jordan_lower
 end ThreeDimensionalQuotient
