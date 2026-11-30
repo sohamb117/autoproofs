@@ -1,0 +1,56 @@
+import Mathlib.Data.Int.Basic
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace IncidenceCertificate
+-- INSERT DATA
+
+def entry (a : Nat → Int) (t i j : Nat) := a (t*9+i*3+j)
+def eta (k : Nat) : Int := #[1,5,19][k]!
+def dot3 (t i : Nat) : Int := (List.range 3).foldl (fun x j => x+entry sb t i j * eta j) 0
+def ip (k : Nat) := #[0,0,1][k%3]!
+def jp (k : Nat) := #[1,2,2][k%3]!
+def syma (k : Nat) := #[0,0,0,1,1,2][k%6]!
+def symb (k : Nat) := #[0,1,2,1,2,2][k%6]!
+
+def dentry (row col : Nat) : Int :=
+  let t := row/3
+  let eval := fun i => if i=syma col then entry sa t (col/6) (symb col)
+    else if i=symb col then entry sa t (col/6) (syma col) else 0
+  dot3 t (jp row) * eval (ip row) - dot3 t (ip row) * eval (jp row)
+
+def zentry (row col : Nat) : Int :=
+  if row < 69 then
+    let t := row/3
+    let val := entry sc t (col%9/3) (col%3)
+    (if ip row=col/9 then dot3 t (jp row)*val else 0) -
+      (if jp row=col/9 then dot3 t (ip row)*val else 0)
+  else
+    if (row-69)/3=col/9 ∧ (row-69)%3=col%3 then 2 * eta (col%9/3) else 0
+
+def coefficient (k : Nat) : Int :=
+  (List.range 23).foldl (fun h t => h+sa (t*9+k/81)*sb (t*9+k/9%9)*sc (t*9+k%9)) 0
+def wanted (k : Nat) : Int :=
+  if k/81%3 = k/27%3 ∧ k/9%3 = k/3%3 ∧ k%3 = k/243 then 4 else 0
+
+def productEntry (n : Nat) (a b : Nat → Int) (i j : Nat) : Int :=
+  (List.range n).foldl (fun s k => s+a (i*n+k)*b (k*n+j)) 0
+
+def allAt (n : Nat) (p : Nat → Bool) := (List.range n).all p
+
+theorem all_coefficients : allAt 729 (fun k => coefficient k == wanted k) = true := by decide
+theorem D_selected : allAt (18*18) (fun k => mD k == dentry dr[k/18]! (k%18)) = true := by decide
+theorem Z_selected : allAt (27*27) (fun k => mZ k == zentry zr[k/27]! (k%27)) = true := by decide
+theorem D_inverse : allAt (18*18) (fun k => productEntry 18 mD hD (k/18) (k%18) ==
+    (if k/18=k%18 then scaleD else 0)) = true := by decide
+theorem Z_inverse : allAt (27*27) (fun k => productEntry 27 mZ hZ (k/27) (k%27) ==
+    (if k/27=k%27 then scaleZ else 0)) = true := by decide
+theorem scales_positive : 0 < scaleD ∧ 0 < scaleZ := by decide
+
+#print axioms all_coefficients
+#print axioms D_selected
+#print axioms Z_selected
+#print axioms D_inverse
+#print axioms Z_inverse
+#print axioms scales_positive
+end IncidenceCertificate
