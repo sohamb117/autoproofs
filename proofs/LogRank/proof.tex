@@ -21,4 +21,57 @@ In dimension seven the two normals $(1,0,0,1,1,-1,-1)$ and $(0,1,1,1,1,1,1)$ att
 s\le 4r\bigl(\lfloor \log_2(r+7)\rfloor+1\bigr).
 \]
 The completion has an $s\times s$ minor of determinant one. Restricting a deterministic protocol for $N$ to the original rows and columns preserves the depth of its protocol tree. Consequently $D(M)\le D(N)$, where $D$ denotes optimal deterministic communication cost. A polylogarithmic bound for the field-independent subclass would therefore prove the full log-rank conjecture. The construction supplies the reduction; the required protocol on that subclass is open.
+\newpage
+{\small AUTOPROOFS / RESEARCH NOTES}\par
+{\LARGE\bfseries Minimum signed rectangle decompositions}\par\medskip
+A signed rectangle decomposition writes a Boolean matrix as a sum of rectangle
+indicators with coefficients $+1$ and $-1$. Write $\operatorname{srr}(M)$
+for the minimum number of terms. Each term has rank at most one over any field.
+Hambardzumyan, Lovett and Shirley proved that a Boolean matrix of real rank $r$
+has a signed decomposition with $O(r\log(r+2))$ terms (CCC 2026, Theorem~2).
+
+\paragraph{A restriction sufficient for log-rank.}
+Every finite Boolean matrix $M$ of real rank $r$ embeds into a Boolean matrix
+$N$ such that, for every field $F$,
+\[
+\operatorname{srr}(N)=\operatorname{rank}_F(N)
+\le 6r\bigl(\lfloor\log_2(r+7)\rfloor+1\bigr).
+\]
+In the factorization $M=C(P-Q)$ from the dissociated-column construction, let
+$s$ be the number of selected columns. Replace each coordinate with three of
+signs $(+,+,-)$. The original row and column coordinates become $(c,0,c)$
+and $(p,q,q)$, so their signed product is $c(p-q)$. Add three marker rows
+$e_1,e_2,(1,1,1)$ and three marker columns $e_1,e_2,(1,0,1)$ for each
+coordinate. All new entries are Boolean. The markers yield a block diagonal
+minor whose $3\times 3$ blocks have determinant $-1$. Thus the $3s$
+displayed terms attain the rank lower bound in every field. Restricting a
+protocol for $N$ to the embedded inputs gives one for $M$ at the same
+tree depth. A polylogarithmic protocol on this restricted class remains open.
+
+\paragraph{The cost of detecting cancellation.}
+For each $n\ge 1$, index rows by subsets $x\subseteq[n]$ and markers $i\in[n]$,
+and columns by markers $j\in[n]$ and subsets $y\subseteq[n]$. The entry is
+$[j\in x]$ on subset--marker pairs, $[i=j]$ on marker pairs, $[i\in y]$ on
+marker--subset pairs, and zero on subset pairs. This matrix has rank $2n$ and
+a public-output protocol using at most $\lceil\log_2 n\rceil+4$ bits.
+
+In one minimum decomposition, the positive rectangle for $k$ includes rows
+$x\ni k$ and marker row $k$, and columns $y\ni k$ and marker column $k$.
+Subtract the rectangle containing only the subset rows and subset columns
+that both contain $k$. On a subset pair, the number of active negative
+rectangles is $|x\cap y|$. Testing whether that number vanishes needs at
+least $n$ bits, since the disjointness matrix on subsets has rank $2^n$.
+The same matrix admits a disjoint all-positive decomposition of size $2n$.
+The example rules out evaluating cancellation as a universally cheap
+intermediate step for a supplied minimum decomposition.
+
+\paragraph{Lean formalization.}
+The two modules below prove these statements, including the protocol bounds
+and the optimality of both decompositions.\par
+{\small\ttfamily OptimalSignedCompletion.lean\qquad CancellationBarrier.lean}\par
+
+\smallskip
+{\small Reference: L. Hambardzumyan, S. Lovett and M. Shirley, \emph{The
+Log-Rank Conjecture: New Equivalent Formulations}, LIPIcs 383 (CCC 2026),
+article 7. DOI 10.4230/LIPIcs.CCC.2026.7.}
 \end{document}
