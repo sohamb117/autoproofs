@@ -9,6 +9,7 @@ import proofs.LucysMoonlight.PairedTernary
 import proofs.LucysMoonlight.TernaryPumping
 import proofs.LucysMoonlight.MainPhaseNegatives
 import proofs.LucysMoonlight.JointOrbit
+import proofs.LucysMoonlight.WeightedTree
 
 -- This standalone audit needs only the new core-Lean module.
 #print axioms Autoproofs.LucysMoonlight.step_eq_halt_iff

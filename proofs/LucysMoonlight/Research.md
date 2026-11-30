@@ -16,6 +16,26 @@ or numerical kernel evaluations is not the main route. The existing finite
 exclusions are constraints on possible constructions, not the intended
 final proof.
 
+`WeightedTree.md` gives an exact weighted outcome word and a rational-tree
+interpretation of its costs. `WeightedTree.lean` proves the local parent/fuel
+identity, the immediate-reset boundary identity, and a closed subtree family:
+the `j`th balanced main point has ancestor eight after `j` parent projections.
+A width-three interval with a common ancestor is preserved at each step;
+this supplies the induction. The proofs use the established main-step and
+reset correspondence and only a two-step base calculation. The unresolved
+construction must relate a reset's numerical node value to its new weighted
+position on the fixed seed-four itinerary. The subtree family still includes
+halting residues and does not supply that relation.
+
+`RecursiveActions.md` constructs the endpoint-reset action on the full
+ternary itinerary tree. Translation `T` and inverse reset `G` have finite
+recursive equations, although the reset action has infinitely many
+sections: on one constant input ray it already generates the full universal
+main word. This is a reviewed mathematical construction, not a Lean theorem
+or a proof of reset closure. It makes the same remaining distinction precise:
+acting on the itinerary of the integer `A` does not locate position `A` in
+the fixed seed-four weighted itinerary.
+
 `PhaseGeometry.md` records a new closed relational invariant: a zero-phase
 shadow separated by at least three from adjacent universal main points
 remains between their successors, with gaps at least seven. The only aligned
