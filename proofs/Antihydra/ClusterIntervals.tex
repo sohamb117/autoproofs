@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\hdr}{\noindent{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\side}[1]{{\large\bfseries #1}\par}
+\begin{document}
+\hdr
+{\LARGE\bfseries How widely must seed-8 even times be spread?}\par\medskip
+Let $h_0=8$, $h_{t+1}=\lfloor3h_t/2\rfloor$, and
+$S_N=\{0\le t<N:h_t\text{ is even}\}$. The length of a nonempty closed
+integer interval $[a,b]$ is $b-a+1$. Put $d_0=\log_3 2=0.63092975\ldots$.
+
+\paragraph{Covering theorem.}
+Fix $K\ge1$ and $c<d_0$. For all sufficiently large $N$, every cover of
+$S_N$ by at most $K$ integer intervals has total length greater than $cN$.
+The threshold may depend on $K$ and $c$. In particular, partitioning
+$[0,N)$ into ten consecutive blocks whose lengths differ by at most one
+eventually puts an even height in at least seven of the ten blocks.
+
+For every fixed $K$, the total length of any $K$ disjoint all-odd runs
+in $[0,N)$ is at most $(1-d_0+o(1))N$: their complement gives a cover
+with at most $K+1$ intervals. Individual runs admit an elementary bound.
+If $r$ consecutive odd heights start at $s$ and $s+r\le N$, then
+\[
+                     2^N<8\cdot3^{N-r}.                         \tag{1}
+\]
+Indeed $2^r\mid (h_s-1)$ on such a run. The recurrence gives
+$2^s h_s\le8\cdot3^s$, hence $2^{s+r}<8\cdot3^s$. Multiply by $2^{N-s-r}$
+and use $2^{N-s-r}\le3^{N-s-r}$.
+
+The covering theorem concerns the positions of even times. The squares,
+for example, have zero natural density but cannot be covered by fixed $K$
+intervals of total length below $N-O(K\sqrt N)$ inside $[0,N)$.
+Antihydra's nonhalting criterion still requires $|S_N|\ge N/3$ at every prefix.
+
+\paragraph{The seed identity.}
+Write $y_t=h_t-1$, so $y_0=7$ and $2y_{t+1}=3y_t+\mathbf1_{t\in S_N}$
+for $t<N$. With $W_t=2^t3^{N-1-t}$,
+\[
+                7\cdot3^N+\sum_{t\in S_N}W_t=2^Ny_N.             \tag{2}
+\]
+If $S\ne\varnothing$ has first time $a$ and last time $b$, define
+$C(S)=\sum_{t\in S}W_t$. Factoring the endpoints gives
+\[
+ C(S)=2^a3^{N-1-b}U,\qquad
+ U=\sum_{t\in S}2^{t-a}3^{b-t},\qquad
+ 0<U\le3^{b-a+1}-2^{b-a+1}.                                    \tag{3}
+\]
+The first summand alone is odd, and the last alone is nonzero modulo three.
+Thus $\gcd(U,6)=1$. Extending the geometric sum to every time through $b$
+proves the upper bound, and extending to $N-1$ yields
+$C(S)\le(2/3)^a3^N$.
+
+\newpage
+\hdr
+\side{A height bound for positive coordinates}
+For a positive integer vector $X=(B,w_1,\ldots,w_{D-1})$ with largest
+coordinate $B$, suppose some $w_i$ is a product of powers of two and three.
+Use coordinate forms at infinity and at the prime three. At two use
+$B+\sum w_i$ in place of the first coordinate. The product of the values
+of these forms over the three places, before normalization, is
+\[
+ P=B|B|_3\,\big|B+\textstyle\sum_i w_i\big|_2
+               \prod_i w_i|w_i|_2|w_i|_3 .
+\]
+\textbf{For fixed $D\ge2$ and integer $m\ge1$, there is a constant $A$ such
+that $P^m B\le1$ implies $B\le A w_i$ for every $i$.}
+Here is the deduction from Evertse--Ferretti, Corollary 1.3.
+
+The projective height is $H=B/\gcd(X)$ and equals the product of the local
+maximum norms at infinity, two, and three. Every other prime has a unit
+coordinate by the pure-power hypothesis. Thus $H\le B$ and $B/w_i\le H$.
+The case $H=1$ follows directly. For $H>1$ divide each local form value by
+the maximum norm of the original vector at that place, obtaining ratios
+$q_{iv}\in(0,1]$. The ultrametric inequality also handles the sum at two.
+The product of the normalized ratios is $P/H^D$. Consequently for
+$s_{iv}=\log q_{iv}/\log H$ we have
+\[
+ s_{iv}\le0,\qquad \sum_{i,v}s_{iv}\le-D-1/m.                    \tag{4}
+\]
+
+A finite rounding argument supplies the prescribed individual exponents of
+the corollary. Put $L=6Dm$. The nonnegative integers
+$\lfloor -Ls_{iv}\rfloor$ have sum at least $LD+3D$: (4) supplies
+$LD+6D$ before at most $3D$ units are lost. Retain exactly $LD+3D$
+of these integer units and discard the rest. The retained counts $g_{iv}$
+give $e_{iv}=-g_{iv}/L$ with $s_{iv}\le e_{iv}\le0$ and
+$\sum e_{iv}=-D-1/(2m)$. Each retained count lies between $0$ and $LD+3D$,
+so only finitely many exponent systems arise.
+
+For each system, apply the published corollary with field $\mathbb Q$,
+places $\infty,2,3$, dimension $D$, and $\varepsilon=1/(2m)$.
+The forms at every place are independent and consist of coordinates and
+their sum. The exceptional proper space is given by (1.7) of that paper.
+It requires at least one nonempty coordinate subset to sum to zero.
+Positivity excludes this alternative. The remaining heights belong to
+finitely many bounded intervals for each exponent system, making $H$,
+and therefore every $B/w_i$, bounded in terms of $D,m$.
+
+\newpage
+\hdr
+\side{Applying the height bound to the actual orbit}
+Partition $S_N$ into $k\le K$ nonempty groups with total span
+$s=\sum_i(b_i-a_i)$, writing $C_i=C(S_i)$. In (2), split $7\cdot3^N$
+into $B=6\cdot3^N$ and an extra coordinate $3^N$. All coordinates are
+positive, $B$ is largest, and the extra coordinate supplies a pure power
+for the projective height formula. The sum at two is $2^Ny_N$. By (3),
+$C_i|C_i|_2|C_i|_3=U_i\le3^{b_i-a_i+1}$. The pure coordinate contributes
+one and $B|B|_3\le6$. Hence
+\[
+                       P\le7\cdot 3^{k+s}2^{-N}.                   \tag{5}
+\]
+Take nonnegative integers $p,q$ with $q>0$ and $3^p<2^q$. Suppose
+$qs\le pN$ for unbounded $N$. Put $R=3^p/2^q<1$. Choose $j\ge1$
+with $3R^j<1$ and set $m=qj$. Equation (5) gives
+\[
+                   P^mB\le 6(7\cdot3^k)^m(3R^j)^N .
+\]
+For large $N$ this is below one. Fixing $k$ along a subsequence is
+permitted because $k\le K$.
+
+Let $t$ be the last even time in the prefix and $a$ the first time in
+the group containing $t$. The preceding height bound gives
+$6\cdot3^N\le A C_i\le A(2/3)^a3^N$, so $a$ is bounded. Therefore
+$t\le s+O_{K,p,q}(1)$. The final $N-t-1$ heights are odd; applying (1)
+gives $2^N\le8\cdot3^{t+1}$. Combining,
+\[
+                 2^N\le O_{K,p,q}(1)\,3^s .
+\]
+Raising this to the $q$th power contradicts $3^p<2^q$ and $qs\le pN$
+as $N\to\infty$. Since rational $p/q$ can approach $d_0$ from below,
+the span bound follows.
+
+For a cover by intervals, assign each even time to one containing interval
+and discard empty groups. Each group spans at most its interval length
+minus one. The Lean proof works first with even endpoints $2n$ and applies
+this observation to $2\lfloor N/2\rfloor$ for every $N$: the endpoint
+allowance in interval length absorbs the one possible omitted position.
+
+\paragraph{Verification scope.}
+\texttt{ClusterIntervals.lean} proves the interval-cover theorem for all
+rational comparisons $3^p<2^q$ and the explicit six-interval exclusion.
+Its sole external input is the stated rational, variable-exponent
+specialization of the published finite-interval theorem in
+\texttt{ClusterEF.lean}. The recurrence, exact valuations, product estimates,
+rounding, and (1) are proved in Lean. No additional axiom is declared.
+
+\paragraph{Reference.} J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+Annals of Mathematics 177 (2013), 513--590, Corollary 1.3 and (1.7).
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{Publisher's PDF}.
+\end{document}
