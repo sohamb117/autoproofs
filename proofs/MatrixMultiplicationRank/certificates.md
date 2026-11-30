@@ -27,3 +27,9 @@ A separate search lets one whole factor vary over the rationals in each of the 2
 The Lean module proves the interpolation and deletion criteria over fields and a fixed-entry obstruction for residual matrices of rank one. The archive includes the exact Python-FLINT and finite-field searches, the complete-formula interpolation and walk experiments, their verification levels, and reproduction instructions. Its SHA-256 is `b706ea3107ce1a7f818ad75db69cf34d95828148e2bb0cb0279f73a5a9380cf3`. [Lean module](WholeInterpolation.lean) · [Search replay](replays/matrix-rank-whole-tensor-search.tar.gz)
 
 The [two-product replacement search and dyadic residue study](dyadic-and-pair-core.md) records a characteristic-zero exclusion for all 329,560,077 deletion-and-pair choices in the corpus, together with a kernel-checked necessary condition on rational formulas with exactly two 2-adic poles.
+
+| Follow-up | Verified scope |
+| --- | --- |
+| [Three-product replacements](three-product-core.md) | All 9,067,520 marked triples in 256 selected formulas fail. The replacement core may have complex border rank three. |
+| [Three equal 2-adic poles](three-poles.md) | The residue is a restriction of three-dimensional square-zero algebra multiplication. All 2,095 eligible corpus examples were checked. |
+| [Rational basis changes](isotopy-obstructions.md) | A marked cycle invariant forces a nonintegral tensor coordinate at two under every indicated rational basis change in 3,785 formulas. |
