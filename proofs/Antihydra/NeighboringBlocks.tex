@@ -15,9 +15,8 @@
 Write $h_0=8$, $h_{i+1}=\lfloor3h_i/2\rfloor$, $y_i=h_i-1$ and
 $b_i=y_i\bmod 2$. Then $2y_{i+1}=3y_i+b_i$, and
 $E(N)=\sum_{i<N}b_i$ counts even heights. Nonhalting requires
-$3E(N)\ge N$ for every $N$. This note gives an exact modular criterion
-for this count and an exponential estimate for translates of a numerical
-interval. Whether the particular seed meets the count for every prefix remains open.
+$3E(N)\ge N$ for every $N$. Two residues determine the parity trace. Once the first round is given,
+its numerical interval admits at most four compatible traces at every half-length $d\ge7$. Whether the particular seed meets the count for every prefix remains open.
 
 \sect{Recovering the whole prefix}
 For a binary word $w$ of length $n=2d+2$, set
@@ -130,4 +129,61 @@ fixed-start implication. \texttt{AcceleratedNeighborExample} checks the
 one-bit exclusion. The modules use only standard Lean axioms. The numerical
 counts of ten and one in the illustration can also be obtained by
 enumerating the 176 supports of size at most three.
+\newpage
+\normalsize\rightskip=0pt plus .5pt\relax
+\sect{Four candidates in the actual first-round interval}
+The first bit is $b_0=1$, and $y_1=11$. For $n=2d+2$, take an integer
+$z$ in the resulting band
+\[
+  11\,3^{n-1}\le 2^{n-1}z,\qquad
+  2^{n-1}z+2^{n-1}\le12\,3^{n-1}.
+\]
+A candidate consists of such a $z$ and a binary word $w$ beginning with one
+whose adjacent residues equal the numerical pair from $z$ and $\lfloor4z/9\rfloor$.
+The condition $7\le\lfloor4z/9\rfloor$ holds throughout this band for $d\ge7$.
+
+\textbf{Theorem.} For every $d\ge7$ there are at most four candidates.
+Every candidate agrees with the seed on its first $d$ bits. Exactly one
+candidate has the correct two-step suffix, and it is the actual word and
+terminal height. The bound of four is attained at $d=11$.
+
+For a prefix of length $L$, define its affine numerator contribution
+$S_L=\sum_{i<L}2^i3^{L-1-i}w_i$. Put $p=Q_{d+1}$, $q=Q_d$,
+$v=2^d$ and
+\[
+\begin{aligned}
+ X&=2^{2d}\lfloor4z/9\rfloor-7\cdot 3^{2d}-S_{2d},\\
+ Y&=2^n z-7\cdot3^n-S_n,\qquad
+ e=4z-9\lfloor4z/9\rfloor-3w_{2d}-2w_{2d+1}.
+\end{aligned}
+\]
+The residue conditions give $q\mid X$ and $p\mid Y$. Direct expansion gives
+$Y=9X+v^2e$. Since $p=3q+v$ and $p$ is coprime to $v$, writing $X=qk$ gives
+$p\mid3k-ve$. Thus for an integer $l$,
+\[
+    Y=p(ve+3ql),\qquad 3\mid ve+pl. 
+\]
+The known first bit and its band imply $|Y|\le6(3^d)^2$. Also $-5\le e\le8$.
+For $d\ge7$, $3^d\ge16\cdot2^d$ gives
+$6(3^d)^2+8pv<3pq$. It follows that $|3pql|<3pq$, hence $l=0$.
+Therefore $Y=pve$ and $3\mid e$. The four possibilities are $-3,0,3,6$.
+
+For fixed $e$, the identity fixes $S_n\bmod 2^n$. This determines all
+$w_i$ in order, because the coefficient of $w_i$ is an odd multiple
+of $2^i$. It then fixes $z$. Furthermore $2^d\mid Y$, so reduction
+modulo $2^d$ recovers the same first $d$ bits as the actual trace, whose
+affine discrepancy vanishes. The actual two-step recurrence has $e=0$.
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+Two-step defect $e$ & $-3$ & $0$ & $3$ & $6$\\ \hline
+Terminal height $z$ at $d=11$ & 132314 & 132386 & 132648 & 132855\\
+Number of ones in the 24-bit word & 19 & 14 & 15 & 18
+\end{tabular}
+\end{center}
+The modules \texttt{AcceleratedNeighborDescent} and \texttt{AcceleratedNeighborFour}
+prove the lift, the four-candidate bound and its sharpness, first-half
+agreement, and uniqueness at zero defect, all without external hypotheses.
+The remaining density question concerns the number of ones in the second
+half of the zero-defect candidate at every scale.
 \end{document}
