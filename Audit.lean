@@ -55,3 +55,11 @@ import Autoproofs
 #print axioms Autoproofs.Poisson.Witness.extend
 #print axioms Autoproofs.Poisson.counterexample
 #print axioms Autoproofs.Poisson.poisson_conjecture_false
+
+#print axioms Autoproofs.LucysMoonlight.step_eq_halt_iff
+#print axioms Autoproofs.LucysMoonlight.checkpoint_large
+#print axioms Autoproofs.LucysMoonlight.checkpoint_size
+#print axioms Autoproofs.LucysMoonlight.live_prefix
+#print axioms Autoproofs.LucysMoonlight.blank_halting_time_lower_bound
+#print axioms Autoproofs.LucysMoonlight.zero_phase_conjugacy
+#print axioms Autoproofs.LucysMoonlight.main_affine_identity

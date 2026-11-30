@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\halt}{\mathrm{HALT}}
+\begin{document}
+{\small Racheline's six-state Busy Beaver machine}\par
+{\LARGE\bfseries Lucy's Moonlight: a verified prefix and a lower bound\par}
+\smallskip
+
+\textbf{Status: unresolved.} This work does not prove that Lucy's Moonlight
+halts or that it runs forever. It certifies a finite prefix of the published
+arithmetic reduction and a lower bound on any possible halting time in that
+reduction. The checkpoint itself was already reported by Shawn Ligocki.
+
+The machine is
+\begin{center}
+\texttt{1RB0RD\_0RC1RE\_1RD0LA\_1LE1LC\_1RF0LD\_-{}-{}-0RA}.
+\end{center}
+Here \texttt{-{}-{}-} is an undefined, halting instruction. Ligocki's configuration
+family is
+\[
+ C(a,b)=0^\infty(1011)^a1^b10\,\mathrm{C}{>}\,0^\infty,
+ \qquad a,b\in\mathbb N.
+\]
+The blank tape reaches \(C(0,0)\) after two machine steps. Write
+\(b=3q+r\), \(0\le r<3\). The following arithmetic map \(f\) advances between
+these configurations; one application generally represents many machine steps.
+\[
+\begin{array}{ccl}
+\text{Condition}& &f(a,b)\\\hline
+a=0,\ r=0 &&(2q,8)\\
+a=0,\ r=1\text{ or }2 &&(0,8q+5)\\
+a\ge1,\ r=0 &&(a-1,8q+6)\\
+a=1,\ r=1 &&\halt\\
+a=1,\ r=2 &&(2q+4,8)\\
+a\ge2,\ r=1 &&(a-2,8q+16)\\
+a\ge2,\ r=2 &&(a-2,8q+22).
+\end{array}
+\]
+Set \(f(\halt)=\halt\). The open arithmetic question is whether
+\(f^n(0,0)=\halt\) for some \(n\). The external formalizations cited below
+establish the connection with the machine. This repository's new Lean file
+defines and reasons about \(f\); it does not reprove that connection.
+
+\textbf{Theorem (certified prefix and lower bound).} There is an explicit
+integer \(A>8\cdot10^{2901}\) such that
+\[
+ f^{6822}(0,0)=(A,8).
+\]
+If \(f^n(0,0)=\halt\), then
+\[
+ n>6822+4\cdot10^{2901}.
+\]
+Both statements are checked by Lean 4.19's kernel. They are statements about
+arithmetic transitions, not an exact raw-machine running time.
+
+\textbf{Proof.} Evaluation of the map gives the following checkpoints:
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Macro transitions from \((0,0)\)&First counter&Second counter\\
+\midrule
+1&0&8\\
+3&14&8\\
+11&11292&8\\
+6822&\(A\)&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full decimal value of \(A\) is stored as \texttt{checkpointCounter} in
+\texttt{Proof.lean} and in \texttt{checkpoints.json}. Lean checks the
+6,822-step equality by kernel reduction, using \texttt{decide +kernel} rather
+than native evaluation. A separate reduction checks \(A>8\cdot10^{2901}\).
+The decimal value has 2,902 digits, begins \texttt{8282581182265963777660116067041084},
+and has SHA-256 (ASCII decimal digits, without a trailing newline)
+\begin{center}\small\ttfamily
+d67acfaca1cad74beb1e9039010e0a035219\\
+11bcd2b513cf0061180728829806.
+\end{center}
+The hash identifies the Python artifact; it is not used as proof evidence
+by Lean.
+
+For a general state with \(a\ge2\), a transition cannot halt or reset and
+decreases \(a\) by at most two. Induction on \(k\) therefore proves
+\[
+ 2k\le a\quad\Longrightarrow\quad
+ f^k(a,b)=(a',b')\ \text{for some }a',b',\quad a\le a'+2k.
+\]
+In particular, the next \(4\cdot10^{2901}\) transitions from \((A,8)\)
+remain live. Composition with the certified prefix gives a live state at
+\(6822+4\cdot10^{2901}\). Since \(\halt\) is absorbing, halting cannot have
+occurred at any earlier index. This proves the bound.
+
+\textbf{An exact but limited acceleration.} During the main phase, the
+second-counter rule can be written
+\[
+ T(b)=\frac{8b+c_r}{3},\qquad
+ (c_0,c_1,c_2)=(18,40,50),\qquad r=b\bmod3.
+\]
+Fix a residue \(r\) and put \(u=5b+c_r\). As long as this branch remains
+applicable,
+\[
+ u'=5T(b)+c_r=\frac83u.
+\]
+Moreover, \(3\mid u\) is equivalent to \(b\equiv r\pmod3\). Consequently,
+the maximum number of consecutive uses of this residue rule is
+\(v_3(5b+c_r)\), unless the first counter reaches a boundary earlier.
+Let \(d_0=1\), \(d_1=d_2=2\). For
+\[
+ k\le \min\bigl(v_3(5b+c_r),\lfloor a/d_r\rfloor\bigr)
+\]
+one may replace these \(k\) main transitions by
+\[
+ (a,b)\longmapsto
+ \left(a-kd_r,\frac{8^k((5b+c_r)/3^k)-c_r}{5}\right).
+\]
+The quotient is integral: \(8\equiv3\pmod5\). The implementation in
+\texttt{search.py} also truncates at its step budget. It is optional and
+disabled by default. This batching argument is proved algebraically here
+and tested against ordinary iteration; the complete batching routine is not
+a Lean-certified evaluator.
+
+In an exploratory 100,000-step run, batching combined about 1.5 transitions
+per evaluation; the longest batch had length ten. It was slower than
+ordinary Python iteration. Neither these measurements nor a finite test
+can predict the outcome of the enormous next phase.
+
+\textbf{Why a fixed residue table is insufficient by itself.} For the
+unrestricted auxiliary map \(T\) above, let \(m,t,b\in\mathbb N\). Then,
+for \(0\le j\le m\),
+\[
+ T^j(b+3^m t)=T^j(b)+8^j3^{m-j}t.
+\]
+To prove this, use induction on \(j\). Before the \(m\)-th iteration,
+the two arguments differ by a multiple of three, so they select the same
+branch; the difference is multiplied by \(8/3\). At \(j=m\), varying
+\(t\) over \(0,1,2\) gives all three residues modulo three because \(8^m\)
+is coprime to three. Thus \(b\bmod3^m\) determines the next \(m\) main
+branches, but cannot in general determine the following branch. This
+observation does not rule out a deeper argument for the particular orbit
+starting at \(b=8\), or an argument using more information than a fixed
+residue.
+
+An eventually repeating residue word also cannot describe this infinite
+auxiliary main orbit. If a word of positive length \(p\) repeated forever,
+its block endpoints would obey
+\(3^p b_{k+1}=8^p b_k+D\) with the same \(D>0\). Since \(T(b)>b\),
+the integer differences \(\Delta_k=b_{k+1}-b_k\) are positive. Subtracting
+successive block equations gives
+\(3^p\Delta_{k+1}=8^p\Delta_k\). Coprimality would force
+\(3^{pk}\mid\Delta_0\) for every \(k\), which is impossible for a fixed
+positive integer. This excludes a periodic residue-word argument, not
+other forms of compression. These residue arguments are given here
+mathematically and are not formalized in this branch.
+
+\textbf{The zero phase is also a separate issue.} Its update is
+\(Z(b)=8\lfloor b/3\rfloor+5\), used while \(3\nmid b\). Translating by
+three gives
+\[
+ Z(b)+3=8\left\lfloor\frac{b+3}{3}\right\rfloor,
+ \qquad 3\mid(b+3)\ \Longleftrightarrow\ 3\mid b.
+\]
+These two identities are proved in Lean. After one such update, write
+\(b+3=8y\). Subsequent zero-phase updates become
+\(y\mapsto\lfloor8y/3\rfloor\), with exit precisely when \(3\mid y\).
+Growth of \(y\) alone does not prove that this exit occurs. No universal
+zero-phase termination claim is assumed here.
+
+\textbf{Verification and remaining gap.} \texttt{Proof.lean} imports only
+Lean's core \texttt{omega} tactic, so its checks do not require the mathlib
+cache. The main theorem is \texttt{blank\_halting\_time\_lower\_bound}
+in the namespace \texttt{Autoproofs.LucysMoonlight}.
+The local \texttt{Audit.lean} prints its axioms and those of the checkpoint
+and supporting results. There are no \texttt{sorry} placeholders or
+extra axioms in this development.
+
+From the repository root:
+\begin{verbatim}
+lake build proofs.LucysMoonlight.Proof
+lake env lean proofs/LucysMoonlight/Audit.lean
+python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
+python proofs/LucysMoonlight/search.py \
+  --verify proofs/LucysMoonlight/checkpoints.json
+python proofs/LucysMoonlight/search.py --accelerate
+\end{verbatim}
+The tests include an independent raw-machine interpreter checking every
+macro-rule branch at small counters. These finite tests supplement the
+implementation; they do not replace the cited universal simulation proofs.
+Budget exhaustion and size limits always report \texttt{unresolved}, never
+nonhalting. Rebuild this PDF with \texttt{latexmk -pdf proof.tex} in its folder.
+
+To decide the machine, one still needs a proof that its specific orbit
+eventually uses the halting branch, or a proof that it avoids that branch
+forever. A probability-one heuristic is not such a proof. The finite
+checkpoint, lower bound, and acceleration above do not supply that missing
+argument.
+
+\textbf{Sources.} Checked November 30, 2026.
+\begin{itemize}
+\item Shawn Ligocki,
+\href{https://www.sligocki.com/2025/04/21/lucys-moonlight.html}{Lucy's Moonlight: The 5\% Champion},
+April 21, 2025: the macro rules, known checkpoint, and explicitly probabilistic
+halting discussion. The percentage refers to the champion at the time of
+the article, not the current champion.
+\item \href{https://wiki.bbchallenge.org/wiki/Lucy\%27s_Moonlight}{BusyBeaverWiki},
+Lucy's Moonlight: machine provenance and open question.
+\item \href{https://github.com/rwst/bbchallenge/blob/main/1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA/machine.lean}{rwst/bbchallenge, machine.lean}:
+formal macro rules and \texttt{tm\_halt\_iff\_math}; inspected blob
+\texttt{0a0159384da9f7f091494f3d09e5b31aa46f9d3f}. Its Lean toolchain
+differs from this repository's.
+\item \href{https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_HHH0RA.lean}{google-deepmind/cryptids, Lucy's Moonlight acceleration}:
+additional formal reductions and halting equivalences. These equivalences
+do not assert that the blank-tape machine halts.
+\end{itemize}
+\end{document}
