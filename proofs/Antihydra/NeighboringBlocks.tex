@@ -174,6 +174,14 @@ of $2^i$. It then fixes $z$. Furthermore $2^d\mid Y$, so reduction
 modulo $2^d$ recovers the same first $d$ bits as the actual trace, whose
 affine discrepancy vanishes. The actual two-step recurrence has $e=0$.
 
+Two middle bits also distinguish every candidate. If two words agree at
+$d$ and $d+1$, their first $d+2$ bits agree. Subtraction of their lifts
+modulo $2^{d+2}$ then gives $4\mid p(e-e')$. Since $p$ is odd, $e=e'$
+among the four allowed defects. Thus a word that extends to another
+candidate at half-length $d+2$ is already the genuine seed word at
+half-length $d$, because the longer candidate agrees with the seed
+through index $d+1$.
+
 \begin{center}
 \begin{tabular}{r|rrrr}
 Two-step defect $e$ & $-3$ & $0$ & $3$ & $6$\\ \hline
@@ -181,9 +189,11 @@ Terminal height $z$ at $d=11$ & 132314 & 132386 & 132648 & 132855\\
 Number of ones in the 24-bit word & 19 & 14 & 15 & 18
 \end{tabular}
 \end{center}
+\small\raggedright
 The modules \texttt{AcceleratedNeighborDescent} and \texttt{AcceleratedNeighborFour}
 prove the lift, the four-candidate bound and its sharpness, first-half
-agreement, and uniqueness at zero defect, all without external hypotheses.
+agreement, and uniqueness at zero defect. \texttt{AcceleratedNeighborMiddle} proves the middle-bit
+criterion and the two-scale extension theorem. All three proofs are unconditional.
 The remaining density question concerns the number of ones in the second
 half of the zero-defect candidate at every scale.
 \end{document}
