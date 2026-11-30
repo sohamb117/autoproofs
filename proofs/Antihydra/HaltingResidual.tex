@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries A real residual threshold for seed-eight halting}\par
+Let $h_0=8$, $h_{n+1}=\lfloor 3h_n/2\rfloor$, and let $e_n$ be one
+when $h_n$ is even and zero otherwise. The machine halts when
+$c_n=3\sum_{j<n}e_j-n$ first becomes negative. Set
+\[
+ q=2/3,\qquad \xi=\lim_{n\to\infty}q^nh_n,\qquad
+ f_n=\{\xi(3/2)^n\},\qquad Q_n=(3/2)^{c_n}f_n .
+\]
+The exact seed identities give $0<f_n<1$ and $3f_n=e_n+2f_{n+1}$.
+Then
+\[
+       \boxed{\ \exists t\colon Q_t\le9/19
+                    \quad\Longrightarrow\quad
+                    \exists n\colon c_n<0.\ }
+\]
+The hypothesis may be checked at a time with positive credit.
+At the initial time $Q_0=f_0$ lies between $0.864177262056$ and
+$0.864177262057$. Whether the threshold is ever reached remains open.
+
+\sect{Why the threshold forces a negative credit}
+Write $D_n=9/19-Q_n$. An odd height decreases the credit by one
+and multiplies $f_n$ by $3/2$, so $D_{n+1}=D_n$. At an even height,
+the exact recurrence is
+\[
+      D_{n+1}=\frac{27}{8}D_n+
+                       \frac98\big((3/2)^{c_n}-1\big).
+\]
+If all credits are nonnegative, the final term is nonnegative.
+There are then infinitely many even heights, since $3\sum_{j<n}e_j\ge n$.
+Any strictly positive $D_t$ would grow without bound along these
+even rounds, whereas $D_n<9/19$ for every $n$.
+
+If $D_t=0$ under the same hypothesis, the recurrence keeps $D_n$
+nonnegative thereafter. The strict case forces $D_n=0$ throughout
+that tail, so every subsequent even height must begin at zero credit.
+After any such height the credits are successively $2,1,0$.
+Only the digits $100$ can repeat without a negative credit or an
+even height at positive credit. The seed-eight lag-three separation
+theorem gives a pair $e_j\ne e_{j+3}$ in every window $s\le j<2s$
+with $s\ge16$. This excludes the periodic tail and proves the implication
+also at equality.
+
+\sect{The extremal schedule}
+Iterating the residual recurrence backwards gives
+$f_t=\tfrac13\sum_{j\ge0} e_{t+j}q^j$. Starting with credit $c\ge0$,
+the latest possible next even height under survival has offset $c$.
+The succeeding even heights have offsets at most $c+3,c+6,\ldots$.
+All these upper bounds are attained by taking $c$ odd heights, followed
+by the repeating digits $100$. The minimum residual over those schedules
+is therefore $q^c/[3(1-q^3)]=(9/19)q^c$. The arithmetic exclusion of
+the periodic tail is precisely what gives strict inequality for the
+genuine orbit under survival.
+
+{\small \texttt{HaltingResidual.lean} verifies the update identities and
+both threshold implications in Lean 4.19. The proofs use propositional
+extensionality, classical choice and quotient soundness.\par}
+\end{document}
