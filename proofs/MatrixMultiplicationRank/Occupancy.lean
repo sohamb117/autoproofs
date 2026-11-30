@@ -45,6 +45,29 @@ two distinct lines. The first two summands count disjoint sets of terms. -/
 theorem two_lines (a b g : ℕ) (inside : a+b ≤ g) (capacity : g ≤ 11)
     (equality : g=11 → a≤4 ∧ b≤4) : a+b ≤ 10 := by omega
 
+/-- A simple pair expanded in pairs whose second factors form a basis can use
+only basis indices with the same projective first factor. -/
+theorem paired_basis_directions {H V A : Type*} [Fintype H] [DecidableEq H]
+    [AddCommGroup V] [Module F V] [AddCommGroup A] [Module F A]
+    (b : Basis H F V) (u : H → A) (a : A) (c : V) (k : H → F)
+    (paired : ∀ l : V →ₗ[F] F, l c • a = ∑ i, (k i * l (b i)) • u i)
+    (j : H) (used : b.repr c j ≠ 0) : ∃ s : F, a = s • u j := by
+  have eq := paired (b.coord j)
+  have coeff : b.repr c j • a = k j • u j := by
+    simpa [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply, mul_ite, ite_smul] using eq
+  refine ⟨(b.repr c j)⁻¹ * k j, ?_⟩
+  calc
+    a = (b.repr c j)⁻¹ • (b.repr c j • a) := by rw [smul_smul,inv_mul_cancel₀ used,one_smul]
+    _ = _ := by rw [coeff,smul_smul]
+
+/-- In the two-direction case each group's common last factor can be
+annihilated separately, leaving an ordinary hyperplane of rank at least 14. -/
+theorem two_classes_of_four (n₁ n₂ : ℕ) (firstCap : n₁ ≤ 4) (secondCap : n₂ ≤ 4)
+    (firstHyperplane : 14 + 1 ≤ 11 + n₂) (secondHyperplane : 14 + 1 ≤ 11 + n₁) :
+    n₁ = 4 ∧ n₂ = 4 := by omega
+
+#print axioms paired_basis_directions
+#print axioms two_classes_of_four
 #print axioms outside_budget
 #print axioms line_capacity
 #print axioms plane_capacity
