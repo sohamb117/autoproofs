@@ -1,0 +1,21 @@
+# Certificates for selected subsums of 3 × 3 matrix multiplication
+
+These are local results about subsums of known 23-product formulas. The unrestricted 22-product problem over the rationals remains open.
+
+| Input | Verified conclusion | Files |
+| --- | --- | --- |
+| 49 particular nine-product subsums | Each has complex border rank exactly nine. The list includes the 24 subsums covered by the earlier ordinary-rank proof and 25 additional subsums. | [Rank and closure lemmas](KoszulBound.lean), [49 concrete certificates](KoszulCertificates.lean), [full replay and source data](replays/matrix-rank-49-border-certificates.tar.gz) |
+| 212 particular subsums of length nine, ten or eleven | Each has its original length as exact tensor rank over both F₂ and F₃. For each of these integral tensors, any one-product-shorter rational formula must have a common coefficient denominator divisible by six. | [General theorems](FibreCriterion.lean), [binary replay](FiniteFibreReplay.lean), [ternary replay](TernaryFibreReplay.lean), [full replay and source data](replays/finite-field-fibre-replay.tar.gz) |
+
+For the first result, a simple tensor contributes at most three to the rank of the selected exterior flattening. Eight products give a matrix of rank at most 24. In each of the 49 cases a selected 25-by-25 minor has nonzero integer determinant. Continuity extends the obstruction to limits of eight-product formulas, and the nine original products give the upper bound. `KoszulCertificates.all_outside` proves the closure obstruction for the embedded input data. Lean's kernel checks the general argument, and `native_decide` checks the 49 projected tensors and scaled integer inverses. The case theorem consequently includes `Lean.ofReduceBool` among its axioms. Two independent integer calculations also verified the determinants.
+
+For the second result, seven general theorems are kernel-checked. Executable Lean programs enumerate the individual cases natively. The binary replay considered 403,252 projective rank-one matrices, and the ternary replay considered 10,022,102. Each excluded shortening for all 212 listed subsums. Independent C++ programs check the same inputs. The archive documents the exact quotient-space criterion and the scope of this computational verification.
+
+Both archives contain reproduction instructions for Lean and mathlib v4.19.0. The following checksums identify the complete packages.
+
+```text
+9e46d95fbdd3e5e21f09ccdbcd868f4520f77736ca2d6ace6128220b27632e89  matrix-rank-49-border-certificates.tar.gz
+7514b68654601bc6d5c71313aefc9f01ec73683da3c8c22811321c30e2f3c113  finite-field-fibre-replay.tar.gz
+```
+
+The inputs come from Andrew Perminov's public dataset of 62,029 rank-23 schemes. Reproduction uses the archive digest and exact term indices recorded in the packages. [Corpus and paper](https://github.com/dronperminov/rank23_3x3_dataset)
