@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\begin{document}
+\hdr {\LARGE\bfseries A two-sided first-harmonic estimate for seed 8}\par
+For $h_0=8$ and $h_{n+1}=\lfloor3h_n/2\rfloor$, let $e_n$ equal one at even
+heights and zero otherwise. Write $E_N=\sum_{n<N}e_n$ and
+$S_N=\#\{0\le n<N:e_n\ne e_{n+1}\}$. Define
+\[
+ \xi=\lim_n(2/3)^nh_n,\quad f_n=\{\xi(3/2)^n\},\quad
+ x_n=\{\xi(3/2)^n/2\},\quad
+ G_N=\sum_{n<N}\left(\cos(2\pi x_n)+\tfrac34\sin(2\pi x_n)\right).
+\]
+For $V(u)=\tfrac92u(1-u)$ the following bounds hold at every $N$:
+\begin{align*}
+ N-\tfrac{37}{25}E_N+V(f_N)-V(f_0)&\le G_N,\\
+ G_N&\le N+\tfrac{3\pi}{2}(f_N-f_0)-S_N/40.
+\end{align*}
+The seed enclosure $0.86417<f_0<0.86418$ gives $V(f_0)<0.529$ and
+$\tfrac{3\pi}{2}(1-f_0)<0.641$. A sufficient condition for $3E_N\ge N$ is
+therefore $G_N\le38N/75-0.529$. A first bad prefix has $3E_N=N-1$, so it must
+satisfy $G_N>38N/75-0.036$. The unconditional upper bound only gives
+$G_N<N+0.641-S_N/40$. The two estimates leave a linear gap.
+
+\sect{The quadratic potential}
+The previously verified identities $3f_n=e_n+2f_{n+1}$ and
+$3x_n=2e_n+f_{n+1}$ hold with $0<f_n<1$. If $e_n=0$, set $t=f_{n+1}$.
+If $e_n=1$, set $t=1-f_{n+1}$. In either case $0<t<1$. Since $V(1-u)=V(u)$,
+\[
+ V(f_{n+1})-V(f_n)=V(t)-V(2t/3)=\tfrac32 t-\tfrac52t^2 .
+\]
+Put $a=2\pi/3$ and $g(x)=\cos(2\pi x)+\tfrac34\sin(2\pi x)$. The local
+lower bounds for $g(x_n)+\tfrac{37}{25}e_n-1-V(f_{n+1})+V(f_n)$
+follow from two one-variable inequalities:
+\[
+ R_\pm(t)=\cos(at)\pm\tfrac34\sin(at)-1-\tfrac32 t+\tfrac52 t^2
+      +\begin{cases}0 &(+),\\3/2&(-).\end{cases}
+\]
+It suffices that $R_+\ge0$ and $R_-\ge1/50$. The certificate on page two
+establishes the stronger inequalities $R_+(t)\ge0.033t$ and $R_-(t)\ge0.024$.
+Summing the local inequalities cancels the intermediate potentials.
+
+\sect{Loss at each switch}
+Write $u=|f_n-e_n|$, $\theta=\pi u$, and $b=3/4$. The two branches both have
+$0\le\theta\le2\pi/3$. The difference
+\[
+ 1-g(x_n)+2b\pi(f_{n+1}-f_n)
+     =1-\cos\theta\ \pm\ b(\theta-\sin\theta)
+\]
+has the plus sign when $e_n=0$. The inequality
+$\sin\theta\ge(\theta/2)(1+\cos\theta)$ follows from
+$\tan(\theta/2)\ge\theta/2$. Hence the difference is at least
+$(1-\pi/4)(1-\cos\theta)$. At a switch,
+$9f_n=3e_n+2e_{n+1}+4f_{n+2}$ gives $u\ge2/9$. Thus
+$1-\cos\theta\ge1-\cos(\pi/6)>1/8$, and $1-\pi/4>1/5$. Summing proves
+the upper bound.
+
+\newpage
+\hdr\sect{Rational certificate on the full interval}
+For $x\ge0$, successive integrations from $0$ of $\cos x\ge1-x^2/2$ give
+\begin{align*}
+ \cos x&\ge1-x^2/2+x^4/24-x^6/720,\\
+ x-x^3/6+x^5/120-x^7/5040&\le \sin x\le x-x^3/6+x^5/120 .
+\end{align*}
+Take $A=2(3.14159)/3<a<B=2(3.14160)/3$. Coefficientwise substitution yields
+$R_+(t)\ge tP_+(t)$ and $R_-(t)\ge P_-(t)$ for $0\le t\le1$, with
+\begin{align*}
+P_+(t)={}&3A/4-3/2 +(5/2-B^2/2)t-B^3t^2/8+A^4t^3/24\\
+          &+A^5t^4/160-B^6t^5/720-B^7t^6/6720,\\
+P_-(t)={}&3/2-(3B/4+3/2)t+(5/2-B^2/2)t^2+A^3t^3/8\\
+          &+A^4t^4/24-B^5t^5/160-B^6t^6/720 .
+\end{align*}
+For each $i=0,\ldots,7$ substitute $t=(i+z)/8$. If the resulting power
+coefficients are $c_j$, its degree-six Bernstein coefficients are
+$b_k=\sum_{j\le k}c_j\binom{k}{j}/\binom6j$. The Bernstein basis is
+nonnegative on $[0,1]$ and sums to one. The smallest $b_k$ across all
+eight intervals is greater than $0.033$ for $P_+$ and greater than $0.024$ for
+$P_-$. The 112 rational comparisons can be reproduced with
+\texttt{python3 MahlerQuadratic.py} using only the Python standard library.
+
+\sect{Scope and scale of the unconditional improvement}
+The seed has infinitely many switches. The effective dyadic lemma in
+\texttt{MahlerLagCounts.lean} gives
+$S_N\ge S_s+k$ whenever $s\ge12$ and $s2^k\le N$. Inserting it into the
+second bound on page one gives an explicit improvement increasing with $N$
+on the very Fourier projection sufficient for safety. The Evertse--Ferretti
+argument in \texttt{MahlerUniformLag.pdf} further gives
+$S_N\gg\log N\log\log N$. These estimates leave the all-time one-third
+density and the machine's halting status open.
+
+The two-sided theorem in this note is proved in writing with the exact rational
+certificate above. The underlying digit identities, seed enclosure and effective
+dyadic switch lemma have Lean 4.19 kernel proofs in this repository.
+\end{document}
