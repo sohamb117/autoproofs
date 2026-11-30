@@ -1,0 +1,1214 @@
+{
+  "even_checkpoint_phases": {
+    "a_max": 10000,
+    "a_min": 0,
+    "a_step": 2,
+    "largest_completed_zero_phase": 20,
+    "modulus_checks": [
+      {
+        "attainable_classes": 1,
+        "classes_with_both_outcomes": 1,
+        "largest_witness_needed": 10,
+        "modulus": 1
+      },
+      {
+        "attainable_classes": 1,
+        "classes_with_both_outcomes": 1,
+        "largest_witness_needed": 10,
+        "modulus": 2
+      },
+      {
+        "attainable_classes": 3,
+        "classes_with_both_outcomes": 3,
+        "largest_witness_needed": 24,
+        "modulus": 3
+      },
+      {
+        "attainable_classes": 2,
+        "classes_with_both_outcomes": 2,
+        "largest_witness_needed": 20,
+        "modulus": 4
+      },
+      {
+        "attainable_classes": 5,
+        "classes_with_both_outcomes": 5,
+        "largest_witness_needed": 42,
+        "modulus": 5
+      },
+      {
+        "attainable_classes": 3,
+        "classes_with_both_outcomes": 3,
+        "largest_witness_needed": 24,
+        "modulus": 6
+      },
+      {
+        "attainable_classes": 7,
+        "classes_with_both_outcomes": 7,
+        "largest_witness_needed": 50,
+        "modulus": 7
+      },
+      {
+        "attainable_classes": 4,
+        "classes_with_both_outcomes": 4,
+        "largest_witness_needed": 30,
+        "modulus": 8
+      },
+      {
+        "attainable_classes": 9,
+        "classes_with_both_outcomes": 9,
+        "largest_witness_needed": 198,
+        "modulus": 9
+      },
+      {
+        "attainable_classes": 5,
+        "classes_with_both_outcomes": 5,
+        "largest_witness_needed": 42,
+        "modulus": 10
+      },
+      {
+        "attainable_classes": 11,
+        "classes_with_both_outcomes": 11,
+        "largest_witness_needed": 238,
+        "modulus": 11
+      },
+      {
+        "attainable_classes": 6,
+        "classes_with_both_outcomes": 6,
+        "largest_witness_needed": 30,
+        "modulus": 12
+      },
+      {
+        "attainable_classes": 13,
+        "classes_with_both_outcomes": 13,
+        "largest_witness_needed": 344,
+        "modulus": 13
+      },
+      {
+        "attainable_classes": 7,
+        "classes_with_both_outcomes": 7,
+        "largest_witness_needed": 50,
+        "modulus": 14
+      },
+      {
+        "attainable_classes": 15,
+        "classes_with_both_outcomes": 15,
+        "largest_witness_needed": 278,
+        "modulus": 15
+      },
+      {
+        "attainable_classes": 8,
+        "classes_with_both_outcomes": 8,
+        "largest_witness_needed": 70,
+        "modulus": 16
+      },
+      {
+        "attainable_classes": 17,
+        "classes_with_both_outcomes": 17,
+        "largest_witness_needed": 210,
+        "modulus": 17
+      },
+      {
+        "attainable_classes": 9,
+        "classes_with_both_outcomes": 9,
+        "largest_witness_needed": 198,
+        "modulus": 18
+      },
+      {
+        "attainable_classes": 19,
+        "classes_with_both_outcomes": 19,
+        "largest_witness_needed": 910,
+        "modulus": 19
+      },
+      {
+        "attainable_classes": 10,
+        "classes_with_both_outcomes": 10,
+        "largest_witness_needed": 198,
+        "modulus": 20
+      },
+      {
+        "attainable_classes": 21,
+        "classes_with_both_outcomes": 21,
+        "largest_witness_needed": 414,
+        "modulus": 21
+      },
+      {
+        "attainable_classes": 11,
+        "classes_with_both_outcomes": 11,
+        "largest_witness_needed": 238,
+        "modulus": 22
+      },
+      {
+        "attainable_classes": 23,
+        "classes_with_both_outcomes": 23,
+        "largest_witness_needed": 638,
+        "modulus": 23
+      },
+      {
+        "attainable_classes": 12,
+        "classes_with_both_outcomes": 12,
+        "largest_witness_needed": 278,
+        "modulus": 24
+      },
+      {
+        "attainable_classes": 25,
+        "classes_with_both_outcomes": 25,
+        "largest_witness_needed": 1232,
+        "modulus": 25
+      },
+      {
+        "attainable_classes": 13,
+        "classes_with_both_outcomes": 13,
+        "largest_witness_needed": 344,
+        "modulus": 26
+      },
+      {
+        "attainable_classes": 27,
+        "classes_with_both_outcomes": 27,
+        "largest_witness_needed": 896,
+        "modulus": 27
+      },
+      {
+        "attainable_classes": 14,
+        "classes_with_both_outcomes": 14,
+        "largest_witness_needed": 260,
+        "modulus": 28
+      },
+      {
+        "attainable_classes": 29,
+        "classes_with_both_outcomes": 29,
+        "largest_witness_needed": 1124,
+        "modulus": 29
+      },
+      {
+        "attainable_classes": 15,
+        "classes_with_both_outcomes": 15,
+        "largest_witness_needed": 278,
+        "modulus": 30
+      },
+      {
+        "attainable_classes": 31,
+        "classes_with_both_outcomes": 31,
+        "largest_witness_needed": 674,
+        "modulus": 31
+      },
+      {
+        "attainable_classes": 16,
+        "classes_with_both_outcomes": 16,
+        "largest_witness_needed": 320,
+        "modulus": 32
+      },
+      {
+        "attainable_classes": 33,
+        "classes_with_both_outcomes": 33,
+        "largest_witness_needed": 1124,
+        "modulus": 33
+      },
+      {
+        "attainable_classes": 17,
+        "classes_with_both_outcomes": 17,
+        "largest_witness_needed": 210,
+        "modulus": 34
+      },
+      {
+        "attainable_classes": 35,
+        "classes_with_both_outcomes": 35,
+        "largest_witness_needed": 638,
+        "modulus": 35
+      },
+      {
+        "attainable_classes": 18,
+        "classes_with_both_outcomes": 18,
+        "largest_witness_needed": 324,
+        "modulus": 36
+      },
+      {
+        "attainable_classes": 37,
+        "classes_with_both_outcomes": 37,
+        "largest_witness_needed": 1124,
+        "modulus": 37
+      },
+      {
+        "attainable_classes": 19,
+        "classes_with_both_outcomes": 19,
+        "largest_witness_needed": 910,
+        "modulus": 38
+      },
+      {
+        "attainable_classes": 39,
+        "classes_with_both_outcomes": 39,
+        "largest_witness_needed": 1482,
+        "modulus": 39
+      },
+      {
+        "attainable_classes": 20,
+        "classes_with_both_outcomes": 20,
+        "largest_witness_needed": 672,
+        "modulus": 40
+      },
+      {
+        "attainable_classes": 41,
+        "classes_with_both_outcomes": 41,
+        "largest_witness_needed": 1542,
+        "modulus": 41
+      },
+      {
+        "attainable_classes": 21,
+        "classes_with_both_outcomes": 21,
+        "largest_witness_needed": 414,
+        "modulus": 42
+      },
+      {
+        "attainable_classes": 43,
+        "classes_with_both_outcomes": 43,
+        "largest_witness_needed": 978,
+        "modulus": 43
+      },
+      {
+        "attainable_classes": 22,
+        "classes_with_both_outcomes": 22,
+        "largest_witness_needed": 324,
+        "modulus": 44
+      },
+      {
+        "attainable_classes": 45,
+        "classes_with_both_outcomes": 45,
+        "largest_witness_needed": 1472,
+        "modulus": 45
+      },
+      {
+        "attainable_classes": 23,
+        "classes_with_both_outcomes": 23,
+        "largest_witness_needed": 638,
+        "modulus": 46
+      },
+      {
+        "attainable_classes": 47,
+        "classes_with_both_outcomes": 47,
+        "largest_witness_needed": 4122,
+        "modulus": 47
+      },
+      {
+        "attainable_classes": 24,
+        "classes_with_both_outcomes": 24,
+        "largest_witness_needed": 424,
+        "modulus": 48
+      },
+      {
+        "attainable_classes": 49,
+        "classes_with_both_outcomes": 49,
+        "largest_witness_needed": 1672,
+        "modulus": 49
+      },
+      {
+        "attainable_classes": 25,
+        "classes_with_both_outcomes": 25,
+        "largest_witness_needed": 1232,
+        "modulus": 50
+      },
+      {
+        "attainable_classes": 51,
+        "classes_with_both_outcomes": 51,
+        "largest_witness_needed": 1514,
+        "modulus": 51
+      },
+      {
+        "attainable_classes": 26,
+        "classes_with_both_outcomes": 26,
+        "largest_witness_needed": 924,
+        "modulus": 52
+      },
+      {
+        "attainable_classes": 53,
+        "classes_with_both_outcomes": 53,
+        "largest_witness_needed": 3446,
+        "modulus": 53
+      },
+      {
+        "attainable_classes": 27,
+        "classes_with_both_outcomes": 27,
+        "largest_witness_needed": 896,
+        "modulus": 54
+      },
+      {
+        "attainable_classes": 55,
+        "classes_with_both_outcomes": 55,
+        "largest_witness_needed": 1902,
+        "modulus": 55
+      },
+      {
+        "attainable_classes": 28,
+        "classes_with_both_outcomes": 28,
+        "largest_witness_needed": 1024,
+        "modulus": 56
+      },
+      {
+        "attainable_classes": 57,
+        "classes_with_both_outcomes": 57,
+        "largest_witness_needed": 2252,
+        "modulus": 57
+      },
+      {
+        "attainable_classes": 29,
+        "classes_with_both_outcomes": 29,
+        "largest_witness_needed": 1124,
+        "modulus": 58
+      },
+      {
+        "attainable_classes": 59,
+        "classes_with_both_outcomes": 59,
+        "largest_witness_needed": 2124,
+        "modulus": 59
+      },
+      {
+        "attainable_classes": 30,
+        "classes_with_both_outcomes": 30,
+        "largest_witness_needed": 672,
+        "modulus": 60
+      },
+      {
+        "attainable_classes": 61,
+        "classes_with_both_outcomes": 61,
+        "largest_witness_needed": 4014,
+        "modulus": 61
+      },
+      {
+        "attainable_classes": 31,
+        "classes_with_both_outcomes": 31,
+        "largest_witness_needed": 674,
+        "modulus": 62
+      },
+      {
+        "attainable_classes": 63,
+        "classes_with_both_outcomes": 63,
+        "largest_witness_needed": 2142,
+        "modulus": 63
+      },
+      {
+        "attainable_classes": 32,
+        "classes_with_both_outcomes": 32,
+        "largest_witness_needed": 712,
+        "modulus": 64
+      },
+      {
+        "attainable_classes": 65,
+        "classes_with_both_outcomes": 65,
+        "largest_witness_needed": 4302,
+        "modulus": 65
+      },
+      {
+        "attainable_classes": 33,
+        "classes_with_both_outcomes": 33,
+        "largest_witness_needed": 1124,
+        "modulus": 66
+      },
+      {
+        "attainable_classes": 67,
+        "classes_with_both_outcomes": 67,
+        "largest_witness_needed": 2502,
+        "modulus": 67
+      },
+      {
+        "attainable_classes": 34,
+        "classes_with_both_outcomes": 34,
+        "largest_witness_needed": 924,
+        "modulus": 68
+      },
+      {
+        "attainable_classes": 69,
+        "classes_with_both_outcomes": 69,
+        "largest_witness_needed": 2578,
+        "modulus": 69
+      },
+      {
+        "attainable_classes": 35,
+        "classes_with_both_outcomes": 35,
+        "largest_witness_needed": 638,
+        "modulus": 70
+      },
+      {
+        "attainable_classes": 71,
+        "classes_with_both_outcomes": 71,
+        "largest_witness_needed": 2570,
+        "modulus": 71
+      },
+      {
+        "attainable_classes": 36,
+        "classes_with_both_outcomes": 36,
+        "largest_witness_needed": 1076,
+        "modulus": 72
+      },
+      {
+        "attainable_classes": 73,
+        "classes_with_both_outcomes": 73,
+        "largest_witness_needed": 3940,
+        "modulus": 73
+      },
+      {
+        "attainable_classes": 37,
+        "classes_with_both_outcomes": 37,
+        "largest_witness_needed": 1124,
+        "modulus": 74
+      },
+      {
+        "attainable_classes": 75,
+        "classes_with_both_outcomes": 75,
+        "largest_witness_needed": 4212,
+        "modulus": 75
+      },
+      {
+        "attainable_classes": 38,
+        "classes_with_both_outcomes": 38,
+        "largest_witness_needed": 1194,
+        "modulus": 76
+      },
+      {
+        "attainable_classes": 77,
+        "classes_with_both_outcomes": 77,
+        "largest_witness_needed": 2224,
+        "modulus": 77
+      },
+      {
+        "attainable_classes": 39,
+        "classes_with_both_outcomes": 39,
+        "largest_witness_needed": 1482,
+        "modulus": 78
+      },
+      {
+        "attainable_classes": 79,
+        "classes_with_both_outcomes": 79,
+        "largest_witness_needed": 3474,
+        "modulus": 79
+      },
+      {
+        "attainable_classes": 40,
+        "classes_with_both_outcomes": 40,
+        "largest_witness_needed": 1102,
+        "modulus": 80
+      },
+      {
+        "attainable_classes": 81,
+        "classes_with_both_outcomes": 81,
+        "largest_witness_needed": 3670,
+        "modulus": 81
+      },
+      {
+        "attainable_classes": 41,
+        "classes_with_both_outcomes": 41,
+        "largest_witness_needed": 1542,
+        "modulus": 82
+      },
+      {
+        "attainable_classes": 83,
+        "classes_with_both_outcomes": 83,
+        "largest_witness_needed": 5536,
+        "modulus": 83
+      },
+      {
+        "attainable_classes": 42,
+        "classes_with_both_outcomes": 42,
+        "largest_witness_needed": 1168,
+        "modulus": 84
+      },
+      {
+        "attainable_classes": 85,
+        "classes_with_both_outcomes": 85,
+        "largest_witness_needed": 2834,
+        "modulus": 85
+      },
+      {
+        "attainable_classes": 43,
+        "classes_with_both_outcomes": 43,
+        "largest_witness_needed": 978,
+        "modulus": 86
+      },
+      {
+        "attainable_classes": 87,
+        "classes_with_both_outcomes": 87,
+        "largest_witness_needed": 3812,
+        "modulus": 87
+      },
+      {
+        "attainable_classes": 44,
+        "classes_with_both_outcomes": 44,
+        "largest_witness_needed": 1514,
+        "modulus": 88
+      },
+      {
+        "attainable_classes": 89,
+        "classes_with_both_outcomes": 89,
+        "largest_witness_needed": 3492,
+        "modulus": 89
+      },
+      {
+        "attainable_classes": 45,
+        "classes_with_both_outcomes": 45,
+        "largest_witness_needed": 1472,
+        "modulus": 90
+      },
+      {
+        "attainable_classes": 91,
+        "classes_with_both_outcomes": 91,
+        "largest_witness_needed": 4016,
+        "modulus": 91
+      },
+      {
+        "attainable_classes": 46,
+        "classes_with_both_outcomes": 46,
+        "largest_witness_needed": 1580,
+        "modulus": 92
+      },
+      {
+        "attainable_classes": 93,
+        "classes_with_both_outcomes": 93,
+        "largest_witness_needed": 4570,
+        "modulus": 93
+      },
+      {
+        "attainable_classes": 47,
+        "classes_with_both_outcomes": 47,
+        "largest_witness_needed": 4122,
+        "modulus": 94
+      },
+      {
+        "attainable_classes": 95,
+        "classes_with_both_outcomes": 95,
+        "largest_witness_needed": 5794,
+        "modulus": 95
+      },
+      {
+        "attainable_classes": 48,
+        "classes_with_both_outcomes": 48,
+        "largest_witness_needed": 1900,
+        "modulus": 96
+      },
+      {
+        "attainable_classes": 97,
+        "classes_with_both_outcomes": 97,
+        "largest_witness_needed": 4178,
+        "modulus": 97
+      },
+      {
+        "attainable_classes": 49,
+        "classes_with_both_outcomes": 49,
+        "largest_witness_needed": 1672,
+        "modulus": 98
+      },
+      {
+        "attainable_classes": 99,
+        "classes_with_both_outcomes": 99,
+        "largest_witness_needed": 3830,
+        "modulus": 99
+      },
+      {
+        "attainable_classes": 50,
+        "classes_with_both_outcomes": 50,
+        "largest_witness_needed": 2040,
+        "modulus": 100
+      },
+      {
+        "attainable_classes": 101,
+        "classes_with_both_outcomes": 101,
+        "largest_witness_needed": 6412,
+        "modulus": 101
+      },
+      {
+        "attainable_classes": 51,
+        "classes_with_both_outcomes": 51,
+        "largest_witness_needed": 1514,
+        "modulus": 102
+      },
+      {
+        "attainable_classes": 103,
+        "classes_with_both_outcomes": 103,
+        "largest_witness_needed": 3882,
+        "modulus": 103
+      },
+      {
+        "attainable_classes": 52,
+        "classes_with_both_outcomes": 52,
+        "largest_witness_needed": 2224,
+        "modulus": 104
+      },
+      {
+        "attainable_classes": 105,
+        "classes_with_both_outcomes": 105,
+        "largest_witness_needed": 7690,
+        "modulus": 105
+      },
+      {
+        "attainable_classes": 53,
+        "classes_with_both_outcomes": 53,
+        "largest_witness_needed": 3446,
+        "modulus": 106
+      },
+      {
+        "attainable_classes": 107,
+        "classes_with_both_outcomes": 107,
+        "largest_witness_needed": 7556,
+        "modulus": 107
+      },
+      {
+        "attainable_classes": 54,
+        "classes_with_both_outcomes": 54,
+        "largest_witness_needed": 2462,
+        "modulus": 108
+      },
+      {
+        "attainable_classes": 109,
+        "classes_with_both_outcomes": 109,
+        "largest_witness_needed": 4818,
+        "modulus": 109
+      },
+      {
+        "attainable_classes": 55,
+        "classes_with_both_outcomes": 55,
+        "largest_witness_needed": 1902,
+        "modulus": 110
+      },
+      {
+        "attainable_classes": 111,
+        "classes_with_both_outcomes": 111,
+        "largest_witness_needed": 4442,
+        "modulus": 111
+      },
+      {
+        "attainable_classes": 56,
+        "classes_with_both_outcomes": 56,
+        "largest_witness_needed": 1976,
+        "modulus": 112
+      },
+      {
+        "attainable_classes": 113,
+        "classes_with_both_outcomes": 113,
+        "largest_witness_needed": 5754,
+        "modulus": 113
+      },
+      {
+        "attainable_classes": 57,
+        "classes_with_both_outcomes": 57,
+        "largest_witness_needed": 2252,
+        "modulus": 114
+      },
+      {
+        "attainable_classes": 115,
+        "classes_with_both_outcomes": 115,
+        "largest_witness_needed": 4740,
+        "modulus": 115
+      },
+      {
+        "attainable_classes": 58,
+        "classes_with_both_outcomes": 58,
+        "largest_witness_needed": 2912,
+        "modulus": 116
+      },
+      {
+        "attainable_classes": 117,
+        "classes_with_both_outcomes": 117,
+        "largest_witness_needed": 5042,
+        "modulus": 117
+      },
+      {
+        "attainable_classes": 59,
+        "classes_with_both_outcomes": 59,
+        "largest_witness_needed": 2124,
+        "modulus": 118
+      },
+      {
+        "attainable_classes": 119,
+        "classes_with_both_outcomes": 119,
+        "largest_witness_needed": 4702,
+        "modulus": 119
+      },
+      {
+        "attainable_classes": 60,
+        "classes_with_both_outcomes": 60,
+        "largest_witness_needed": 3244,
+        "modulus": 120
+      },
+      {
+        "attainable_classes": 121,
+        "classes_with_both_outcomes": 121,
+        "largest_witness_needed": 5822,
+        "modulus": 121
+      },
+      {
+        "attainable_classes": 61,
+        "classes_with_both_outcomes": 61,
+        "largest_witness_needed": 4014,
+        "modulus": 122
+      },
+      {
+        "attainable_classes": 123,
+        "classes_with_both_outcomes": 123,
+        "largest_witness_needed": 5378,
+        "modulus": 123
+      },
+      {
+        "attainable_classes": 62,
+        "classes_with_both_outcomes": 62,
+        "largest_witness_needed": 2570,
+        "modulus": 124
+      },
+      {
+        "attainable_classes": 125,
+        "classes_with_both_outcomes": 125,
+        "largest_witness_needed": 4500,
+        "modulus": 125
+      },
+      {
+        "attainable_classes": 63,
+        "classes_with_both_outcomes": 63,
+        "largest_witness_needed": 2142,
+        "modulus": 126
+      },
+      {
+        "attainable_classes": 127,
+        "classes_with_both_outcomes": 127,
+        "largest_witness_needed": 5056,
+        "modulus": 127
+      },
+      {
+        "attainable_classes": 64,
+        "classes_with_both_outcomes": 64,
+        "largest_witness_needed": 2018,
+        "modulus": 128
+      }
+    ],
+    "outcomes": {
+      "boundary_reset": 1024,
+      "direct_reset": 1067,
+      "halt": 1011,
+      "zero_reset": 1899
+    },
+    "zero_phase_budget": 1000
+  },
+  "interpretation": [
+    "The tested substitutions fail; larger alphabets, longer images, and other codings remain possible.",
+    "Factor counts and sampled kernels are finite evidence, not a nonautomaticity proof.",
+    "No residue class modulo m<=128 classifies first-phase halt versus reset for all even checkpoint inputs.",
+    "The constrained reset 12 -> 4232 -> HALT refutes the claim that every reset successor avoids a next-phase halt.",
+    "These experiments do not classify the specific 2902-digit checkpoint reached from the blank tape."
+  ],
+  "reset_constraints": {
+    "arbitrary_zero_phase_counterexample": {
+      "limitation": "C(0,16) is an arbitrary state, not asserted reachable from the blank tape or C(a,8)",
+      "macro_prefix": [
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          30,
+          8
+        ]
+      ],
+      "then_first_phase": {
+        "main_steps": 16,
+        "n_mod_3": 2,
+        "outcome": "halt",
+        "remaining_a": 1
+      }
+    },
+    "checkpoint_reset_chains": [
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 0,
+        "successor_a": 14,
+        "successor_phase": {
+          "main_steps": 7,
+          "n_mod_3": 1,
+          "outcome": "direct_reset",
+          "remaining_a": 1
+        }
+      },
+      {
+        "reset_kind": "direct_reset",
+        "start_a": 1,
+        "successor_a": 8,
+        "successor_phase": {
+          "main_steps": 4,
+          "n_mod_3": 0,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 2,
+        "successor_a": 478,
+        "successor_phase": {
+          "main_steps": 279,
+          "n_mod_3": 1,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "direct_reset",
+        "start_a": 3,
+        "successor_a": 28,
+        "successor_phase": {
+          "main_steps": 15,
+          "n_mod_3": 2,
+          "outcome": "halt",
+          "remaining_a": 1
+        }
+      },
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 4,
+        "successor_a": 1502,
+        "successor_phase": {
+          "main_steps": 902,
+          "n_mod_3": 0,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 6,
+        "successor_a": 11102,
+        "successor_phase": {
+          "main_steps": 6689,
+          "n_mod_3": 1,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "boundary_reset",
+        "start_a": 8,
+        "successor_a": 592,
+        "successor_phase": {
+          "main_steps": 348,
+          "n_mod_3": 2,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 9,
+        "successor_a": 4222,
+        "successor_phase": {
+          "main_steps": 2553,
+          "n_mod_3": 1,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "zero_reset",
+        "start_a": 11,
+        "successor_a": 11278,
+        "successor_phase": {
+          "main_steps": 6797,
+          "n_mod_3": 0,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "direct_reset",
+        "start_a": 12,
+        "successor_a": 4232,
+        "successor_phase": {
+          "main_steps": 2558,
+          "n_mod_3": 2,
+          "outcome": "halt",
+          "remaining_a": 1
+        }
+      },
+      {
+        "reset_kind": "direct_reset",
+        "start_a": 14,
+        "successor_a": 11292,
+        "successor_phase": {
+          "main_steps": 6807,
+          "n_mod_3": 2,
+          "outcome": "zero_or_boundary",
+          "remaining_a": 0
+        }
+      },
+      {
+        "reset_kind": "boundary_reset",
+        "start_a": 15,
+        "successor_a": 30116,
+        "successor_phase": {
+          "main_steps": 18107,
+          "n_mod_3": 1,
+          "outcome": "direct_reset",
+          "remaining_a": 1
+        }
+      }
+    ],
+    "least_a_14_mod_16_halting_in_first_phase": 30,
+    "limitation": "zero-reset successors tested here do not establish a universal closure theorem; reset is not nonhalting"
+  },
+  "residue_word": {
+    "factor_complexity": {
+      "1": 3,
+      "10": 23439,
+      "12": 29128,
+      "16": 29967,
+      "2": 9,
+      "24": 29977,
+      "3": 27,
+      "4": 81,
+      "6": 729,
+      "8": 6488
+    },
+    "sampled_kernels": {
+      "2": [
+        {
+          "depth": 1,
+          "distinct_samples": 2,
+          "sample_length": 32,
+          "subsequences": 2
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 4,
+          "sample_length": 32,
+          "subsequences": 4
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 8,
+          "sample_length": 32,
+          "subsequences": 8
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 16,
+          "sample_length": 32,
+          "subsequences": 16
+        }
+      ],
+      "3": [
+        {
+          "depth": 1,
+          "distinct_samples": 3,
+          "sample_length": 32,
+          "subsequences": 3
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 9,
+          "sample_length": 32,
+          "subsequences": 9
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 27,
+          "sample_length": 32,
+          "subsequences": 27
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 81,
+          "sample_length": 32,
+          "subsequences": 81
+        }
+      ],
+      "4": [
+        {
+          "depth": 1,
+          "distinct_samples": 4,
+          "sample_length": 32,
+          "subsequences": 4
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 16,
+          "sample_length": 32,
+          "subsequences": 16
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 64,
+          "sample_length": 32,
+          "subsequences": 64
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 256,
+          "sample_length": 32,
+          "subsequences": 256
+        }
+      ],
+      "8": [
+        {
+          "depth": 1,
+          "distinct_samples": 8,
+          "sample_length": 32,
+          "subsequences": 8
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 64,
+          "sample_length": 32,
+          "subsequences": 64
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 512,
+          "sample_length": 32,
+          "subsequences": 512
+        }
+      ]
+    },
+    "substitution_search": {
+      "alphabet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "initial_image_min_length": 2,
+      "length_vectors_tested": 3840,
+      "max_image_length": 16,
+      "prefix_length": 10000,
+      "scope": "prolongable fixed points directly on the observed alphabet; no hidden coding",
+      "surviving_candidates": []
+    }
+  },
+  "scope": "finite experiments in the published macro map; no halting decision or new TM correspondence proof",
+  "status": "unresolved",
+  "universal_main_orbit": {
+    "checkpoint_indices_covered_exclusive": 49971,
+    "initial_n": 4,
+    "residue_prefix": "112202110102122221200112222221200000111021010111111012201221010021201111101201021110211111021202221020110121201001202100",
+    "residue_terms": 30000
+  },
+  "weight_word": {
+    "factor_complexity": {
+      "1": 2,
+      "10": 1001,
+      "12": 3506,
+      "16": 16831,
+      "2": 4,
+      "24": 29671,
+      "3": 8,
+      "4": 16,
+      "6": 64,
+      "8": 256
+    },
+    "sampled_kernels": {
+      "2": [
+        {
+          "depth": 1,
+          "distinct_samples": 2,
+          "sample_length": 32,
+          "subsequences": 2
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 4,
+          "sample_length": 32,
+          "subsequences": 4
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 8,
+          "sample_length": 32,
+          "subsequences": 8
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 16,
+          "sample_length": 32,
+          "subsequences": 16
+        }
+      ],
+      "3": [
+        {
+          "depth": 1,
+          "distinct_samples": 3,
+          "sample_length": 32,
+          "subsequences": 3
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 9,
+          "sample_length": 32,
+          "subsequences": 9
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 27,
+          "sample_length": 32,
+          "subsequences": 27
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 81,
+          "sample_length": 32,
+          "subsequences": 81
+        }
+      ],
+      "4": [
+        {
+          "depth": 1,
+          "distinct_samples": 4,
+          "sample_length": 32,
+          "subsequences": 4
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 16,
+          "sample_length": 32,
+          "subsequences": 16
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 64,
+          "sample_length": 32,
+          "subsequences": 64
+        },
+        {
+          "depth": 4,
+          "distinct_samples": 256,
+          "sample_length": 32,
+          "subsequences": 256
+        }
+      ],
+      "8": [
+        {
+          "depth": 1,
+          "distinct_samples": 8,
+          "sample_length": 32,
+          "subsequences": 8
+        },
+        {
+          "depth": 2,
+          "distinct_samples": 64,
+          "sample_length": 32,
+          "subsequences": 64
+        },
+        {
+          "depth": 3,
+          "distinct_samples": 512,
+          "sample_length": 32,
+          "subsequences": 512
+        }
+      ]
+    },
+    "substitution_search": {
+      "alphabet": [
+        "1",
+        "2"
+      ],
+      "initial_image_min_length": 2,
+      "length_vectors_tested": 992,
+      "max_image_length": 32,
+      "prefix_length": 10000,
+      "scope": "prolongable fixed points directly on the observed alphabet; no hidden coding",
+      "surviving_candidates": []
+    }
+  }
+}

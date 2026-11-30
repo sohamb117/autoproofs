@@ -1,0 +1,117 @@
+# Lucy's Moonlight — active proof search
+
+**Unresolved.** Neither a halting proof nor a nonhalting proof is established.
+The target is the actual blank-tape machine, not an arbitrary starting state
+of its arithmetic reduction. All numerical step counts below are macro steps
+unless explicitly stated otherwise.
+
+## Certified starting point
+
+`Proof.lean` proves the known fourth checkpoint after 6,822 transitions and
+the lower bound `6822 + 4 * 10^2901` on any arithmetic halting time. The
+2,902-digit counter is stored exactly in Lean and `checkpoints.json`.
+The finite evaluation uses `decide +kernel`; no native-evaluation axiom is
+used. The underlying Turing-machine correspondence is external work cited
+in `proof.tex`, not a theorem imported into this project.
+
+`Structure.lean` adds kernel-checked identities for the main orbit and resets.
+Put `n = b/2` during the main phase. From every checkpoint the same sequence
+starts at `n = 4` and follows
+
+```
+F(3q)   = 8q + 3     cost 1
+F(3q+1) = 8q + 11    cost 2
+F(3q+2) = 8q + 12    cost 2
+```
+
+The cost is subtracted from the first counter. Let `w_j` be the cumulative
+cost before step `j`. A checkpoint with first counter `a` halts in its main
+phase exactly when `a = w_j + 1` and `n_j % 3 = 2`. Reaching `a = w_j`
+instead enters the zero-counter boundary. This weighted-index description
+is used by the experiments; the full characterization is not yet a Lean
+theorem in this branch.
+
+The new formal identities include:
+
+- **Direct reset:** at either direct reset boundary, `2*a_new + 3 = F(n)`.
+  Thus a reset parameter is related to the next value of the universal
+  orbit, rather than being an independent input.
+- **Reset after a zero step:** `a_new % 16 = 14`. This is only a necessary
+  condition. It does not classify what happens in the following phase.
+- **Balanced normalization:** write `x = n+4`. Then `R(3q) = 8q` and
+  `R(3q-1) = R(3q+1) = 8q-1` on the positive domain. In balanced ternary,
+  `x = 3q+d`, the next value is `8q-|d|`. The cost is one for `d=+1` and
+  two otherwise.
+- **Exact residue precision:** `F^k(n + 3^k*t) = F^k(n) + 8^k*t`.
+  This supports finite block tables but does not remove their exponential
+  size as the block length grows.
+- **Contracting inverse:** the balanced map is injective on its image
+  `x % 8 in {0,7}` and has an explicit inverse there. The main cost is one
+  precisely when the next normalized counter is `15` or `39 mod 64`.
+  This verifies the rank of a supplied endpoint, but does not supply the
+  endpoint at an enormous prescribed rank.
+
+## Exact search tools
+
+`search.py` implements the complete published two-counter recurrence. It
+has explicit step and integer-size budgets. Its optional same-residue
+batching is mathematically exact but slower in the measured Python runs.
+
+`blocks.py` explores only the unrestricted main map. A table with `3^k`
+entries gives `F^k(n)` and the consumed cost using one division by `3^k`
+and a binary shift. At `k=12`, measured runs were about ten times faster
+than ordinary iteration. This is useful for testing proposed structure;
+it cannot traverse the known next phase, whose cost exceeds `10^2901`.
+The table routine itself is tested, not extracted from Lean.
+
+```
+lake build proofs.LucysMoonlight.Structure
+lake env lean proofs/LucysMoonlight/Audit.lean
+python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
+python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
+python proofs/LucysMoonlight/blocks.py --target-cost 11292 --steps 10000
+python proofs/LucysMoonlight/experiments.py --verify proofs/LucysMoonlight/experiments.json
+```
+
+The 11292-cost query reaches its main-phase zero boundary after 6,807 main
+transitions. Four subsequent macro transitions reach the large checkpoint.
+No budget or size limit is interpreted as a nonhalting result.
+
+## Falsified shortcuts and remaining possibilities
+
+`experiments.py` and `experiments.json` preserve bounded, reproducible tests:
+
+- Every residue class attainable by even checkpoint counters, for each
+  modulus from 1 through 128, contains both a first-phase halt and a
+  completed reset among counters at most 10,000. No such residue class
+  alone decides the first-phase outcome for arbitrary even checkpoints.
+- `C(12,8)` resets to `C(4232,8)`, whose next main phase halts. Thus being a
+  reset output does not generally protect a checkpoint from halting.
+- The counter 30 is `14 mod 16` and halts in its main phase. Moreover,
+  `C(0,16) -> C(0,45) -> C(30,8)` refutes a blanket claim about all zero-phase
+  outputs. The state `C(0,16)` is **not** asserted to be blank-tape reachable
+  or to arise from the universal checkpoint orbit.
+- A 30,000-symbol main residue prefix rejects all tested prolongable
+  fixed-point substitutions directly on its three symbols with image
+  lengths at most 16. The analogous weight-word search uses lengths at
+  most 32. These results do not exclude larger alphabets or other codings.
+- Finite factor counts and sampled subsequence kernels show no small
+  automatic description. They do not prove nonautomaticity.
+
+The narrower family of zero resets actually produced by the universal
+checkpoint orbit still deserves examination. Small completed examples
+alone cannot establish closure. In particular, testing arbitrary states
+with the right congruence is not a substitute for testing that family.
+
+The zero phase itself reduces to `y -> floor(8*y/3)`, exiting when `3 | y`.
+The main and zero-phase maps are instances of rational-base arithmetic;
+growth, density-zero exceptional sets, or probability-one heuristics do
+not settle the specific reachable orbit. Relevant primary literature is
+[Lagarias–Sloane, Approximate Squaring, §5](https://arxiv.org/abs/math/0309389),
+[Dubickas, On integer sequences generated by linear maps](https://doi.org/10.1017/S0017089508004655),
+and [Andrieu–Eliahou–Vivion, rational-base normality](https://arxiv.org/abs/2510.11723v2).
+None is being invoked here as a proof that Lucy's Moonlight halts.
+
+Completion requires an argument deciding the specific infinite orbit and
+a checked bridge to the Turing machine. The certified lower bound and the
+structural identities are preparation for that argument, not completion.

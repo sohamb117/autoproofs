@@ -17,3 +17,4 @@ import proofs.FourCliqueFrequency.Proof
 import proofs.NeighborhoodDomination.Proof
 import proofs.PoissonConjecture.Proof
 import proofs.LucysMoonlight.Proof
+import proofs.LucysMoonlight.Structure

@@ -156,8 +156,9 @@ successive block equations gives
 \(3^p\Delta_{k+1}=8^p\Delta_k\). Coprimality would force
 \(3^{pk}\mid\Delta_0\) for every \(k\), which is impossible for a fixed
 positive integer. This excludes a periodic residue-word argument, not
-other forms of compression. These residue arguments are given here
-mathematically and are not formalized in this branch.
+other forms of compression. \texttt{Structure.lean} formalizes the
+corresponding precision identities for the half counter \(n=b/2\).
+The nonperiodicity argument is not formalized in this branch.
 
 \textbf{The zero phase is also a separate issue.} Its update is
 \(Z(b)=8\lfloor b/3\rfloor+5\), used while \(3\nmid b\). Translating by
@@ -182,7 +183,7 @@ extra axioms in this development.
 
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.Proof
+lake build proofs.LucysMoonlight.Structure
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py \
