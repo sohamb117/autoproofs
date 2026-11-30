@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{{\large\bfseries #1}\par}
+\newcommand{\vTwo}{\nu_2}
+\newcommand{\vThree}{\nu_3}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Odd returns of the seed-8 Antihydra orbit}\par
+\medskip
+Put $h_0=8$ and $h_{n+1}=\lfloor3h_n/2\rfloor$. Let $E(n)$ count the even
+values in $h_0,\ldots,h_{n-1}$. The blank-tape machine runs forever
+exactly when every prefix has $3E(n)\ge n$. This note translates that
+condition to cumulative valuations along one explicit sequence of odd integers
+and gives a constraint on all of its repeated return words.
+
+\sect{An exact acceleration}
+Put $y_n=h_n-1$. Its ordinary map is
+$Z(y)=(3y+(y\bmod2))/2$, with $y_0=7$.
+For odd $u$ set $a=\vTwo(3u+1)\ge1$ and $q=(3u+1)/2^a$.
+The usual odd Collatz map takes $u$ to $q$. Here $Z$ multiplies an even
+intermediate state by $3/2$, so after $j$ steps,
+\[
+ Z^j(u)=3^{j-1}2^{a-j}q\quad(1\le j\le a).
+\]
+Thus the next odd state occurs at exactly $j=a$ and equals $3^{a-1}q$.
+Since $3\nmid 3u+1$ we also have $3\nmid q$. Define
+\[
+ u_0=7,\qquad a_i=\vTwo(3u_i+1),\qquad
+ u_{i+1}=3^{a_i-1}\frac{3u_i+1}{2^{a_i}},\qquad
+ T_k=\sum_{i=0}^{k-1}a_i .
+\]
+Then $h_{T_k}=u_k+1$ and $\vThree(u_{i+1})=a_i-1$.
+
+\sect{The full prefix condition}
+The first state of a return block contributes an even height. Every
+remaining state in that block contributes an odd height. Precisely,
+\[
+ E(T_k)=k,\qquad E(T_k+j)=k+\min(j,1)\quad(0\le j\le a_k).
+\]
+The count is constant between $T_k+1$ and $T_{k+1}$, inclusive. Its
+credit there decreases with $j$. The latest time is therefore the one
+to test. The sequence $T_k$ tends to infinity since $a_i\ge1$. Hence
+\[
+ \boxed{\quad \text{seed 8 runs forever}\quad\Longleftrightarrow\quad
+             T_k\le3k\ \text{for every } k\ge0.\quad}
+\]
+If $T_k\le3k$ but $T_{k+1}>3(k+1)$, the credit equals $-1$ at ordinary
+time $3(k+1)+1$. This pins down the time of the first deficit when $k+1$ is
+the first failing return index.
+
+\sect{Two ways to measure the cumulative cost}
+Let $P_k=\prod_{i=1}^k u_i$. Additivity of the ternary valuation gives
+$T_k=k+\vThree(P_k)$, so the full target is $\vThree(P_k)\le2k$ for
+all $k$. The estimate $7\,3^{T_k}\le2^{T_k}u_k<8\,3^{T_k}$ also gives
+the exact equivalence
+\[
+                 T_k\le3k \quad\Longleftrightarrow\quad
+                      8^k u_k<8\,27^k .
+\]
+Indeed, $T_k\ge3k+1$ implies $u_k\ge (21/2)(27/8)^k$, beyond the
+threshold. Both reformulations use the actual return orbit at every index.
+
+\newpage
+\sect{What an exact return history controls}
+Prescribe a nonempty depth word $(d_1,\ldots,d_r)$ with $d_i\ge1$. Encode
+each $d_i$ by a one followed by $d_i-1$ zeros. Write $W_0,\ldots,W_{A-1}$
+for these bits in chronological order, $A=\sum_i d_i$, and put
+\[
+ B_W=\sum_{j=0}^{A-1}W_j 2^j3^{A-1-j},\qquad
+ C_W(u)=(3^A-2^A)u+B_W .
+\]
+From odd $u$, following $W$ with an odd endpoint $v$ gives
+$2^A v=3^A u+B_W$. Conversely, this equation with an odd $v$ forces
+the prescribed ordinary parities successively. Subtracting $2^A u$ and
+using $u\equiv v\pmod2$ shows that one copy occurs exactly when
+$2^{A+1}\mid C_W(u)$. After a copy,
+$2^A C_W(v)=3^A C_W(u)$. Induction now gives the exact number of
+consecutive copies from $u$:
+\[
+              \left\lfloor\frac{\vTwo(C_W(u))-1}{A}\right\rfloor .
+\]
+The initial bit is one, so $C_W(u)$ is positive and even. At $u=7$ the
+word $(1,1,2)$ has $A=4$ and $C_W(7)=512$ and repeats exactly twice.
+More generally $B_W\le 3^A-2^A$, by summing the weights for an all-one
+word. A prefix of $m$ copies starting from $u$ thus satisfies
+\[
+     2^{mA+1}\le C_W(u)<(u+1)3^A .
+\]
+At $u=7$ and $m=2$ this forces $A\le4$; the preceding example attains
+equality. Every such repeated prefix from the seed costs at most $3r$ per
+copy. For $r\ge2$, this follows already from $A\le4$; for $r=1$, the
+first depth is one. At an interior return after $t$ ordinary steps, the
+corresponding seed-specific bound is $2^{t+mA+1}<8\,3^{t+A}$.
+It follows by multiplying the last display by $2^t$ and using
+$2^t(u+1)\le8\,3^t$, which comes from the same parity-word formula
+applied to the actual prefix of length $t$.
+
+\sect{Cumulative repayment and the open inequality}
+A block can consume earlier credit. For example $u_{19}=7{,}634{,}069$
+begins exactly two consecutive depth-six returns, consuming six units
+across that pair. The dyadic checkpoint $T_{64}=130$ also rules out a
+uniform upper bound of two steps per return on these initial segments.
+
+Here is a count-producing sufficient condition on future products. Fix
+$j_0\ge0$ and verify $T_k\le3k$ through $2^{j_0+1}$. For every
+$m=2^j$, $j\ge j_0$, it suffices to prove
+\[
+             \vThree(P_{3m})\le4m,\qquad \vThree(P_{4m})\le6m .
+\]
+On $2m\le k\le3m$, monotonicity gives $\vThree(P_k)\le4m\le2k$;
+the second bound handles $3m\le k\le4m$. Lean verifies this implication.
+The two estimates on all future products remain open. The repetition bound
+restricts periodic histories and leaves irregular sequences of depths to analyze.
+
+\newpage
+\sect{A local test with the accumulated seed credit}
+If return $k$ is within budget, put $D_k=3k-T_k\ge0$. The following
+test characterizes failure in the next block by a single congruence:
+\[
+ T_{k+1}>3(k+1)
+ \quad\Longleftrightarrow\quad
+ a_k\ge D_k+4
+ \quad\Longleftrightarrow\quad
+ 2^{D_k+4}\mid 3u_k+1 .
+\]
+In particular, $3u_k+1<2^{D_k+4}$ guarantees that the block is safe.
+For larger values one needs to exclude only one residue of $u_k$
+modulo $2^{D_k+4}$. A possible next step is proving that exclusion at
+every return reached by seed 7. The exponent uses the whole prefix
+through $T_k$. The examples on page 2 explain why a constant upper
+bound of three on the individual depths would be too restrictive.
+
+\sect{An explicit bound on elapsed time from Diophantine approximation}
+A previously verified reduction in \texttt{QuantitativeEF.lean} uses
+the rational interval theorem of Evertse and Ferretti as an external
+hypothesis. Under this hypothesis, for $w=\lfloor\log_2 k\rfloor\ge160000$
+the accelerated sequence satisfies
+\[
+ w\lfloor\log_2 T_k\rfloor\le40000 k,\qquad
+ T_k<2^{\lfloor40000k/w\rfloor+1}.
+\]
+Here is a direct inversion of the earlier count estimate. Write
+$L=\lfloor\log_2T_k\rfloor$ and $v=\lfloor\log_2L\rfloor$. Evaluating
+the estimate at $T_k$, where $E(T_k)=k$, yields
+$vL\le10000k+40000L$. If $w\le2v$, then $v\ge80000$, so
+$40000L\le vL/2$ and $wL\le40000k$.
+If $w>2v$, put $t=w-v-1\ge4$. Then $w\le2t+3\le2^t$ and
+$L<2^{v+1}$. Multiplication gives $wL\le2^w\le k$.
+Taking the next greater power of two proves the second inequality.
+This gives a subexponential upper bound for the cumulative return time.
+Establishing $T_k\le3k$ at every return remains the question.
+
+\sect{Verification and references}
+{\raggedright
+Lean 4.19 checks the return map in \texttt{AcceleratedReturn.lean},
+the all-prefix equivalence in \texttt{AcceleratedOrbit.lean}, the
+word criterion in \texttt{AcceleratedRepeats.lean} and the cumulative
+and local tests in \texttt{AcceleratedCredit.lean}. These four modules
+use only standard Lean axioms. \texttt{AcceleratedEstimate.lean} states
+the rational interval theorem as an explicit parameter and verifies the
+two bounds above from that parameter. The outstanding estimates on all
+future checkpoints are also explicit hypotheses wherever they are used.\par}
+
+For related work on repeated ordinary parity blocks see Ralf Stephan,
+\emph{Transcendence criteria for the minimal word of the rational base $3/2$},
+\href{https://arxiv.org/abs/2609.19007}{arXiv:2609.19007}, section~3.
+For the external theorem see J.-H.~Evertse and R.~G.~Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+Corollary~1.3.
+\end{document}
