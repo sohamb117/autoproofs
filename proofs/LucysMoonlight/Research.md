@@ -71,7 +71,7 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.Structure proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.ZeroPhase proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
@@ -136,6 +136,32 @@ The narrower family of zero resets actually produced by the universal
 checkpoint orbit still deserves examination. Small completed examples
 alone cannot establish closure. In particular, testing arbitrary states
 with the right congruence is not a substitute for testing that family.
+
+## Current structural lead
+
+`ZeroPhase.lean` connects the two types of dynamics exactly. With
+`Z(y) = floor(8*y/3)`, for positive `y` not divisible by three,
+
+```
+R(5*y - 2) = 5*Z(y) - 2.
+```
+
+When `3 | y`, the left side plus seven equals the right side. For `y >= 2`,
+the corresponding main cost is two in the first case and one at the exit.
+The universal main start `x=8` is the embedded zero start `y=2`; its first
+cost-two stretch follows `2 -> 5 -> 13 -> 34 -> 90`, then exits.
+
+More generally, within `x=5*y+s`, a cost-two stretch preserves `s mod 5`
+and follows `y -> floor((8*y+s+2)/3)`. A cost-one event changes the class
+by minus two modulo five. All these identities are checked in Lean.
+Five cost-one events return to the original class, but the intervening
+floor maps still depend on the orbit. No induction, invariant, or ranking
+argument deciding the particular reset sequence has yet been obtained.
+
+The next theoretical question is whether this coupling restricts zero-reset
+outputs from eligible even checkpoints enough to determine their subsequent
+phase. Treating every value `14 mod 16` as such an output is already refuted;
+neither the congruence nor finite successful probes supply that restriction.
 
 The zero phase itself reduces to `y -> floor(8*y/3)`, exiting when `3 | y`.
 The main and zero-phase maps are instances of rational-base arithmetic;

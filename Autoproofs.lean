@@ -18,4 +18,5 @@ import proofs.NeighborhoodDomination.Proof
 import proofs.PoissonConjecture.Proof
 import proofs.LucysMoonlight.Proof
 import proofs.LucysMoonlight.Structure
+import proofs.LucysMoonlight.ZeroPhase
 import proofs.LucysMoonlight.MachineBounds

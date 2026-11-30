@@ -79,3 +79,11 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.actualMachine_halts_iff
 #print axioms Autoproofs.LucysMoonlight.raw_halt_implies_macro_within
 #print axioms Autoproofs.LucysMoonlight.actualMachine_halting_time_lower_bound
+#print axioms Autoproofs.LucysMoonlight.normalized_zero_step
+#print axioms Autoproofs.LucysMoonlight.normalized_zero_exit
+#print axioms Autoproofs.LucysMoonlight.zero_main_coupling
+#print axioms Autoproofs.LucysMoonlight.zero_main_coupling_exit
+#print axioms Autoproofs.LucysMoonlight.zero_main_state
+#print axioms Autoproofs.LucysMoonlight.balanced_mod_five
+#print axioms Autoproofs.LucysMoonlight.class_cost_two_step
+#print axioms Autoproofs.LucysMoonlight.class_cost_one_step
