@@ -193,3 +193,9 @@ Neither a reset-stable family excluding `H` nor a well-founded rewrite
 whose exhaustion implies `H` has been obtained. Non-immediate returns also
 require an argument about the intervening zero excursion. These remain
 obligations for a proof of the blank machine's outcome.
+
+`ForestGap.md` strengthens the zero-return description: every completed
+nontrivial zero excursion produces an unselected creation label in a
+specified gap, with an exact selected-set rank. `ForestGap.lean` proves
+the gap and the conditional actual transition. The new rank still has to
+be related to the branch at the new depth.

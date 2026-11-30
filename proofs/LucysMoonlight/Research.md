@@ -27,6 +27,15 @@ rule `A=L_(a+1)`: the next phase uses that label as a depth. The construction
 does not yet determine the branch at that new depth, and zero excursions
 retain their own termination obligation.
 
+`ForestGap.lean` proves a coupling across every finite nontrivial zero
+excursion: its output fuel lies strictly between two consecutive selected
+main gadgets. The theorem includes the actual macro run and explicit zero
+guards and exit. `ForestGap.md` derives the exact selected-set rank
+`rank(A)=w_(j+t+2)` when the excursion starts at fuel `w_j` and makes
+`t+1` zero updates. This rank consequence is reviewed mathematics; the gap
+and transition are Lean checked. It completes the comparison with immediate
+returns, whose rank is `a+1`, but does not determine the branch at depth `A`.
+
 `RationalCostCocycle.md` gives a complementary finite inverse construction
 on valid rational-base addresses: four offsets recover main costs and three
 offsets invert the normalized zero chain. It recognizes completed reset

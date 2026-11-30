@@ -11,6 +11,7 @@ import proofs.LucysMoonlight.MainPhaseNegatives
 import proofs.LucysMoonlight.JointOrbit
 import proofs.LucysMoonlight.WeightedTree
 import proofs.LucysMoonlight.WeightedForest
+import proofs.LucysMoonlight.ForestGap
 
 -- This standalone audit needs only the new core-Lean module.
 #print axioms Autoproofs.LucysMoonlight.step_eq_halt_iff
