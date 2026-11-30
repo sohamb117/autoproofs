@@ -10,13 +10,14 @@
 \newcommand{\halt}{\mathrm{HALT}}
 \begin{document}
 {\small Racheline's six-state Busy Beaver machine}\par
-{\LARGE\bfseries Lucy's Moonlight: a verified prefix and a lower bound\par}
+{\LARGE\bfseries Lucy's Moonlight: a verified bound and an invariant obstruction\par}
 \smallskip
 
 \textbf{Status: unresolved.} This work does not prove that Lucy's Moonlight
 halts or that it runs forever. It certifies a finite prefix of the published
-arithmetic reduction and a lower bound on any possible halting time in that
-reduction. The checkpoint itself was already reported by Shawn Ligocki.
+arithmetic reduction and a lower bound on any possible halting time. It also
+proves that every semilinear safety invariant for the exact counter map is
+empty. The checkpoint itself was already reported by Shawn Ligocki.
 
 The machine is
 \begin{center}
@@ -266,6 +267,107 @@ conditions for \(5\beta\) and \(4\beta\) gives \(M\mid\beta\), hence
 this form. This does not exclude nonlinear or history-dependent invariants,
 and it asserts no clock across reset transitions.
 
+\textbf{Theorem (semilinear obstruction).} A set
+\(I\subseteq\mathbb N^2\) is a safety invariant if it excludes every
+\((1,3q+1)\) and contains the live successor of each of its members.
+A linear set has the form
+\[
+ c+\mathbb N p_1+\cdots+\mathbb N p_m,
+ \qquad c,p_i\in\mathbb N^2,
+\]
+and a semilinear set is a finite union of linear sets.
+\emph{Every semilinear safety invariant for \(f\) is empty.}
+In particular, no such invariant contains the blank arithmetic start.
+
+Here is the proof, with the arithmetic and geometry separated.
+Call \(\{(a+ut,b+vt):t\in\mathbb N\}\) a ray of period \((u,v)\).
+The following four facts hold for every safety invariant \(I\).
+\begin{enumerate}
+\item For a vertical period \(p=3^s u>0\), \(3\nmid u\), no vertical
+ray at first coordinate \(a\ge2s+1\) lies in \(I\).
+For the first \(s\) main steps all points on the ray have the same
+residue, each step consumes at most two units of \(a\), and the period
+changes from \(3p'\) to \(8p'\). The resulting first coordinate is
+at least one and its period is prime to three. Restricting the ray
+parameter to one residue class modulo three can now select any desired
+counter residue. Choose residue zero repeatedly until \(a=1\), then
+choose residue one. Closure would include a halting state, a contradiction.
+
+\item Every vertical ray of positive period in \(I\) yields a horizontal
+ray of positive period in \(I\). Again remove the factors of three from
+the period. A reset transforms period \((0,3p)\) into \((2p,0)\).
+A main or zero-counter update transforms it into \((0,8p)\), reducing
+the number of remaining factors of three. A halting boundary contradicts
+safety. Once the period is prime to three, select residue-zero subrays
+until a reset occurs. This argument selects a subray; it assumes neither
+termination of every zero-counter loop nor a reset for every individual
+point on the original ray.
+
+\item A ray with \(u>0\) has a main-phase image ray of period
+\((3^k u,8^k v)\) for every \(k\). First omit enough initial points
+to fund \(k\) main steps, then restrict the parameter to multiples of
+\(3^k\). The identity
+\[
+ M^k(b+3^k t)=M^k(b)+8^k t
+\]
+for the unrestricted main map \(M\), together with equality of all
+\(k\) costs, proves the claim. If \(u,v>0\), these slopes grow without
+bound. A horizontal ray instead yields horizontal rays at arbitrarily
+large heights: \(M(b)\ge2b+6\), and any prescribed number of main
+steps can be funded by a tail of that ray.
+
+\item The potential \(6a+b\) is nondecreasing on every live step and
+strictly increasing whenever \(b>0\). Every live successor has
+positive second counter. Consequently every nonempty safety invariant
+has unbounded potential.
+\end{enumerate}
+
+Suppose now that \(I\) is semilinear. In any one linear component,
+a period with positive first coordinate cannot coexist with a positive
+vertical period: taking enough copies of the former gives a vertical ray
+above the threshold in fact~1. Thus each component either has bounded
+first coordinate, or all its periods satisfy \(v\le Cu\) for a finite
+constant \(C\). Finitely many components give a common bound
+\[
+ (a,b)\in I\quad\Longrightarrow\quad a\le A
+ \quad\text{or}\quad b\le Ca+D.
+\]
+Fact~3 excludes every mixed ray \(u,v>0\), since an image ray has slope
+larger than \(C\) and eventually violates both alternatives.
+
+Without mixed rays, each component has periods in at most one coordinate:
+adding a positive-first-coordinate period to any positive-second-coordinate
+period would produce a mixed ray. Hence there are common constants
+\(A,B\) with \(I\subseteq\{a\le A\}\cup\{b\le B\}\).
+Fact~3 now excludes horizontal rays, and fact~2 excludes vertical rays.
+Every period is zero, so \(I\) is finite. Fact~4 forces \(I\) to be empty.
+
+The proof is kernel-checked in \texttt{SafetyCore.lean},
+\texttt{RayControl.lean}, \texttt{RayTransport.lean}, and
+\texttt{SemilinearSafety.lean}. The final theorem
+\texttt{Safety.semilinear\_safe\_empty} has exactly the safety and
+semilinearity hypotheses. Its only axioms are \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\textbf{External consequences and scope.} By the classical
+Ginsburg--Spanier equivalence, the theorem excludes every finite
+Presburger safety formula on these counters. This equivalence is cited
+externally, not formalized here. A regular language restricted to
+\((1011)^a1^b10[\mathrm C]0\) has a semilinear set of exponent pairs,
+because iteration of each fixed block is eventually periodic.
+For deterministic automata with additive integer weights, the weights are
+affine in the cycle quotients; fixed interval or other Presburger
+acceptance conditions still yield a semilinear exponent set. Raw
+forward-closed safety on these configurations implies macro safety by
+the checked simulation. Thus ordinary finite-automaton-reduction
+certificates and these additive weighted variants cannot prove Lucy's
+nonhalting, irrespective of automaton size. These automata consequences
+are mathematical arguments, not Lean theorems about the external
+checkers. Nonadditive weights and other encodings are outside this claim.
+
+The obstruction does not imply that Lucy halts. If the blank orbit is
+infinite, its reachable set is a nonsemilinear safety invariant.
+
 \textbf{Verification and remaining gap.} \texttt{Proof.lean} imports only
 Lean's core \texttt{omega} tactic, so its checks do not require the mathlib
 cache. The main theorem is \texttt{blank\_halting\_time\_lower\_bound}
@@ -274,9 +376,11 @@ The local \texttt{Audit.lean} prints its axioms and those of the checkpoint
 and supporting results. There are no \texttt{sorry} placeholders or
 extra axioms in this development.
 
+\begin{samepage}
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.AffineClock \
+lake build proofs.LucysMoonlight.SemilinearSafety \
+  proofs.LucysMoonlight.AffineClock \
   proofs.LucysMoonlight.CheckpointParity \
   proofs.LucysMoonlight.Counterexamples \
   proofs.LucysMoonlight.MachineBounds
@@ -286,6 +390,7 @@ python proofs/LucysMoonlight/search.py \
   --verify proofs/LucysMoonlight/checkpoints.json
 python proofs/LucysMoonlight/search.py --accelerate
 \end{verbatim}
+\end{samepage}
 The tests include an independent raw-machine interpreter checking every
 macro-rule branch at small counters. These finite tests supplement the
 implementation; they do not replace the checked universal simulation proofs.
@@ -296,10 +401,16 @@ To decide the machine, one still needs a proof that its specific orbit
 eventually uses the halting branch, or a proof that it avoids that branch
 forever. A probability-one heuristic is not such a proof. The finite
 checkpoint, lower bound, and acceleration above do not supply that missing
-argument.
+argument. A bounded optional Z3 Spacer search also returned unknown; its
+exact clauses, diagnostics, limits, and reproduction commands are retained
+in \texttt{spacer\_results.json}. No solver cover is treated as a proof.
 
 \textbf{Sources.} Checked November 30, 2026.
 \begin{itemize}
+\item Seymour Ginsburg and Edwin H. Spanier,
+\href{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf}{Semigroups, Presburger formulas, and languages},
+Pacific Journal of Mathematics 16(2), 285--296 (1966), Theorem~1.3,
+p.~288: equivalence of semilinear and Presburger-definable sets.
 \item Shawn Ligocki,
 \href{https://www.sligocki.com/2025/04/21/lucys-moonlight.html}{Lucy's Moonlight: The 5\% Champion},
 April 21, 2025: the macro rules, known checkpoint, and explicitly probabilistic

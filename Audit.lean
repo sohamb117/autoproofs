@@ -115,3 +115,11 @@ import Autoproofs
 #print axioms Autoproofs.LucysMoonlight.main_clock_sufficient
 #print axioms Autoproofs.LucysMoonlight.reachable_affine_parity_clock_trivial
 #print axioms Autoproofs.LucysMoonlight.reachable_affine_invariant_trivial
+#print axioms Autoproofs.LucysMoonlight.Safety.safe_potential_unbounded
+#print axioms Autoproofs.LucysMoonlight.Safety.vertical_ray_threshold
+#print axioms Autoproofs.LucysMoonlight.Safety.vertical_ray_yields_horizontal
+#print axioms Autoproofs.LucysMoonlight.Safety.mixed_ray_transport
+#print axioms Autoproofs.LucysMoonlight.Safety.horizontal_unbounded_height
+#print axioms Autoproofs.LucysMoonlight.Safety.semilinear_safe_empty
+#print axioms Autoproofs.LucysMoonlight.Safety.not_semilinear_safe_nonempty
+#print axioms Autoproofs.LucysMoonlight.Safety.no_semilinear_blank_invariant

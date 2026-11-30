@@ -71,7 +71,8 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.AffineClock proofs.LucysMoonlight.CheckpointParity \
+lake build proofs.LucysMoonlight.SemilinearSafety \
+  proofs.LucysMoonlight.AffineClock proofs.LucysMoonlight.CheckpointParity \
   proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
@@ -353,3 +354,107 @@ is logarithmic in the number of Moonlight transitions.
 Completion requires an argument deciding the specific infinite orbit.
 The machine bridge is now checked. The certified lower bound and the
 structural identities are preparation for the missing argument, not completion.
+
+## Obstruction to semilinear safety invariants
+
+The next proof-method result concerns the exact two counters, rather than
+one chosen modular expression. A **safety invariant** is a set `I` that
+excludes every `(1,3*q+1)` and contains the live successor of each of its
+members. A **semilinear** set is a finite union of sets of the form
+`base + N*period_1 + ... + N*period_k`, with natural-number vector bases
+and periods.
+
+The kernel-checked theorem is that **every semilinear safety invariant for
+this recurrence is empty**. The core Lean formalization is in
+`SafetyCore.lean`, `RayControl.lean`, `RayTransport.lean`, and
+`SemilinearSafety.lean`. The final theorem `Safety.semilinear_safe_empty`
+has only the stated safety and semilinearity hypotheses; its axiom audit
+contains only `propext`, `Classical.choice`, and `Quot.sound`.
+`Safety.no_semilinear_blank_invariant` specializes this obstruction to
+invariants containing `(0,0)`. The mathematical argument and final formal
+statements were independently reviewed.
+
+The key arithmetic fact is that a vertical progression
+`{(a,b+p*t) : t>=0}`, with `p>0`, contains a halting trajectory whenever
+`a >= 2*v_3(p)+1`. Its first `v_3(p)` residues can be fixed, but every
+later finite residue word can be selected by restricting the progression
+parameter modulo a power of three. Choose enough residue-zero main steps
+to reduce the first counter to one, then select the halting residue.
+Any lower-counter vertical progression in a safety invariant can instead
+be restricted and advanced to a positive horizontal progression through a
+reset.
+
+Finite semilinear geometry then supplies the contradiction. A component
+cannot have both a positive-first-coordinate period and a vertical period:
+that would yield one of the forbidden high-counter vertical progressions.
+The remaining components satisfy a common bound
+`a <= A or b <= C*a+D`. However, a progression with positive periods in
+both coordinates has main-phase images with period vector
+`(3^k*u,8^k*v)`. Their slopes eventually violate any such bound.
+Horizontal progressions give horizontal progressions at arbitrarily large
+heights, which the remaining finitely many components cannot cover.
+Vertical progressions reduce to the horizontal case. All nonzero periods
+are therefore excluded.
+
+Finally, a nonempty safe invariant cannot be finite. The potential
+`6*a+b` is nondecreasing on every live transition, and strictly increases
+when `b>0`; every live successor has positive `b`. A finite live cycle is
+therefore impossible.
+
+The classical equivalence between Presburger-definable and semilinear
+sets gives a mathematical consequence: no finite Presburger safety formula
+on these exact counters can contain the blank start. The equivalence is
+an external theorem, not part of the Lean formalization:
+Ginsburg–Spanier, *Semigroups, Presburger formulas, and languages*,
+Pacific J. Math. 16(2) (1966), Theorem 1.3, p. 288
+([publisher PDF](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)).
+
+There is also an external automata consequence. Restrict a regular safety
+language to the fixed-block configurations `(1011)^a 1^b 10 [C] 0`.
+Finite-state iteration of each fixed block is eventually periodic, so
+the accepted exponent pairs form a semilinear set. For deterministic
+automata with additive integer weights, the accumulated weights are affine
+on each eventual residue class; fixed interval or other Presburger
+acceptance conditions still give a semilinear exponent set. The checked
+machine-to-macro simulation transfers raw safety to macro safety. Thus
+ordinary FAR and these additive weighted FAR certificate classes cannot
+prove nonhalting for this machine, regardless of automaton size. This
+consequence is a mathematical argument, not a Lean formalization of the
+automata or their checkers. Nonadditive weights and different, non-Presburger
+encodings are outside its scope.
+
+None of these obstructions establishes that the machine halts. If its
+blank trajectory is infinite, its full reachable set is still an inductive
+safety invariant; the theorem would require that set to be nonsemilinear.
+
+## Bounded Spacer search
+
+`spacer_search.py` encodes the exact natural-counter recurrence with seven
+live Horn clauses, the selected initial fact, and the exact bad-state
+clause. An optional Z3 Spacer search with `z3-solver==5.4.1.0` returned
+**unknown** on the unbounded blank query. The recorded attempt used a
+110-second internal deadline, a 120-second external limit, and a 2 GiB
+address-space cap. It emitted an internal lemma-inductiveness assertion
+diagnostic. Its retained cover even admits `(1,1)`, so it is not a safety
+certificate. No inference about halting is made from these diagnostics.
+
+`spacer_results.json` retains the exact clauses, historical outputs,
+hashes, solver version, budgets, and reproduction commands. The runner
+checks 72 small states and the complete concrete halting trajectories from
+`(30,8)` and `(12,8)` against `search.step`; these are finite implementation
+checks, not a universal proof of the Horn encoding. Tiny solver controls
+confirm an immediate halt, a zero-step safe horizon, and one safe blank
+step. More difficult finite fixtures can time out as well.
+
+The dependency-free check is:
+
+```
+python proofs/LucysMoonlight/spacer_search.py --suite ground \
+  --output /tmp/lucy-spacer-ground
+```
+
+Use a new or empty output directory. The optional solver and bounded full
+search commands are recorded in `spacer_results.json`; they are not
+required by the Lean proof. The semilinear obstruction above explains why
+increasing a search for a finite Presburger safety invariant cannot produce
+a valid blank-safety certificate, even if the machine is nonhalting.
