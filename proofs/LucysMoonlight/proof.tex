@@ -240,6 +240,32 @@ This inverse recovers the known ancestry
 phase beyond \(A\). It does not locate \(A\)'s successor. Injectivity
 and a contracting inverse do not imply termination of a forward chain.
 
+\textbf{A checked obstruction to affine invariants.} Put \(x=b/2+4\)
+in the even main phase and consider
+\(L(a,x)=\alpha a+\beta x\pmod M\), with uniform increment \(c\).
+For any integer \(M\), \texttt{AffineClock.lean} proves that this clock
+holds on the reachable main steps exactly when
+\[
+ M\mid5\beta,\qquad M\mid(\alpha-2\beta),\qquad M\mid(c+4\beta).
+\]
+Four edges of the certified blank prefix suffice for necessity. Three have
+\(\Delta a=-2\) and \(\Delta x=15,40,105\); the fourth has
+\(\Delta a=-1\), \(\Delta x=743\). Subtraction gives
+\(M\mid25\beta\) and \(M\mid90\beta\); the identity
+\(2\cdot90-7\cdot25=5\) yields the first condition, then the other two
+follow. For sufficiency, every main step satisfies
+\(\Delta a=-\delta\) and
+\(\Delta x=5q+2\delta-4\), with \(q=\lfloor(x+1)/3\rfloor\), so
+\[
+ \Delta L-c=q(5\beta)-\delta(\alpha-2\beta)-(c+4\beta).
+\]
+Thus the clocks are precisely images of the existing modulo-five clock.
+Modulo two they are trivial. If \(c=0\), subtracting the divisibility
+conditions for \(5\beta\) and \(4\beta\) gives \(M\mid\beta\), hence
+\(M\mid\alpha\): there is no nonconstant affine modular invariant of
+this form. This does not exclude nonlinear or history-dependent invariants,
+and it asserts no clock across reset transitions.
+
 \textbf{Verification and remaining gap.} \texttt{Proof.lean} imports only
 Lean's core \texttt{omega} tactic, so its checks do not require the mathlib
 cache. The main theorem is \texttt{blank\_halting\_time\_lower\_bound}
@@ -250,7 +276,9 @@ extra axioms in this development.
 
 From the repository root:
 \begin{verbatim}
-lake build proofs.LucysMoonlight.Counterexamples \
+lake build proofs.LucysMoonlight.AffineClock \
+  proofs.LucysMoonlight.CheckpointParity \
+  proofs.LucysMoonlight.Counterexamples \
   proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'

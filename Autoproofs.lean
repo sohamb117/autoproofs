@@ -21,4 +21,6 @@ import proofs.LucysMoonlight.Structure
 import proofs.LucysMoonlight.ZeroPhase
 import proofs.LucysMoonlight.ResetInverse
 import proofs.LucysMoonlight.Counterexamples
+import proofs.LucysMoonlight.CheckpointParity
+import proofs.LucysMoonlight.AffineClock
 import proofs.LucysMoonlight.MachineBounds

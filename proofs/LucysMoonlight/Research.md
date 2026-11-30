@@ -71,7 +71,8 @@ it cannot traverse the known next phase, whose cost exceeds `10^2901`.
 The table routine itself is tested, not extracted from Lean.
 
 ```
-lake build proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
+lake build proofs.LucysMoonlight.AffineClock proofs.LucysMoonlight.CheckpointParity \
+  proofs.LucysMoonlight.Counterexamples proofs.LucysMoonlight.MachineBounds
 lake env lean proofs/LucysMoonlight/Audit.lean
 python -m unittest discover -s proofs/LucysMoonlight -p 'test_*.py'
 python proofs/LucysMoonlight/search.py --verify proofs/LucysMoonlight/checkpoints.json
@@ -123,6 +124,23 @@ refutes protection for all zero-family outputs or all chains with a zero
 excursion in their ancestry. Since parent 33 is odd, it does not refute a
 claim restricted to zero excursions entered from even checkpoint parents.
 It does not decide the blank-tape trajectory.
+
+`CheckpointParity.lean` checks the relevant scope restriction: every macro
+transition ending in `(a,8)` has even `a`. It follows that `C(33,8)` never
+occurs in the blank arithmetic run. This concerns the selected macro
+checkpoints, not every possible raw configuration inside a macro transition.
+It makes no claim about reachability of the even child `C(3894696046,8)`.
+
+A nearby even-parent follow-up reuses the completed native prefix rather
+than repeating it. Parent 36 immediately resets to `3894696068`, which is
+22 larger. At the shared endpoint its remaining counter is 23; 13 further
+main steps consume 22 and reach the halting branch. Those steps require
+only the saved endpoint modulo `3^100`, with the finite precision identity
+above guaranteeing the same residues. The follow-up is recorded in
+`large_probe_results.json`. Parent 36 reaches first counter zero before its
+reset, but performs **no zero-loop update**, so it still does not refute the
+nontrivial-even-zero-family conjecture. This is also native evidence, not
+a Lean certificate of the long prefix.
 
 ```
 gcc -O3 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L \
@@ -200,6 +218,44 @@ by minus two modulo five. All these identities are checked in Lean.
 Five cost-one events return to the original class, but the intervening
 floor maps still depend on the orbit. No induction, invariant, or ranking
 argument deciding the particular reset sequence has yet been obtained.
+
+## Exact obstruction to affine modular invariants
+
+`AffineClock.lean` classifies every constant-increment affine main-phase
+clock `L(a,x) = alpha*a + beta*x`, where `x=b/2+4`. For any integer modulus
+`M`, the clock changes by `c` on every reachable even main step if and only if
+
+```
+M divides 5*beta
+M divides alpha - 2*beta
+M divides c + 4*beta.
+```
+
+Necessity already follows from four edges in the certified blank prefix.
+The first three have first-counter decrement two and normalized-counter
+increments 15, 40, and 105. The edge at blank macro index seven has decrement
+one and increment 743. Subtracting their clock equations gives divisibility
+of `25*beta` and `90*beta`; `2*90 - 7*25 = 5` gives the first condition,
+and the other two follow by subtraction. Conversely, every main step obeys
+
+```
+x' - x = 5*q + 2*delta - 4,
+q = floor((x+1)/3),
+delta = its first-counter decrement.
+```
+
+This proves sufficiency on all even main states whose decrement fits,
+without a reachability assumption. The result is a complete classification
+of this specified clock family, not a bounded search. Every such clock is
+an image of the existing order-five clock; it supplies no new parity bit.
+In particular every affine clock modulo two is trivial. If `c=0`, then
+the coefficients are zero modulo `M` for **every** modulus, so there is no
+nonconstant affine modular invariant of this form even on the reachable
+main steps. Constant offsets cancel and do not change this conclusion.
+
+This excludes one way to exploit even checkpoint parents. Nonlinear
+invariants, clocks with state-dependent increments, and relations involving
+reset ancestry remain outside the theorem. No clock across resets is asserted.
 
 ## Recovering checkpoint ancestry
 

@@ -1,4 +1,6 @@
 import proofs.LucysMoonlight.Counterexamples
+import proofs.LucysMoonlight.CheckpointParity
+import proofs.LucysMoonlight.AffineClock
 import proofs.LucysMoonlight.MachineBounds
 
 -- This standalone audit needs only the new core-Lean module.
@@ -53,3 +55,14 @@ import proofs.LucysMoonlight.MachineBounds
 #print axioms Autoproofs.LucysMoonlight.Counterexamples.reset_106
 #print axioms Autoproofs.LucysMoonlight.Counterexamples.reset_110
 #print axioms Autoproofs.LucysMoonlight.Counterexamples.zero_reset_order_reversal
+#print axioms Autoproofs.LucysMoonlight.step_checkpoint_even
+#print axioms Autoproofs.LucysMoonlight.positive_run_checkpoint_even
+#print axioms Autoproofs.LucysMoonlight.blank_checkpoint_even
+#print axioms Autoproofs.LucysMoonlight.odd_checkpoint_not_blank_reachable
+#print axioms Autoproofs.LucysMoonlight.checkpoint_33_not_blank_reachable
+#print axioms Autoproofs.LucysMoonlight.affine_clock_blank_prefix
+#print axioms Autoproofs.LucysMoonlight.affine_clock_divisibility
+#print axioms Autoproofs.LucysMoonlight.reachable_main_clock_iff
+#print axioms Autoproofs.LucysMoonlight.main_clock_sufficient
+#print axioms Autoproofs.LucysMoonlight.reachable_affine_parity_clock_trivial
+#print axioms Autoproofs.LucysMoonlight.reachable_affine_invariant_trivial

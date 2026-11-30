@@ -124,6 +124,135 @@
     "target_cost": 3894696046,
     "whole_machine_status": "unresolved"
   },
+  "nearby_even_parent_followup": {
+    "assurance": "Native common prefix plus a short exact residue calculation; not a Lean certificate of the long trajectory.",
+    "counter_after_shared_prefix": 23,
+    "extra_cost": 22,
+    "extra_main_residues": [
+      2,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "extra_main_steps": 13,
+    "final_n_mod_3": 2,
+    "final_remaining": 1,
+    "next_macro_action": "halt",
+    "parent_a": 36,
+    "parent_macro_prefix": [
+      [
+        36,
+        8
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        32,
+        118
+      ],
+      [
+        30,
+        328
+      ],
+      [
+        28,
+        888
+      ],
+      [
+        27,
+        2374
+      ],
+      [
+        25,
+        6344
+      ],
+      [
+        23,
+        16934
+      ],
+      [
+        21,
+        45174
+      ],
+      [
+        20,
+        120470
+      ],
+      [
+        18,
+        321270
+      ],
+      [
+        17,
+        856726
+      ],
+      [
+        15,
+        2284616
+      ],
+      [
+        13,
+        6092326
+      ],
+      [
+        11,
+        16246216
+      ],
+      [
+        9,
+        43323256
+      ],
+      [
+        7,
+        115528696
+      ],
+      [
+        5,
+        308076536
+      ],
+      [
+        3,
+        821537446
+      ],
+      [
+        1,
+        2190766536
+      ],
+      [
+        0,
+        5842044102
+      ],
+      [
+        3894696068,
+        8
+      ]
+    ],
+    "parent_main_steps": 20,
+    "parent_reset_kind": "immediate_reset",
+    "parent_to_target_macro_steps": 21,
+    "parent_zero_updates": 0,
+    "precision_argument": "F^k(n+3^100*t)=F^k(n)+8^k*3^(100-k)*t for k<=100; hence residues and costs agree for every queried k<100.",
+    "reproduce_suffix": "Read n modulo 3^100 from the authenticated endpoint binary. Start search.step at (23,2*(n%3^100)); 13 main steps leave (1,b) with b%3=1, then the next step returns None.",
+    "scope": "The parent is even but its reset has zero zero-loop updates. Its unique parent is36, which itself has no reset parent. This does not refute protection restricted to nontrivial zero excursions from even checkpoint parents, nor decide the blank orbit.",
+    "shared_endpoint_modulus_power": 100,
+    "shared_endpoint_residue": "109623023172626959426388422018167191587922416097",
+    "shared_endpoint_sha256": "53aae752bf596e1b0703248554dc7405155744d12f938e84b1959a8cb5505fc3",
+    "shared_main_steps": 2336814258,
+    "target_a": 3894696068,
+    "target_offset_from_original": 22,
+    "total_macro_steps_from_parent": 2336814293
+  },
   "parent_reset": {
     "kind": "zero_reset",
     "macro_prefix": [
