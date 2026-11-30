@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\head}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\secname}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\head {\LARGE\bfseries The optimal first-harmonic obstruction}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $e_n=1$ for even $h_n$ and
+$e_n=0$ otherwise. Write $E_N=\sum_{n<N}e_n$,
+$\xi=\lim_n(2/3)^nh_n$, $f_n=\{\xi(3/2)^n\}$ and $x_n=\{\xi(3/2)^n/2\}$.
+For real $b$ set $G_b(N)=\sum_{n<N}(\cos(2\pi x_n)+b\sin(2\pi x_n))$.
+The seed-specific inequalities
+\[
+ \begin{split}
+ G_{13/10}(N)\le0.539N-2.252&\quad\Longrightarrow\quad 3E_N\ge N,\\
+ N=3E_N+1&\quad\Longrightarrow\quad G_{13/10}(N)>0.539N-1.791
+ \end{split}                                                        \tag{1}
+\]
+are verified by the Lean kernel. For the $b=3/4$ projection, its unconditional
+upper estimate in terms of the digit switches $S_N=\#\{n<N:e_n\ne e_{n+1}\}$
+improves to
+\[
+                 G_{3/4}(N)<N+3.206-0.51 S_N .                     \tag{2}
+\]
+The previously proved penalty was $S_N/40$. The two projections in (1)--(2)
+use different sine coefficients.
+
+\secname{The optimal slope}
+Write $q=2/3$, $a=2\pi/3$, $b=13/10$, $h=3/5$,
+$c=\cos(2\pi/5)$, $s=\sin(2\pi/5)$ and $\lambda=2(1-c)$.
+The exact slope in (1) can be raised, with bounded endpoint error, to
+\[
+           c_* =1-\lambda/3=(1+2\cos(2\pi/5))/3
+                 =(1+\sqrt5)/6=0.53934466\ldots .                  \tag{3}
+\]
+This is optimal among universal bounds
+$G_b(N)+m E_N\ge C N-O(1)$ derived for all binary itineraries of the
+local real-digit recurrence. Indeed, the all-zero word forces $C\le1$.
+The alternating itinerary has $e_n$ alternating between $0,1$,
+$f_n$ between $2/5,3/5$, and $x_n$ between $1/5,4/5$. Its sine terms
+cancel and its cosine average is $c$, forcing $C\le c+m/2$.
+Taking one third of the first inequality and two thirds of the second gives
+$C-m/3\le c_*$. This family of real itineraries contains symbolic examples
+which need not arise as an integer seed.
+
+\secname{An explicit potential attains the ceiling}
+Define $g_e(v)=\cos(av)+(-1)^e b\sin(av)$ and $H_e=-s+(-1)^e b c$.
+Let $C_0=-11/2$, $C_1=-9$, $D_0=a(3s/5+3bc)$, $D_1=a(3s/5-3bc)$,
+$J_0=0$, $J_1=g_0(h)-1$, and
+\[
+                  P_e(u)=J_e+D_e(u-2/5)+C_e(u-2/5)^2 .
+\]
+For $e=e_n$, $d=e_{n+1}$ define $v=|f_{n+1}-e|$.
+The digit recurrence gives $u_n:=|f_n-e|=qv$.
+At the next time $u_{n+1}=v$ if $e=d$ and $u_{n+1}=1-v$ otherwise.
+The ranges are $0\le v\le2/3$ and $1/3\le v\le1$, respectively.
+We prove
+\[
+          g_e(v)-1+\lambda e+P_e(qv)-P_d(u_{n+1})\ge0.             \tag{4}
+\]
+
+\newpage
+\head\secname{Switching branches}
+For $d=1-e$, put $z=a(v-h)$. The identities
+$qD_e+D_{1-e}=-aH_e$ and $qh=1-h=2/5$ reduce the left side of (4) to
+\[
+   -g_e(h)(1-\cos z)+H_e(\sin z-z)+(q^2 C_e-C_{1-e})(v-h)^2.     \tag{5}
+\]
+They also make its value and first derivative zero at $v=h$.
+Here $|z|<1$, $a^2<9/2$ and
+$|\sin z-z|\le z^2/6$, $0\le1-\cos z\le z^2/2$.
+Use $0.30900<c<0.30903$ and $0.9510<s<0.9511$, which follow from
+$c=(\sqrt5-1)/4$, $s>0$ and $s^2=1-c^2$.
+For $e=0$, $g_0(h)<2$, $|H_0|<1$ and $q^2C_0-C_1=59/9$.
+Thus the first two terms are at least $-7z^2/6$ and (5) is nonnegative.
+For $e=1$, $g_1(h)<0$, $|H_1|<2$ and $q^2C_1-C_0=3/2$.
+Now the first two terms are at least $-z^2/3$, which again suffices.
+
+\secname{Equal-digit branches}
+Put $A_e=D_e-4C_e/5$. On $[0,2/3]$ the two residuals in (4) are
+\[
+ \begin{split}
+ R_{00}(v)&=g_0(v)-1-A_0 v/3+55v^2/18,\\
+ R_{11}(v)&=g_1(v)-1+\lambda-A_1 v/3+5v^2 .
+ \end{split}
+\]
+The preceding bounds give $A_0<8.123$, $A_1<5.874$ and $\lambda>1.3819$.
+The file \texttt{MahlerSharpCertificate.py} checks these branches with the
+Taylor minorants of degrees ten and eleven, rational bounds on $\pi$ and
+nonnegative Bernstein coefficients. The $00$ residual is first divided by $v$,
+with its endpoint value at $v=0$ obtained by continuity. Consequently (4)
+holds throughout the four closed branch intervals. Summing gives
+\[
+        G_{13/10}(N)\ge N-\lambda E_N +
+           P_{e_N}(u_N)-P_{e_0}(u_0) .
+\]
+Since $0\le u_n\le2/3$ the coboundary is bounded. This proves (3).
+
+\secname{Verification and the remaining estimate}
+\raggedright
+\texttt{MahlerSharpBounds.lean} and \texttt{MahlerSharp.lean} verify (1).
+They use the rational quadratic coefficients
+$(0,8.1666,-5.5462)$ and $(1.1043,10.4423,-14.7320)$, listed in ascending
+order at the uncentered argument $u$. \texttt{MahlerSwitchBounds.lean}
+and the same orbit module verify (2) using
+$(0,0,3.64)$ and $(3.50,-7.84,3.75)$.
+All polynomial certificates in the Lean source consist of rational identities
+and nonnegative homogeneous monomials on the specified intervals. The bounds on
+the initial endpoint use $0.864177262056<f_0<0.864177262057$.
+
+The exact optimality and attainment in (3)--(5) are proved in writing with
+the independent rational certificate. To establish the one-third inequality
+from (1) still requires a seed-specific uniform upper bound for
+$G_{13/10}(N)$ at the indicated slope. The halting question remains open.
+\end{document}
