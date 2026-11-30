@@ -4,7 +4,9 @@ Let H be any six-dimensional complex subspace of 3×3 matrices and m≥1. Write 
 
     2 R(H,m) ≥ 9m.
 
-In particular, every such restriction on three rows needs at least **fourteen products**. For a length-r rational or complex square formula, at most r−14 coefficient matrices of any one axis can lie in any three-dimensional linear subspace. At length 22 the maximum allowed by this bound is **eight**. All statements for rational decompositions follow by complex scalar extension, which preserves the dimension of a rational subspace and does not increase tensor rank.
+In particular, every such restriction on three rows needs at least **fourteen products**. For a length-r rational or complex square formula, at most r−14 coefficient matrices of any one axis can lie in any three-dimensional linear subspace. At length 22 the maximum allowed by this bound is **eight**. The fourteen-product equality can be excluded separately; the exact minimum on three rows is fifteen, and at length 22 the resulting occupancy bound is seven. [Proof of the exact minimum](six-space-minimum.md)
+
+All statements for rational decompositions follow by complex scalar extension, which preserves the dimension of a rational subspace and does not increase tensor rank.
 
 ## Removing a column of the output
 
