@@ -7,7 +7,7 @@ namespace LogRank.FieldChoiceProtocol
 
 open Matrix RankWidthDrop RankCutProtocol CentroidProtocol SpanOverlapCut UniversalCompletion
 
-private theorem product_split {I : Type*} [Fintype I] (l r p : I → ℕ)
+theorem product_split {I : Type*} [Fintype I] (l r p : I → ℕ)
     (lp : ∀ i, l i ≤ p i) (rp : ∀ i, r i ≤ p i) (i : I) (good : l i+r i ≤ p i) :
     (∏ j, l j)+(∏ j, r j) ≤ ∏ j, p j := by
   classical

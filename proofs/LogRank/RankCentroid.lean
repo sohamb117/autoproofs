@@ -68,13 +68,13 @@ theorem separated [Fintype Z] (T : RankWidthTree.Tree Z) (A B : Finset Z) (ha : 
   · exact ⟨B,hb,Or.inr ⟨Finset.sdiff_subset,ob⟩⟩
   · exact (ne rfl).elim
 
-theorem centroid [Fintype Z] (T : RankWidthTree.Tree Z) (cover : T.leaves = Finset.univ)
+theorem centroid_with_union [Fintype Z] (T : RankWidthTree.Tree Z) (cover : T.leaves = Finset.univ)
     (heavy : Finset Z → Prop) (upward : ∀ {u v}, u ⊆ v → heavy u → heavy v)
     (large : heavy Finset.univ) (small : ∀ z, ¬ heavy {z}) (empty : ¬heavy ∅)
     (opposite : ∀ s, T.EdgeCut s → heavy s → ¬heavy (Finset.univ \ s)) :
-    ∃ A B, T.EdgeCut A ∧ T.EdgeCut B ∧ ∀ i, ¬heavy (part A B i) := by
+    ∃ A B, T.EdgeCut A ∧ T.EdgeCut B ∧ (A ∪ B = T.leaves ∨ T.EdgeCut (A ∪ B)) ∧ ∀ i, ¬heavy (part A B i) := by
   obtain ⟨A,B,ha,hb,loc,unionHeavy,left,right⟩ := minimal_heavy heavy small T (cover ▸ large)
-  refine ⟨A,B,ha,hb,?_⟩
+  refine ⟨A,B,ha,hb,loc,?_⟩
   intro i
   cases i with
   | left => exact left
@@ -83,5 +83,13 @@ theorem centroid [Fintype Z] (T : RankWidthTree.Tree Z) (cover : T.leaves = Fins
     rcases loc with root|h
     · simpa [part,root,cover] using empty
     · exact opposite _ h unionHeavy
+
+theorem centroid [Fintype Z] (T : RankWidthTree.Tree Z) (cover : T.leaves = Finset.univ)
+    (heavy : Finset Z → Prop) (upward : ∀ {u v}, u ⊆ v → heavy u → heavy v)
+    (large : heavy Finset.univ) (small : ∀ z, ¬ heavy {z}) (empty : ¬heavy ∅)
+    (opposite : ∀ s, T.EdgeCut s → heavy s → ¬heavy (Finset.univ \ s)) :
+    ∃ A B, T.EdgeCut A ∧ T.EdgeCut B ∧ ∀ i, ¬heavy (part A B i) := by
+  obtain ⟨A,B,ha,hb,_,light⟩ := centroid_with_union T cover heavy upward large small empty opposite
+  exact ⟨A,B,ha,hb,light⟩
 
 end LogRank.RankCentroid
