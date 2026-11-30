@@ -61,8 +61,12 @@ Consequently
  Q_t\le b+(4/81)(8/27)^k\quad\Longrightarrow\quad \exists N:\ c_N<0.
 \]
 The height inequality $Y^3(Q_t-b)^5\le(4/81)^5$ also suffices.
-This coefficient increases the range of the test. The exact round
-$v+1$ above is certified with coefficient $4/513$.
+Write $K(s)=\lfloor v_2(19h_s-10)/3\rfloor$ and $D(s)=s+3K(s)+1$.
+At least one of $D(u),D(u+3),D(v+6)$ has credit $-1$ under the wider test.
+If a positive-credit one occurs before the initial descent finishes,
+its successor has $Q\le b$ and lands at $u+3$. At an $11$ or $101$ exit,
+the second one gives the same conclusion with landing $v+6$.
+The remaining exit gives negative credit at $D(u)$.
 
 \newpage
 \sect{The binary address of the same parity sequence}
@@ -73,12 +77,12 @@ Use the digits of the genuine orbit to define
 \]
 The infinite binary word $100100\ldots$ has value $4/7$. A halting
 witness can be found at credit two whenever the machine halts.
-In particular, for every $a$ with $1/2\le a<4/7$,
+In particular, for every $a$ with $1/2\le a\le4/7$,
 \[
  \boxed{\quad \exists N:\ c_N<0
      \quad\Longleftrightarrow\quad \exists t:\ c_t=2,\ G_t\le a.\quad}
 \]
-Allowing every $c_t\ge2$ in the test preserves the equivalence.
+Removing the credit restriction preserves the equivalence.
 The address has $0<x_t<1$ because both parities occur in every tail.
 The finite implication
 \[
@@ -97,7 +101,10 @@ Conversely, if $N$ is the first failure, its final three digits are
 $000$ and $c_{N-3}=2$. Any one among these three would earn two credits,
 leaving too few subsequent rounds to exhaust them. The first three seed
 credits are nonnegative, so this argument always applies.
-Thus $G_{N-3}=x_N/2<1/2$, as required.
+Thus $G_{N-3}=x_N/2<1/2$. Equality at $4/7$ is impossible.
+A rational $x_t$ would have an eventually periodic binary expansion,
+whereas the genuine parity sequence never repeats permanently at a fixed lag.
+Hence both $x_t$ and its nonzero rational multiple $G_t$ are irrational.
 
 \sect{An integer orbit inside the enlarged interval}
 Start at height six with zero credit. At round one the height is nine
@@ -108,15 +115,55 @@ between $9/19$ and $13/27$. The credit reaches $-1$ at round four.
 This example demonstrates the strict enlargement on an ordinary integer
 orbit. A crossing on the seed-eight orbit remains open.
 
-\sect{Verification and the open step}
-\small
-\texttt{MahlerHaltingPlateau.lean} proves the exact round from the Mahler
-and valuation tests. \texttt{MahlerHaltingPremium.lean} proves the wider threshold. \texttt{MahlerHaltingRepulsion.lean} proves the
-polynomial implication and its strict survival consequence.
-\texttt{HaltingResidualExample.lean} checks the sixteen true digits and
-the residual enclosure for the seed-six example.
-\texttt{HaltingDyadic.lean} proves the finite binary deadline
-and the equivalence. These results use ordinary Lean axioms and the
-integer recurrence. The existence of a seed-eight witness for a halting
-test is unproved.
+\newpage
+\sect{Where the genuine residual reaches its minimum}
+Put $T=2^{30}+9=1{,}073{,}741{,}833$. On the established integer replay,
+\[
+ \boxed{\quad Q_0<1,\qquad Q_t>27/16\quad(1\le t\le T).\quad}
+\]
+In particular $Q_0$ is the unique minimum on this prefix.
+This statement concerns the full infinite Mahler tail at every indicated
+time. It follows from two statistics of the finite parity sequence:
+the minimum credit over $2\le n\le T$ is four, and $e_T=1$.
+
+At an even time $s\ge2$ covered by these statistics,
+$Q_s>(3/2)^4/3=27/16$. Each earlier odd time has exactly the same
+$Q$ as the next even time. The final even digit supplies that successor
+for every remaining time in the interval. At time one, the six digits
+$110111$ give $f_1>557/729>3/4$ and $c_1=2$, which proves the same bound.
+Finally $Q_0=f_0<1$. This calculation leaves all digits after $T$ free.
+
+\sect{Arithmetic and verification}
+The file \texttt{MahlerResidualReplay.py} reads the existing little-endian
+trace produced by \texttt{MahlerSeedHarmonic.cpp}. Its SHA-256 digest is
+{\small\ttfamily 38f45fa9bed601a31ec0ccbcceee45b5fcecc6e4381c1afc614bfd45d7ed48fd}.
+The ten digits beginning at $2^{30}$ are $0011100001$.
+The replay finds the credit minimum four first at time two, obtains
+$c_T=536{,}880{,}530$, and verifies the final even digit.
+\texttt{MahlerResidualMinimum.lean} proves the implication from the
+integer minimum and final digit to the infinite-tail bounds.
+The billion-round integer inputs come from the reproducible external replay.
+
+There are two other ways to bound all residuals of a finite prefix.
+If the credits up to $B$ are nonnegative and $Q_B>b+1/6$, then every
+$t\le B$ strictly exceeds its amplified threshold. Along a solvent interval
+the quantity $Q-b$ propagates backwards with a nonnegative contribution
+from each even digit. A low starting residual can rise at most to
+$b+1/6$ while following the neutral triples. The first even digit at
+positive credit then returns it to $b$ or below. The full inequality
+applies at all intermediate positions of those triples.
+\texttt{MahlerHaltingCheckpoint.lean} proves this finite statement.
+\texttt{MahlerHaltingSeed.lean} checks every time through $2^{20}$ by
+using the kernel-certified integer trajectory, whose terminal height is
+even and whose final credit is $522{,}584$.
+
+A crossing at time $t$ also gives a negative round with
+$25N\le64(t+c_t)+733$. Indeed,
+$2^{D(s)-1}=2^s8^{K(s)}<152\cdot3^s$.
+Using $152^5<2^{37}$ and $3^5\le2^8$ gives $5D(s)\le8s+41$.
+Applying that bound to the three candidate rounds gives the result.
+\texttt{MahlerHaltingHorizon.lean} formalizes this inequality.
+
+The analytic implications are kernel-checked using standard Lean axioms.
+A threshold crossing after $T$ remains unproved, as does halting from seed eight.
 \end{document}
