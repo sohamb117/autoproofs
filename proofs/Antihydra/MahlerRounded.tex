@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\begin{document}
+\hdr {\LARGE\bfseries Nearest-integer carries at all real frequencies}\par
+Put $\beta=3/2$ and $\|x\|=\min_{a\in\mathbb Z}|x-a|$.
+For $1\le\alpha\le\beta$, $T\ge1$, let
+$F(\alpha,T)=\#\{0\le i\le T:\|\alpha\beta^i\|\ge1/5\}$.
+With $L=\lfloor\log_2 T\rfloor$, $v=\lfloor\log_2 L\rfloor$ and
+$v=0$ if $L=0$, we obtain the uniform bound
+\[
+                 20000 F(\alpha,T)\ge L(v-40000).                 \tag{1}
+\]
+The same proof permits an independently chosen $\alpha$ at every dyadic start
+in the sparse-window estimate below. An application to the seed is given on
+page three. The proof uses a published quantitative Subspace Theorem.
+
+\sect{Signed sparse vectors}
+Choose $X_i=\lfloor\alpha\beta^i+1/2\rfloor$ and
+$u_i=\alpha\beta^i-X_i$. Then $-1/2\le u_i<1/2$, and
+$b_i=2X_{i+1}-3X_i=3u_i-2u_{i+1}\in\{0,\pm1,\pm2\}$.
+If $b_i\ne0$, at least one of $|u_i|,|u_{i+1}|$ is at least $1/5$.
+
+Fix $n=2^j\ge64$. For each nonzero carry at offset $0\le t<n$ put
+$W_t=b_{n+t}2^t3^{n-1-t}$. For $B=3^nX_n$, iteration gives
+\[
+        B+\sum_t W_t=2^nX_{2n},\qquad
+        \sum_t|W_t|\le2(3^n-2^n)<B .                            \tag{2}
+\]
+The last inequality uses $X_n\ge3$. An empty window would give
+$2^n\mid X_n$ although $0<X_n\le2\beta^n<2^n$. Thus there are $r\ge1$
+weights. Each has only $2,3$ as prime factors. Their $3$-adic orders
+$n-1-t$ are pairwise distinct, so every nonempty signed tail subsum is
+nonzero. By (2), every subsum containing $B$ is positive.
+
+List the $W_t$ in increasing $t$ and let $X=(B,W_{t_1},\ldots,W_{t_r})$,
+$d=r+1$. Its projective height is $H=B/\gcd(X)$. Since each $|W_t|\le
+2\cdot3^{n-1}$, one has $H\ge3X_n/2$. Using
+$\frac12\beta^n\le X_n\le2\beta^n$ gives, for $n\ge64$,
+\[
+                      e^{n/3}\le H\le B\le 2(9/2)^n\le e^{2n}.  \tag{3}
+\]
+Use the coordinate forms at infinity and at $3$. At $2$ replace the
+first coordinate form by the sum of all coordinates. Write $P$ for the
+product of the absolute values over these three bases, with $|p|_p=p^{-1}$.
+All signed weights contribute one. Thus
+\[
+     P=B|B|_3\,|2^n X_{2n}|_2\le X_n2^{-n}\le2(3/4)^n,\qquad
+     P^{16}B\le2^{17}\big((3/4)^{16}(9/2)\big)^n<1.             \tag{4}
+\]
+
+\newpage
+\hdr\sect{Simultaneous interval count}
+For $w\in\{\infty,2,3\}$ use the coordinate maximum norm $\|X\|_w$.
+The norms outside these places are one because of the pure weights, hence
+$\prod_w\|X\|_w=H$. For each form, define
+$a_{iw}=\log(|L_{iw}(X)|_w/\|X\|_w)/\log H$.
+The archimedean ratios are at most one and the finite-place ones are at most one
+by the ultrametric inequality. Every form value is a nonzero integer of absolute
+value at most $2B\le e^{3n}$. The finite-place denominators are at most one,
+and the archimedean denominator is $B$. Equations (3)--(4) therefore give
+\[
+          -9\le a_{iw}\le0,\qquad \sum a_{iw}\le-d-1/16 .
+\]
+Round upward at mesh $1/(128d)$, obtaining $u_{iw}$ with total less than
+$-d-1/32$. Multiplication by $(d+1/32)/(-\sum u_{iw})$ gives fixed
+exponents $e_{iw}\ge a_{iw}$ with sum $-d-1/32$ and all entries nonpositive.
+
+There are at most $1152d+1$ choices per rounded entry. At $2$, the tail
+valuations $t+v_2(b_{n+t})$ are nondecreasing even across adjacent offsets.
+At $3$ they decrease strictly. At infinity the magnitudes are decreasing
+within each of the two groups $|b_{n+t}|=1$ and $|b_{n+t}|=2$. Record their
+membership with $r$ bits. Each of the four monotone lists takes at most
+$2^{1154d}$ values by encoding a nondecreasing list $(v_j)$ as the subset
+$\{v_j+j\}$. The three initial entries take at most $(1152d+1)^3\le2^{36d}$
+values. There are fewer than $2^{5000d}$ profiles in total.
+
+For each profile apply Evertse and Ferretti [1, Corollary 1.3] to
+$\mathbb Q$ and the three places above with $\varepsilon=1/32$.
+The forms at each place are independent and are drawn from the coordinates
+and their sum. Their normalized absolute values are at most $H^{e_{iw}}$.
+By [1, (1.7)], the proper exceptional space imposes a zero sum over a
+nonempty coordinate subset, excluded by (2) and the distinct $3$-adic orders.
+Therefore $H$ lies in $[1,d^{32d})$ or in one of at most
+\[
+ m=\lfloor 10^6 2^{2d}d^{12}32^2\log(192d)\rfloor
+\]
+intervals $[A,A^\omega)$ with $A>1$ and $\omega=64d\log(6d)$.
+For the initial range $n<96d\log d$. An ordinary interval gives
+$(\log A)/2\le n<3\omega\log A$, by (3), and hence contains at most
+$1+\log_2(6\omega)$ dyadic starts. For $d\ge2$ the first count and
+the latter count are each at most $2^{10d}$, while $m\le2^{50d}$.
+The number of dyadic starts admitting some $\alpha\in[1,\beta]$ with
+precisely $r=d-1$ nonzero carries is consequently below $2^{5100d}$.
+Identical exponents and forms work even when the realizing $\alpha$ differs
+from start to start; no ineffective interval endpoint enters the count.
+
+\newpage
+\hdr\sect{From carries to Fourier decay}
+Including the six starts below $64$ and summing over $1\le r\le K$,
+at most $B(K)=2^{10000(K+2)}$ dyadic starts admit at most $K$ carries.
+For a fixed $\alpha$, write $C_j$ for its count on $[2^j,2^{j+1})$.
+For every integer $m\ge0$,
+\[
+ mL\le\sum_{j<L} C_j+\sum_{k<m}B(k)
+ \le\#\{i<T:b_i\ne0\}+2\cdot2^{10000(m+1)}.
+\]
+The first inequality sums $(m-C_j)_+=\#\{k<m:C_j\le k\}$.
+For $v>40000$ put $m=\lfloor v/10000\rfloor-1$. Then the exponential
+term is at most $2L$ and $v\le10000(m+2)$. This gives
+$10000\#\{i<T:b_i\ne0\}\ge L(v-40000)$. Each far endpoint accounts
+for at most two nonzero carries, proving (1). When $v\le40000$, its
+right side is nonpositive.
+
+For independent zero-one digits of probability $p\in(0,1)$, let $\mu_p$
+be the law of $\sum_{j\ge0}\omega_j(2/3)^j$. With
+$\widehat\mu_p(t)=\int e^{-2\pi itx}\,d\mu_p(x)$, take $|t|=\alpha\beta^T$,
+$1\le\alpha<\beta$. The first $T+1$ squared Fourier factors in reverse order
+are $1-4p(1-p)\sin^2(\pi\alpha\beta^i)$ for $i=0,\ldots,T$. At a far
+endpoint the factor is at most $1-p(1-p)$ because
+$\sin(\pi/5)>1/2$. The remaining factors are at most one. Consequently
+\[
+ |\widehat\mu_p(t)|^2\le [1-p(1-p)]^{F(\alpha,T)},\qquad
+ |\widehat\mu_p(t)|\le
+ \exp\!\big[-c_p\log\log |t|\,\log\log\log |t|\big]
+\]
+for all sufficiently large $|t|$, with effective constants. This implies
+decay faster than every fixed negative power of $\log |t|$. For comparison,
+Dai [2, Proposition 2.5] proves a fixed logarithmic power for every rational
+contraction in the symmetric case.
+
+For the specific ray $t_N=\xi\beta^{N-1}$ at $p=1/4$, the comparison
+in \texttt{MahlerFourierLoss.lean} identifies the scale of
+$-\log|\widehat\mu_{1/4}(t_N)|$ with the number of parity switches up to
+an additive constant and fixed positive factors. Estimate (1) is sublinear
+in $N$ on this ray. A power $|t_N|^{-\delta}$ would instead force positive
+lower switch density; the one-third even-digit goal additionally needs the
+relevant density constant.
+
+\textbf{Verification.} \texttt{MahlerRounded.lean} kernel-checks the rounding
+identity, carry bounds, signed window formula, exclusion of zero signed
+subsums and dominance of the leading coordinate. The application of [1],
+profile and interval counting for these signed vectors, and the Fourier
+consequence are given in writing. 
+
+{\small [1] J.-H. Evertse and R. Ferretti, \emph{A further improvement of the
+Quantitative Subspace Theorem}, Ann. of Math. 177 (2013), 513--590.
+\href{https://doi.org/10.4007/annals.2013.177.2.4}{DOI}.\par
+[2] X.-R. Dai, \emph{When does a Bernoulli convolution admit a spectrum?},
+Adv. Math. 231 (2012), 1681--1693.}
+\end{document}
