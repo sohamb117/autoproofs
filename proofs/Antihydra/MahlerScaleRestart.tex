@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\hdr{\LARGE\bfseries A uniform saving after every restart}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and $S_N$ be the number
+of parity changes from $h_n$ to $h_{n+1}$ for $0\le n<N$.
+Write $G=G_{13/10}$ for the first harmonic in \texttt{MahlerBillion}.
+If $T\le 2^j$ and $2^{j+J}\le N$, then for every integer $q\ge1$,
+\[
+ G(N)< G(T)+N-T+11.49
+       -0.21q\max\{0,J-2^{112q}\}.                                 \tag{1}
+\]
+In particular, $J\ge 2^{112q+1}$ gives a saving of $0.105Jq$.
+For $J\ge2^{113}$ take $q=\lfloor(\log_2 J-1)/112\rfloor$.
+The saving is then at least
+\[
+         0.0009375\,J\log_2 J-0.1059375\,J.                         \tag{2}
+\]
+These estimates count any consecutive $J$ complete dyadic windows between
+$T$ and $N$. The bound holds with the same constants as $T$ varies.
+For $T\ge1$ and $N\ge 2^kT$, taking the first power of two at least $T$
+gives $J=\max(0,k-1)$ whenever $k\ge1$. For small $J$ the elementary
+bound in \texttt{MahlerBillion} gives a larger saving. The order
+$\log(N/T)\log\log(N/T)$ still falls short of a linear estimate.
+
+\sect{An explicit exceptional-scale count}
+Set $b_j=S_{2^{j+1}}-S_{2^j}$. We show
+\[
+                 \#\{j\ge0:b_j\le r\}\le 2^{112(r+1)}.             \tag{3}
+\]
+Use the lag-one mismatch case of the signed window construction in
+\texttt{MahlerUniformLag}, with $\varepsilon=1/128$. For $2^j\ge100$ an empty
+window is impossible. If a window has $k\ge1$ switches, its dimension
+is $d=k+1$. The three ordered lists of rounded exponents each have at most
+$\binom{9216d+k}{k}\le(18433e)^k\le2^{16k}$ possibilities, since $d/k\le2$.
+The three remaining entries have at most $(9216d+1)^3\le2^{24d}$ choices,
+so the number of profiles is at most $2^{72d}$.
+
+For each profile Evertse--Ferretti's Corollary 1.3 gives at most
+$10^6 2^{2d}d^{12}2^{14}\log(768d)\le2^{33d}$ noninitial height
+intervals. Here and below $d\ge2$. In $[A,A^\omega)$ with
+$\omega=256d\log(6d)$ there are at most
+$1+\log_2(6\omega)\le2^{3d}$ dyadic windows, by the bounds
+$e^{2^j/3}\le H\le e^{2\cdot2^j}$. The initial interval contains at most
+$384d\log d\le2^{7d}$ dyadic windows. Thus each profile contributes at
+most $2^{37d}$ scales. Summing the resulting $2^{109d}$ over
+$1\le k\le r$, and adding the seven indices with $2^j<100$, proves (3).
+This count bounds the number of exceptions without determining their locations.
+
+\sect{From scales to the harmonic}
+Among $J$ consecutive windows, at least $\max(0,J-2^{112q})$ contain
+at least $q$ switches by (3). Sum the counts over these disjoint windows
+and apply the kernel-checked interval calibration
+$G(N)<G(T)+N-T+11.49-0.21(S_N-S_T)$. This yields (1).
+\texttt{MahlerScaleRestart.lean} verifies this implication and its
+half-interval form, with the scale budget supplied as a hypothesis.
+The deduction of (3) from the published quantitative theorem and the
+final logarithmic arithmetic in (2) are written proofs.
+
+{\small J.-H. Evertse and R. G. Ferretti, \emph{A further improvement of the
+Quantitative Subspace Theorem}, Ann. Math. 177 (2013), 513--590,
+Corollary 1.3. \hfill\href{https://doi.org/10.4007/annals.2013.177.2.4}{Publisher}.}
+\end{document}
