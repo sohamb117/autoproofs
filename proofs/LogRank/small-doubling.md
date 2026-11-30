@@ -35,13 +35,39 @@ $$
 $$
 These are mixed-rank guarantees. Ben-Sasson, Lovett, and Ron-Zewi previously used approximate duality and PFR for related binary-rank and discrepancy bounds. Sudakov and Tomon proved a general $O(\sqrt r)$ upper bound in the real rank. [Ben-Sasson–Lovett–Ron-Zewi](https://ieee-focs.org/FOCS-2012-Papers/4874a177.pdf) · [Sudakov–Tomon](https://doi.org/10.1007/s10107-024-02117-9)
 
+## A high-doubling family with exact communication cost
+
+Take $b$ blocks and $d$ bit positions per block. In each block, both participants may hold either a $d$-bit word or one of its coordinate indices. The matrix entry is the selected bit when both inputs belong to the same block and contain one word and one index. Every other entry is zero. The matrix is symmetric.
+
+For $b,d>0$, Lean proves
+$$
+ \operatorname{rank}_F M=2bd\quad\text{for every field }F,
+ \qquad D(M)=\lfloor\log_2(bd)\rfloor+3 .
+$$
+
+The $2bd$ positive rectangles partition the 1-entries and have optimal length even among signed decompositions. To evaluate an entry, the party holding a coordinate sends its block and position, with a sentinel for an incompatible input. For the matching lower bound, the indicator of output 1 has rank $2bd$. The indicator of output 0 has rank $2bd+1$, because the original matrix has a zero row and a zero column. The two output ranks require at least $4bd+1$ leaves in any public-output protocol. The word inputs alone form an all-zero rectangle containing at least half of the input labels on each side.
+
+The complete row set $A$ nevertheless grows rapidly under XOR, and by symmetry so does the column set. For $1\le t\le b/2$ and any integer $e$ satisfying $b2^e\le 2^d$,
+$$
+ |S_t+S_t|\ge 2^{et}|S_t|,\qquad S_t=t(A\cup\{0\}).
+$$
+
+Each row occupies one block. A sum of $t$ rows can be specified by $t$ block labels and $t$ local row profiles. In the opposite direction, placing independently chosen local rows in $2t$ distinct blocks produces a distinct sum for every choice. These counts give the displayed inequality.
+
+To quantify the loss, set $b=2\cdot 2^m$ and $d=2(m+1)2^m$, and write $r=2bd$. For every scale $t\ge1$ and every admissible pair of input parameters $k,\ell$ for the sumset protocol, its numerical upper estimate $B=12k+t\ell+4$ satisfies
+$$
+ (m+1)r\le 8B^2 .
+$$
+
+Thus, for any fixed nonnegative integer $c$, choosing $m\ge8c^2$ forces every such estimate above $c\sqrt r$, while the exact communication cost stays logarithmic in $r$. This limits what the whole-row or whole-column doubling estimate from this note can certify. The construction leaves open protocols that first restrict the parties' inputs or use another cover.
+
 ## Replay with Lean 4.19.0
 
 `XorCoverProtocol.lean` uses the repository's ordinary mathlib environment. The end-to-end theorem in `SmallDoublingProtocol.lean` also imports teorth/pfr at its Lean 4.19.0 revision. From the autoproofs repository root, run the following commands.
 
 ```sh
 lake exe cache get
-lake build proofs.LogRank.XorSumsetDimension proofs.LogRank.XorSumsetRank
+lake build proofs.LogRank.BlockOrbitWitness proofs.LogRank.XorSumsetDimension proofs.LogRank.XorSumsetRank
 pfr_dir="$(mktemp -d)"
 git clone --depth 1 --branch v4.19.0 https://github.com/teorth/pfr.git "$pfr_dir"
 test "$(git -C "$pfr_dir" rev-parse HEAD)" = 859f6b23d5532de385cff18fc25381e715dba199
@@ -51,3 +77,5 @@ lake env lean proofs/LogRank/SmallDoublingProtocol.lean
 ```
 
 The public theorems in `LogRank.XorCoverProtocol` include `small_doubling_protocol`, `either_side_protocol`, `sumset_protocol`, `mixed_rank_protocol`, and `rank_ratio_protocol`. The intermediate `weighted_coset_protocol` accepts any explicit cover satisfying its cardinality bound and can be checked without PFR.
+
+The high-doubling construction uses the ordinary project environment. Its main endpoints are `LogRank.BlockIndex.exact_protocol_cost` and `LogRank.BlockIndex.arbitrary_constant_loss` in `BlockOrbitWitness.lean`.

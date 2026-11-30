@@ -162,7 +162,8 @@ private theorem announce_cost {X Y : Type*} (n : ℕ) (msg : X → Word n)
     simp only [announceWord, Protocol.cost]
     omega
 
-private theorem announce {X Y I : Type*} [Fintype I] (m b : ℕ)
+/-- Alice sends a finite message to choose a continuation protocol. -/
+theorem announce {X Y I : Type*} [Fintype I] (m b : ℕ)
     (hi : Fintype.card I ≤ 2^m) (msg : X → I) (next : I → Protocol X Y)
     (hb : ∀ i, (next i).cost ≤ b) :
     ∃ p : Protocol X Y, p.cost ≤ m+b ∧ ∀ x y, p.eval x y = (next (msg x)).eval x y := by
