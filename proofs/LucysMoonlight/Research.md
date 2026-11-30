@@ -16,6 +16,25 @@ or numerical kernel evaluations is not the main route. The existing finite
 exclusions are constraints on possible constructions, not the intended
 final proof.
 
+`WeightedForest.md` refines the tree interpretation so that the universal
+main orbit follows actual selected edges and each fuel cost equals the
+number of off-path children. `WeightedForest.lean` verifies that forest,
+its correspondence with the main recurrence, and both reset types with
+their intervening guarded zero updates. A uniform binary expansion realizes
+weighted time as ordinary depth and reset fuel as a count of internal vertices. In creation labels
+`L_i` along the selected binary path, an immediate return has the exact
+rule `A=L_(a+1)`: the next phase uses that label as a depth. The construction
+does not yet determine the branch at that new depth, and zero excursions
+retain their own termination obligation.
+
+`RationalCostCocycle.md` gives a complementary finite inverse construction
+on valid rational-base addresses: four offsets recover main costs and three
+offsets invert the normalized zero chain. It recognizes completed reset
+ancestry, but selecting the valid path at a requested weight still requires
+the integer-address constraint. Ignoring that constraint accepts nonintegers,
+so finite local control alone does not decide the next phase. This note is
+reviewed mathematics, not a new Lean result.
+
 `WeightedTree.md` gives an exact weighted outcome word and a rational-tree
 interpretation of its costs. `WeightedTree.lean` proves the local parent/fuel
 identity, the immediate-reset boundary identity, and a closed subtree family:
