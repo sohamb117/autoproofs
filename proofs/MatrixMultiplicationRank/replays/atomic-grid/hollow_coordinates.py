@@ -74,6 +74,9 @@ for indices in product(range(9), repeat=3):
         boundary += 1
     else:
         residual[indices] = value
+packed_slices = tuple(sum(residual[i, j, k] << (6*j + k) for j, k in product(range(6), repeat=2))
+                      for i in range(6))
+assert packed_slices == (4479579095, 23622678999, 43317735, 4294983702, 264513, 33599616)
 assert boundary == 513 and len(residual) == 216
 assert all(value == residual[j, k, i] for (i, j, k), value in residual.items())
 assert all(residual[i, j, k] == 1 and residual[3+i, 3+j, 3+k] == 0

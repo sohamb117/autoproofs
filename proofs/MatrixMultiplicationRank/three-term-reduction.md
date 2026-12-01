@@ -63,7 +63,7 @@ Let `1` denote an ordinary term, `D` the dual-number form, `A` a collinear core,
 | `1AB` | 319 | 7,464 | 0 | 0 | 0 |
 | `1BB` | 358 | 11,500 | 0 | 0 | 0 |
 
-Run both exact replays from the repository root. The binary classification, the PID and specialization arguments, and the hollow case assembly are outside the Lean theorem. Rational cancellations requiring four or more terms, nonintegral atomic singletons, nonunit transitions and unrestricted 22-product formulas remain open. [Seven-dimensional search](replays/atomic-grid/hollow_codes.cpp) · [Local forms](replays/atomic-grid/hollow_models.hpp)
+Run both exact replays from the repository root. The binary classification, the PID and specialization arguments, and the hollow case assembly are outside the Lean theorem. The subsequent four-term calculation excludes a four-term integral block accompanied by three individually integral terms. [Four-term reduction](four-term-reduction.md) [Seven-dimensional search](replays/atomic-grid/hollow_codes.cpp) · [Local forms](replays/atomic-grid/hollow_models.hpp)
 
 ```sh
 c++ -std=c++20 -O3 proofs/MatrixMultiplicationRank/replays/atomic-grid/triple_cores.cpp -o /tmp/triple-cores
