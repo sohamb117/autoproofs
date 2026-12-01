@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <iostream>
 #include <map>
+#include <string>
 #include <set>
 #include <vector>
 
@@ -16,35 +17,6 @@ using Domains = std::array<std::vector<Row>, 9>;
 using Edges = std::vector<std::vector<int>>;
 
 unsigned parity(Row u) { return std::popcount(u) % 2; }
-// The residual uses 7-2p ordinary terms and p tangent terms. Over F₂,
-// a tangent term is the epsilon coefficient of the product of three dual numbers.
-unsigned pairs = 0, scalars = 7;
-std::array<std::array<Row,128>,128> pair_functionals;
-std::array<unsigned,128> contraction_ranks;
-
-void set_algebra(unsigned p) {
-    pairs = p;
-    scalars = 7-2*p;
-    Row scalar_mask = (1U << scalars)-1;
-    for (Row x = 0; x < 128; ++x) {
-        contraction_ranks[x] = std::popcount(x & scalar_mask);
-        for (unsigned i = scalars; i < 7; i += 2)
-            contraction_ranks[x] += ((x >> i) & 1) ? 2 : ((x >> (i+1)) & 1);
-        for (Row y = 0; y < 128; ++y) {
-            Row functional = x & y & scalar_mask;
-            for (unsigned i = scalars; i < 7; i += 2) {
-                Row x0 = (x >> i)&1, x1 = (x >> (i+1))&1;
-                Row y0 = (y >> i)&1, y1 = (y >> (i+1))&1;
-                functional |= ((x0 & y1) ^ (x1 & y0)) << i;
-                functional |= (x0 & y0) << (i+1);
-            }
-            pair_functionals[x][y] = functional;
-        }
-    }
-}
-
-unsigned weight(Row x) { return contraction_ranks[x]; }
-Row mul(Row x, Row y) { return pair_functionals[x][y]; }
 Row sum(const Basis &b) { return b[0] ^ b[1] ^ b[2]; }
 
 unsigned rank(const std::vector<Row> &rows) {
@@ -73,16 +45,18 @@ Space span(const Basis &b) {
     return s;
 }
 
+#include "hollow_models.hpp"
+
 struct Code {
     Basis base;
     std::vector<Row> high;
     std::vector<Basis> bases, duals;
     explicit Code(Basis b) : base(b) {
         auto s = span(b);
-        for (Row x : s) if (weight(x) >= 5) high.push_back(x);
+        for (Row x : s) if (eligible(x)) high.push_back(x);
         for (Row u : s) for (Row v : s) for (Row w : s) {
             Basis q{u, v, w};
-            if (weight(sum(q)) < 5 || rank({u,v,w}) != 3) continue;
+            if (!eligible(sum(q)) || rank({u,v,w}) != 3) continue;
             bases.push_back(q);
             // duals[k] describes the kth dual functional of q in the fixed base.
             Basis dual{};
@@ -112,7 +86,8 @@ void enumerate_codes() {
         }
 }
 
-std::vector<int> representatives() {
+std::vector<int> pair_representatives(unsigned pairs) {
+    unsigned scalars=7-2*pairs;
     std::vector<int> reps;
     std::set<int> marked;
     for (int i = 0; i < static_cast<int>(codes.size()); ++i) {
@@ -135,14 +110,35 @@ std::vector<int> representatives() {
     return reps;
 }
 
-bool injective(const Code &u, const Code &v) {
-    for (Row x : u.high) if (rank({mul(x,v.base[0]), mul(x,v.base[1]), mul(x,v.base[2])}) == 3) return true;
+std::vector<int> core_representatives() {
+    auto actions=first_actions();
+    std::vector<int> representatives;
+    std::set<int> marked;
+    for (int i=0;i<static_cast<int>(codes.size());++i) {
+        if (marked.contains(i)) continue;
+        if (std::none_of(codes[i].high.begin(),codes[i].high.end(),[](Row x){ return weight(0,x)>=5; })) continue;
+        representatives.push_back(i);
+        std::vector<int> queue{i};
+        marked.insert(i);
+        for (unsigned k=0;k<queue.size();++k) {
+            auto a=codes[queue[k]].base;
+            for (const auto &f : actions) {
+                int next=index_of.at(span({f[a[0]],f[a[1]],f[a[2]]}));
+                if (marked.insert(next).second) queue.push_back(next);
+            }
+        }
+    }
+    return representatives;
+}
+
+bool injective(int h,const Code &u, const Code &v) {
+    for (Row x : u.high) if (weight(h,x)>=5 && rank({mul(h,x,v.base[0]), mul(h,x,v.base[1]), mul(h,x,v.base[2])}) == 3) return true;
     return false;
 }
 
-std::set<int> orthogonal_codes(const Code &u, const Code &v) {
+std::set<int> orthogonal_codes(int h,const Code &u, const Code &v) {
     std::vector<Row> products;
-    for (Row a : u.base) for (Row b : v.base) products.push_back(mul(a,b));
+    for (Row a : u.base) for (Row b : v.base) products.push_back(mul(h,a,b));
     if (rank(products) > 4) return {};
     std::vector<Row> orth;
     for (Row x = 1; x < 128; ++x) {
@@ -155,12 +151,12 @@ std::set<int> orthogonal_codes(const Code &u, const Code &v) {
 }
 
 // All rows p with <u_k v_j,p>=0 and <x v_j,p>=delta_jk.
-std::vector<Row> candidates(const Basis &u, const Basis &v, int k) {
+std::vector<Row> candidates(int h,const Basis &u, const Basis &v, int k) {
     std::vector<Row> result;
     for (Row p = 0; p < 128; ++p) {
         bool allowed = true;
         for (int j = 0; j < 3; ++j)
-            if (parity(p & mul(u[k],v[j])) || parity(p & mul(sum(u),v[j])) != (j == k)) allowed = false;
+            if (parity(p & mul(h,u[k],v[j])) || parity(p & mul(h,sum(u),v[j])) != (j == k)) allowed = false;
         if (allowed) result.push_back(p);
     }
     return result;
@@ -168,12 +164,12 @@ std::vector<Row> candidates(const Basis &u, const Basis &v, int k) {
 
 // Evaluate the candidate-existence test for every ordered pair of bases.
 // Cache the attainable functionals on v in its fixed base.
-Edges edges(const Code &u, const Code &v) {
+Edges edges(int h,const Code &u, const Code &v) {
     Edges result(u.bases.size());
     std::map<std::pair<Row,Row>,unsigned> cache;
     for (int i = 0; i < static_cast<int>(u.bases.size()); ++i) {
         auto &q = u.bases[i];
-        Row x = sum(q);
+        Row x = sum(q); if(weight(h,x)<5)continue;
         Basis allowed{};
         for (int k = 0; k < 3; ++k) {
             auto key = std::make_pair(q[k], x);
@@ -183,8 +179,8 @@ Edges edges(const Code &u, const Code &v) {
                     unsigned dual = 0;
                     bool ok = true;
                     for (int j = 0; j < 3; ++j) {
-                        if (parity(p & mul(q[k],v.base[j]))) ok = false;
-                        dual |= parity(p & mul(x,v.base[j])) << j;
+                        if (parity(p & mul(h,q[k],v.base[j]))) ok = false;
+                        dual |= parity(p & mul(h,x,v.base[j])) << j;
                     }
                     if (ok) mask |= 1U << dual;
                 }
@@ -208,9 +204,9 @@ struct Completion {
     bool pair_ok(int i, Row a, int j, Row b) const {
         int left = i/3, right = j/3;
         if (left == right) return true;
-        if (right != (left+1)%3) { std::swap(left,right); std::swap(i,j); }
+        if (right != (left+1)%3) { std::swap(left,right); std::swap(i,j); std::swap(a,b); }
         const auto &prev = q[(left+2)%3];
-        return parity(mul(a,b) & prev[j%3]) == 0 && parity(mul(a,b) & sum(prev)) == 1;
+        return parity(mul(left,a,b) & prev[j%3]) == 0 && parity(mul(left,a,b) & sum(prev)) == 1;
     }
 
     bool search(unsigned chosen, const Domains &domains) {
@@ -226,7 +222,7 @@ struct Completion {
             bool ok = true;
             for (int j = 0; j < 3; ++j) for (int k = 0; k < 3; ++k)
                 if (((chosen >> (3*g+j))&1) && ((chosen >> (3*t+k))&1)
-                    && !parity(a & mul(p[g][j],p[t][k]))) ok = false;
+                    && !parity(a & mul(g,p[g][j],p[t][k]))) ok = false;
             if (!ok) continue;
             Domains remaining;
             for (int j = 0; j < 9; ++j) if (!((next >> j)&1)) {
@@ -241,37 +237,35 @@ struct Completion {
     bool solve() {
         Domains domains;
         for (int h = 0; h < 3; ++h) for (int k = 0; k < 3; ++k)
-            domains[3*h+k] = candidates(q[(h+1)%3],q[(h+2)%3],k);
+            domains[3*h+k] = candidates((h+1)%3,q[(h+1)%3],q[(h+2)%3],k);
         return search(0,domains);
     }
 };
 
 int main(int argc, char **argv) {
-    if (argc > 2 || (argc == 2 && (argv[1][0] < '0' || argv[1][0] > '3' || argv[1][1]))) {
-        std::cerr << "Usage: hollow-codes [0|1|2|3]\n";
+    std::string name=argc==1 ? "0" : argv[1];
+    bool pair_mode=name.size()==1 && name[0]>='0' && name[0]<='3';
+    unsigned pairs=pair_mode ? name[0]-'0' : 0;
+    if (pair_mode) name=std::string(7-2*pairs,'1')+std::string(pairs,'D');
+    if (argc>2 || !set_model(name)) {
+        std::cerr << "Usage: hollow-codes [0|1|2|3|block-string]\n";
         return 2;
     }
-    set_algebra(argc == 1 ? 0 : argv[1][0]-'0');
-    for (Row x = 0; x < 128; ++x) {
-        std::vector<Row> contraction;
-        for (int j = 0; j < 7; ++j) contraction.push_back(mul(x,1U << j));
-        assert(rank(contraction) == weight(x));
-        for (Row y = 0; y < 128; ++y) for (Row z = 0; z < 128; ++z)
-            assert(parity(mul(x,y) & z) == parity(x & mul(y,z)));
-    }
+    for (int h=0;h<3;++h) for (Row x=0;x<128;++x) for (Row y=0;y<128;++y) for (Row z=0;z<128;++z)
+        assert(parity(mul(h,x,y)&z)==parity(x&mul((h+1)%3,y,z)));
     enumerate_codes();
-    auto reps = representatives();
-    unsigned triples = 0, ordered = 0;
+    auto reps=pair_mode ? pair_representatives(pairs) : core_representatives();
+    unsigned triples=0, ordered=0;
     std::uint64_t nodes = 0;
     for (int i : reps) {
         const auto &u = codes[i];
         for (const auto &v : codes) {
-            if (v.high.empty() || !injective(u,v)) continue;
-            for (int k : orthogonal_codes(u,v)) {
+            if (v.high.empty() || !injective(0,u,v)) continue;
+            for (int k : orthogonal_codes(0,u,v)) {
                 const auto &w = codes[k];
-                if (!injective(v,w) || !injective(w,u)) continue;
+                if (!injective(1,v,w) || !injective(2,w,u)) continue;
                 ++triples;
-                auto uv = edges(u,v), vw = edges(v,w), wu = edges(w,u);
+                auto uv = edges(0,u,v), vw = edges(1,v,w), wu = edges(2,w,u);
                 for (int a = 0; a < static_cast<int>(uv.size()); ++a)
                     for (int b : uv[a]) for (int c : vw[b]) {
                         if (!std::binary_search(wu[c].begin(),wu[c].end(),a)) continue;
@@ -283,12 +277,14 @@ int main(int argc, char **argv) {
             }
         }
     }
-    std::cout << pairs << " tangent blocks, " << codes.size() << " subspaces, " << reps.size() << " representatives, " << triples
+    std::cout << name << ", " << codes.size() << " subspaces, " << reps.size() << " representatives, " << triples
               << " subspace triples, " << ordered << " ordered bases, " << nodes << " search nodes, no completion\n";
-    constexpr std::array<unsigned,4> rep_count{33,326,1486,2162};
-    constexpr std::array<unsigned,4> triple_count{1015,9004,38962,64082};
-    constexpr std::array<unsigned,4> ordered_count{13728,133488,606192,1188672};
-    constexpr std::array<unsigned,4> node_count{270470,1690244,5823024,9922880};
-    assert(codes.size() == 11811 && reps.size() == rep_count[pairs] && triples == triple_count[pairs]);
-    assert(ordered == ordered_count[pairs] && nodes == node_count[pairs]);
+    if (pair_mode) {
+        constexpr std::array<unsigned,4> rep_count{33,326,1486,2162};
+        constexpr std::array<unsigned,4> triple_count{1015,9004,38962,64082};
+        constexpr std::array<unsigned,4> ordered_count{13728,133488,606192,1188672};
+        constexpr std::array<unsigned,4> node_count{270470,1690244,5823024,9922880};
+        assert(codes.size()==11811 && reps.size()==rep_count[pairs] && triples==triple_count[pairs]);
+        assert(ordered==ordered_count[pairs] && nodes==node_count[pairs]);
+    }
 }
