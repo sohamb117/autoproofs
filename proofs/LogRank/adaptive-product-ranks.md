@@ -29,3 +29,15 @@ The converse gives a structural witness for every matrix whose deterministic cos
 ## A fixed-size test for one-way communication
 
 Fix an anchor row. If every section on the anchor and \(s>0\) other rows has product rank strictly below \(1+s+\binom{s}{2}\), the columns can be named and the output announced using \((s-1)\lceil\log_2 r\rceil+2\) bits, with \(r\) the full sign rank. In particular, a ratio of at most \(K\) on anchor-containing sections of exactly \(2K+1\) rows suffices with \(s=2K\). Only one row-set size needs to be tested. Every retained standard monomial of degree \(s\) would supply \(2^s\) original columns realizing all sign patterns after normalization; the corresponding section has rank exactly \(1+s\) and product rank exactly \(1+s+\binom{s}{2}\). [Original-column witnesses](MomentShattering.lean) · [Section ranks](ShatteredMomentSection.lean) · [One-way protocol](ThinRowMomentProtocol.lean)
+
+## Choosing both a degree and a speaker
+
+Let \(R_j(S')\) denote the rank of the matrix with rows indexed by ordered \(j\)-tuples of rows of \(S'\), and entries equal to the products of those \(j\) signs. Fix \(L\ge1\). Each hard restriction may now supply a \(c\)-bit terminal or any one degree \(1\le j\le L\) and either orientation \(A=S'\) or \(A=(S')^\top\) satisfying \(R_{j+1}(A)\le K R_j(A)\). The verified communication bound is
+\[
+ 4\left(2L\bigl(L+K(L+1)\bigr)d+\max\{c,3\}\right)+1.
+\]
+In particular, polylogarithmic \(K,L,c\) suffice. The question on the chosen side remains the disagreement of two actual rows; the degree controls how the proof pays for that question. [Adaptive protocol](AdaptiveMomentProtocol.lean)
+
+At the chosen degree, the two child values of \(R_jR_{j+1}^K\) sum to at most the parent value by degree descent. Every other degree and orientation can only decrease. Multiplying the positive weights \(\max\{1,R_j R_{j+1}^K\}\) over both sides and all \(L\) degrees gives one additive leaf budget for the whole tree. The general estimate \(R_j(A)\le(\operatorname{rank}A)^j\) bounds its initial value. [Product-rank inequalities](MomentRankPowers.lean) · [Combining the budgets](MomentMenuBudget.lean)
+
+Consequently, a matrix exceeding this communication bound contains a single restriction harder than \(c\) bits on which \(R_{j+1}>K R_j\) for every \(1\le j\le L\), simultaneously for rows and columns. Selecting a separate restriction for each degree would give a weaker conclusion. [Simultaneous witness](AdaptiveMomentProtocol.lean)
