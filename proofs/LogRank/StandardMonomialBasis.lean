@@ -190,6 +190,44 @@ theorem degree_count [Fintype Y] (p : Y → Finset I) (k : ℕ) :
   rw [space] at h
   simpa only [family,cutoff] using h
 
+/-- The retained monomials up to degree k span all evaluations up to that degree. -/
+theorem degree_span (p : Y → Finset I) (k : ℕ) :
+    span ℝ (Set.range (fun z : (family p).filter (fun s ↦ s.card ≤ k) ↦ mono p z.val)) =
+      degreeSpace p k := by
+  classical
+  let F := (family p).filter (fun s ↦ s.card ≤ k)
+  let U := span ℝ (Set.range (fun z : F ↦ mono p z.val))
+  apply le_antisymm
+  · apply span_le.mpr
+    rintro _ ⟨z,rfl⟩
+    exact BooleanMomentSpace.mem _ _ _ (mem_filter.mp z.property).2
+  · have generate (m : ℕ) : ∀ s : Finset I, key s = m → s.card ≤ k → mono p s ∈ U := by
+      induction m using Nat.strong_induction_on with
+      | h m ih =>
+        intro s hm low
+        by_cases retained : s ∈ family p
+        · exact subset_span ⟨(⟨s,mem_filter.mpr ⟨retained,low⟩⟩ : F),rfl⟩
+        · have dep : mono p s ∈ before (mono p) key (key s) := by
+            simpa only [family,kept,mem_filter,mem_univ,true_and,not_not] using retained
+          apply (show before (mono p) key (key s) ≤ U from ?_) dep
+          apply span_le.mpr
+          rintro _ ⟨t,ht,rfl⟩
+          have degree : t.card ≤ s.card := by
+            rw [←degree_key t,←degree_key s]
+            exact Nat.div_le_div_right ht.le
+          exact ih (key t) (ht.trans_eq hm) t rfl (degree.trans low)
+    apply span_le.mpr
+    rintro _ ⟨s,low,rfl⟩
+    exact generate _ s rfl low
+
+/-- Gaussian elimination also gives linear independence of the retained evaluations. -/
+theorem degree_independent [Fintype Y] (p : Y → Finset I) (k : ℕ) :
+    LinearIndependent ℝ (fun z : (family p).filter (fun s ↦ s.card ≤ k) ↦ mono p z.val) := by
+  classical
+  apply linearIndependent_iff_card_eq_finrank_span.mpr
+  change Fintype.card _ = Module.finrank ℝ (span ℝ (Set.range (fun z : (family p).filter (fun s ↦ s.card ≤ k) ↦ mono p z.val)))
+  rw [degree_span,Fintype.card_coe,degree_count]
+
 /-- The degree-(k+1) layer has size equal to the increment of the
 dimension between the two consecutive degrees. -/
 theorem layer_count [Fintype Y] (p : Y → Finset I) (k : ℕ) :
