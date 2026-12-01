@@ -34,7 +34,7 @@ theorem columns_card (I : Type*) [Fintype I] [DecidableEq I] :
   classical
   rw [card_image_of_injective _ (col_injective I), card_univ, Fintype.card_fun,Fintype.card_bool]
 
-private def parity (S : Finset I) (x : I → Bool) : ℝ := ∏ i∈S, sign (x i)
+def parity (S : Finset I) (x : I → Bool) : ℝ := ∏ i∈S, sign (x i)
 
 private theorem dot (S T : Finset I) :
     ∑ x : I → Bool, parity S x * parity T x =
@@ -60,7 +60,7 @@ private theorem dot (S T : Finset I) :
     apply Finset.prod_eq_zero (mem_univ i)
     by_cases memS : i∈S <;> by_cases memT : i∈T <;> simp_all [Fintype.sum_bool,factor,sign]
 
-private theorem independent {J : Type*} [Fintype J] (p : J → Finset I) (distinct : Function.Injective p) :
+theorem independent {J : Type*} [Fintype J] (p : J → Finset I) (distinct : Function.Injective p) :
     LinearIndependent ℝ (fun j ↦ parity (p j)) := by
   classical
   rw [Fintype.linearIndependent_iff]
