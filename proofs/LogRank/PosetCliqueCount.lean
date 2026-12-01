@@ -154,4 +154,23 @@ theorem count_power (S : Finset I) (F : Finset (Finset I))
     _ ≤ (2^l)^2*2^k := Nat.mul_le_mul_right _ (term.trans (Nat.pow_le_pow_left log_cover 2))
     _ = _ := by rw [← pow_mul, Nat.mul_comm l 2, ← pow_add]
 
+/-- The ambient coordinate set can be arbitrarily large. In a down-set,
+every coordinate that actually occurs contributes its singleton member. -/
+theorem count_profile (F : Finset (Finset I)) (down : ∀ a∈F, ∀ b⊆a, b∈F)
+    (r H : ℕ) (low : (F.filter (fun a ↦ a.card ≤ 1)).card ≤ r) (cap : (edges F).card ≤ H) :
+    F.card ≤ 2^(2*Nat.clog 2 (r+1) + Nat.sqrt (2*H)) := by
+  let S := F.biUnion id
+  have supported : ∀ a∈F, a⊆S := fun a ha i hi ↦ mem_biUnion.mpr ⟨a,ha,hi⟩
+  have used : S.card ≤ (F.filter (fun a ↦ a.card ≤ 1)).card := by
+    apply card_le_card_of_injOn (fun i ↦ ({i} : Finset I))
+    · intro i hi
+      obtain ⟨a,ha,hi⟩ := mem_biUnion.mp hi
+      exact mem_filter.mpr ⟨down a ha {i} (singleton_subset_iff.mpr hi),by simp⟩
+    · intro i _ j _ eqn
+      simpa only [singleton_inj] using eqn
+  apply (count_power S F supported down H cap).trans
+  apply Nat.pow_le_pow_right (by decide)
+  exact Nat.add_le_add_right (Nat.mul_le_mul_left 2
+    (Nat.clog_mono_right 2 (Nat.add_le_add_right (used.trans low) 1))) _
+
 end LogRank.PosetCliqueCount
