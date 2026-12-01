@@ -2,7 +2,7 @@
 // Generate the parity tape with MahlerSeedHarmonic.cpp and its original table:
 // python3 MahlerSeedHarmonic.py | ./seed-harmonic 30 balanced.bits
 // python3 MahlerSignedGrid.py > signed-grid
-// ./signed-scan EXPONENT VERIFIED_LITTLE_ENDIAN_TAPE < signed-grid
+// ./signed-scan EXPONENT VERIFIED_LITTLE_ENDIAN_TAPE [--checkpoint-frontier] < signed-grid
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -61,7 +61,21 @@ struct Cap {
 
 // The interval at each block end allows a forward prefix scan using bounded
 // working storage. The final phase f_(N+10) is entirely unknown in [0,1].
-void scan(std::size_t n, const std::vector<std::uint8_t>& tape, const Grid& grid) {
+void scan(std::size_t n, const std::vector<std::uint8_t>& tape, const Grid& grid,
+          bool checkpointFrontier) {
+    std::vector<std::size_t> checkpoints;
+    if (checkpointFrontier) {
+        for (std::size_t factor=1; 7*factor<=n; factor*=2) {
+            for (std::size_t mantissa : {7,10,16,20,25}) {
+                if (mantissa*factor<=n) checkpoints.push_back(mantissa*factor);
+            }
+        }
+        std::sort(checkpoints.begin(),checkpoints.end());
+        checkpoints.erase(std::unique(checkpoints.begin(),checkpoints.end()),checkpoints.end());
+    }
+    checkpoints.push_back(n+1);
+    std::size_t nextCheckpoint=0;
+    std::size_t switches=0;
     const std::size_t blocks = (n+block-1)/block;
     std::vector<Interval> ends(blocks);
     Interval f{0,scale};
@@ -93,6 +107,12 @@ void scan(std::size_t n, const std::vector<std::uint8_t>& tape, const Grid& grid
             totals.hi.harmonic += v.hi.harmonic;
             totals.lo.signedMode += v.lo.signedMode;
             totals.hi.signedMode += v.hi.signedMode;
+            if (checkpointFrontier) switches += digit(tape,i)!=digit(tape,i+1);
+            if (i+1==checkpoints[nextCheckpoint]) {
+                std::cout << "checkpoint " << i+1 << ' ' << totals.lo.harmonic << ' '
+                          << totals.hi.harmonic << ' ' << switches << '\n';
+                ++nextCheckpoint;
+            }
             for (auto& cap : caps) {
                 const Int target = cap.slope*static_cast<Int>(i+1)+cap.intercept;
                 const Int lo = cap.signedMode ? totals.lo.signedMode : totals.lo.harmonic;
@@ -112,7 +132,9 @@ void scan(std::size_t n, const std::vector<std::uint8_t>& tape, const Grid& grid
 }
 
 int main(int argc, char** argv) {
-    if (argc!=3) return 2;
+    if (argc!=3 && argc!=4) return 2;
+    const bool checkpointFrontier=argc==4;
+    if (checkpointFrontier && std::string(argv[3])!="--checkpoint-frontier") return 2;
     const auto exponent = std::stoul(argv[1]);
     // Even the crude harmonic bound of 2.3 per term fits int64_t up to 2^34.
     if (exponent<3 || exponent>34) return 2;
@@ -128,5 +150,5 @@ int main(int argc, char** argv) {
             point.harmonic < -2*unit || point.harmonic > 2*unit ||
             point.signedMode < -unit || point.signedMode > unit)
             throw std::runtime_error("invalid certified interpolation grid");
-    scan(n,tape,grid);
+    scan(n,tape,grid,checkpointFrontier);
 }
