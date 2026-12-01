@@ -13,7 +13,8 @@ namespace LogRank.DenseArbitraryPrimeWitness
 open Matrix FieldRankGadgets FieldIndependent
 open scoped Kronecker
 
-private theorem factor {X Y K : Type*} [Fintype X] [Fintype Y] [Field K] (A : Matrix X Y K) :
+/-- Factor a finite matrix through a space of dimension equal to its rank. -/
+theorem factor {X Y K : Type*} [Fintype X] [Fintype Y] [Field K] (A : Matrix X Y K) :
     ∃ L : Matrix X (Fin A.rank) K, ∃ U : Matrix (Fin A.rank) Y K, L*U=A := by
   classical
   let V := Submodule.span K (Set.range A.row)
