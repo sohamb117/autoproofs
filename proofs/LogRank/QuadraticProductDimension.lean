@@ -21,10 +21,12 @@ private def observe (C : I → X → ℝ) : (ℝ × coeffSpace I) →ₗ[ℝ] (X
   map_add' p q := by ext x; simp [add_smul]; ring
   map_smul' a q := by ext x; simp [smul_add, smul_smul, mul_add]
 
+omit [LinearOrder I] in
 private theorem eval_zero (C : I → X → ℝ) (p : LinearMap.ker (observe C)) (x : X) :
     p.val.1 + quadratic C p.val.2.val x = 0 := by
   have eqn := congrFun (LinearMap.mem_ker.mp p.property) x
-  simpa [observe] using eqn
+  change p.val.1 * 1 + quadratic C p.val.2.val x = 0 at eqn
+  simpa only [mul_one] using eqn
 
 /-- Forgetting the constant coefficient identifies the kernel precisely
 with the symmetric off-diagonal evaluations that are constant. -/
@@ -51,6 +53,7 @@ private def kernelEquiv (C : I → X → ℝ) (x₀ : X) : LinearMap.ker (observ
 private def spot (i j : I) : Matrix I I ℝ :=
   fun a b ↦ if a = i then (if b = j then 1 else 0) else 0
 
+omit [Fintype I] in
 private theorem spot_flip (i j a b : I) : spot i j a b = spot j i b a := by
   by_cases h : a=i <;> by_cases g : b=j <;> simp [spot,h,g]
 
@@ -111,6 +114,47 @@ theorem dimension [Nonempty X] (C : I → X → ℝ) :
       Module.finrank ℝ (productSpace C) := by
   have eqn := dimension_add C
   omega
+
+/-- The observed product table has a constant column and one column for
+each unordered pair of original indices. -/
+def table (C : I → X → ℝ) : Matrix X (Option (Pair I)) ℝ :=
+  fun x p ↦ match p with
+    | none => 1
+    | some q => C q.val.1 x * C q.val.2 x
+
+theorem table_rank [Fintype X] (C : I → X → ℝ) :
+    (table C).rank = Module.finrank ℝ (productSpace C) := by
+  rw [Matrix.rank_eq_finrank_span_cols]
+  have generators : Set.range (table C).col =
+      insert (1 : X → ℝ) {w | ∃ i j, i ≠ j ∧ w = C i*C j} := by
+    ext w
+    constructor
+    · rintro ⟨p,rfl⟩
+      cases p with
+      | none => exact Set.mem_insert _ _
+      | some q => exact Set.mem_insert_of_mem _ ⟨_,_,q.property.ne,rfl⟩
+    · rintro (rfl|⟨i,j,ne,rfl⟩)
+      · exact ⟨none,rfl⟩
+      · rcases lt_or_gt_of_ne ne with lt|gt
+        · exact ⟨some ⟨(i,j),lt⟩,rfl⟩
+        · exact ⟨some ⟨(j,i),gt⟩,mul_comm (C j) (C i)⟩
+  rw [generators]
+  rfl
+
+/-- The rank of the observed product table depends only on the span
+of the sign vectors, even for redundant generating families. -/
+theorem table_rank_invariant {J : Type*} [Fintype J] [LinearOrder J] [Fintype X]
+    (C : I → X → ℝ) (D : J → X → ℝ) (signsC : ∀ i x, (C i x)^2=1)
+    (signsD : ∀ j x, (D j x)^2=1) (same : span ℝ (Set.range C) = span ℝ (Set.range D)) :
+    (table C).rank = (table D).rank := by
+  rw [table_rank, table_rank, show productSpace C = productSpace D from
+    QuadraticProductSpan.invariant C D signsC signsD same]
+
+/-- The relation dimension can be read from a single matrix rank. -/
+theorem table_deficit [Fintype X] [Nonempty X] (C : I → X → ℝ) :
+    Module.finrank ℝ (relations C) = 1 + (Fintype.card I).choose 2 - (table C).rank := by
+  rw [table_rank]
+  exact dimension C
 
 end
 end LogRank.QuadraticProductDimension
