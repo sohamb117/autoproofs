@@ -21,22 +21,29 @@ noncomputable def mass (S : Matrix X Y ℝ) (K L : ℕ) := oneSide S K L * oneSi
 
 def slow (S : Matrix X Y ℝ) (K L : ℕ) := ∃ i : Fin L,(raw S (i.val+1+1)).rank≤K*(raw S (i.val+1)).rank
 
-private theorem level_mono {U V : Type*} [Fintype U] [Fintype V] (S : Matrix X Y ℝ) (f : U→X) (g : V→Y) (K j : ℕ) :
+theorem level_mono {U V : Type*} [Fintype U] [Fintype V] (S : Matrix X Y ℝ) (f : U→X) (g : V→Y) (K j : ℕ) :
     level (S.submatrix f g) K j≤level S K j := by
   apply max_le_max le_rfl
   exact Nat.mul_le_mul (MomentRankPowers.restriction S f g j)
     (Nat.pow_le_pow_left (MomentRankPowers.restriction S f g (j+1)) K)
 
-private theorem side_mono {U V : Type*} [Fintype U] [Fintype V] (S : Matrix X Y ℝ) (f : U→X) (g : V→Y) (K L : ℕ) :
+theorem side_mono {U V : Type*} [Fintype U] [Fintype V] (S : Matrix X Y ℝ) (f : U→X) (g : V→Y) (K L : ℕ) :
     oneSide (S.submatrix f g) K L≤oneSide S K L := prod_le_prod' (fun i _ ↦ level_mono S f g K (i.val+1))
 
 omit [Fintype X] in
-private theorem side_pos (S : Matrix X Y ℝ) (K L : ℕ) : 0<oneSide S K L :=
+theorem side_pos (S : Matrix X Y ℝ) (K L : ℕ) : 0<oneSide S K L :=
   Finset.prod_pos (fun _ _ ↦ lt_of_lt_of_le Nat.zero_lt_one (le_max_left ..))
 
 private theorem mass_swap (S : Matrix X Y ℝ) (K L : ℕ) : mass S.transpose K L=mass S K L := Nat.mul_comm ..
 
-private theorem level_eq [Nonempty X] [Nonempty Y] (S : Matrix X Y ℝ) (sg : ∀ x y,(S x y)^2=1) (K j : ℕ) :
+theorem mass_pos (S : Matrix X Y ℝ) (K L : ℕ) : 0 < mass S K L :=
+  Nat.mul_pos (side_pos S K L) (side_pos S.transpose K L)
+
+theorem mass_mono {U V : Type*} [Fintype U] [Fintype V] (S : Matrix X Y ℝ)
+    (f : U → X) (g : V → Y) (K L : ℕ) : mass (S.submatrix f g) K L ≤ mass S K L :=
+  Nat.mul_le_mul (side_mono S f g K L) (side_mono S.transpose g f K L)
+
+theorem level_eq [Nonempty X] [Nonempty Y] (S : Matrix X Y ℝ) (sg : ∀ x y,(S x y)^2=1) (K j : ℕ) :
     level S K j = (raw S j).rank*(raw S (j+1)).rank^K :=
   max_eq_right (Nat.mul_pos (MomentRankPowers.positive S sg j) (pow_pos (MomentRankPowers.positive S sg (j+1)) K))
 
@@ -77,6 +84,20 @@ theorem column (A : Matrix X Y ℝ) (sg : ∀ x y,(A x y)^2=1) (P : Finset X) (Q
   refine ⟨tag,?_⟩
   exact MomentMenuBudget.weighted _ _ _ _ _ _ first (side_mono S.transpose (g false) id K L) (side_mono S.transpose (g true) id K L)
 
+omit [Fintype X] [Fintype Y] in
+theorem row (A : Matrix X Y ℝ) (sg : ∀ x y, (A x y)^2 = 1) (P : Finset X) (Q : Finset Y)
+    (K L : ℕ) (pos : 0 < K) (hard : 1 < (sectionMatrix A P Q).rank)
+    (cert : slow (sectionMatrix A P Q).transpose K L) :
+    RankMassProtocol.Row (fun H T ↦ mass (sectionMatrix A H T) K L) P Q := by
+  let S := sectionMatrix A P Q
+  have normal : (sectionMatrix A.transpose Q P).rank = S.rank := Matrix.rank_transpose S
+  obtain ⟨tag,cut⟩ := column A.transpose (fun y x ↦ sg x y) Q P K L pos (normal ▸ hard) cert
+  refine ⟨tag,?_⟩
+  change mass (sectionMatrix A (MultiplicativeFoldProtocol.side P tag false) Q).transpose K L +
+    mass (sectionMatrix A (MultiplicativeFoldProtocol.side P tag true) Q).transpose K L ≤
+    mass S.transpose K L at cut
+  simpa only [mass_swap] using cut
+
 private theorem side_cap (S : Matrix X Y ℝ) (K L d : ℕ) (bound : S.rank≤2^d) :
     oneSide S K L≤2^(L*(L+K*(L+1))*d) := by
   apply MomentMenuBudget.menu_cap L K d (fun i ↦ (raw S (i.val+1)).rank) (fun i ↦ (raw S (i.val+1+1)).rank)
@@ -84,6 +105,12 @@ private theorem side_cap (S : Matrix X Y ℝ) (K L d : ℕ) (bound : S.rank≤2^
     exact (MomentRankPowers.power S _).trans ((Nat.pow_le_pow_left bound _).trans (Nat.pow_le_pow_right Nat.one_le_two_pow (by omega)))
   · intro i
     exact (MomentRankPowers.power S _).trans ((Nat.pow_le_pow_left bound _).trans (Nat.pow_le_pow_right Nat.one_le_two_pow (by omega)))
+
+theorem mass_cap (S : Matrix X Y ℝ) (K L d : ℕ) (bound : S.rank ≤ 2^d) :
+    mass S K L ≤ 2^(2*(L*(L+K*(L+1))*d)) :=
+  (Nat.mul_le_mul (side_cap S K L d bound)
+    (side_cap S.transpose K L d ((Matrix.rank_transpose S).le.trans bound))).trans_eq
+      (by rw [←pow_add]; congr 1; ring)
 
 /-- An exact protocol from a bounded multiplicative jump at any one of the
 first L degrees on either side of each hard restriction. -/
@@ -96,26 +123,19 @@ theorem protocol (M : Matrix X Y ℤ) (binary : ∀ x y,M x y=0 ∨ M x y=1) (K 
   let A := signMatrix M
   let μ (P : Finset X) (Q : Finset Y) := mass (sectionMatrix A P Q) K L
   have sg (x : X) (y : Y) : (A x y)^2=1 := QuadraticColumnProtocol.entry_square M x y
-  apply RankMassProtocol.protocol M μ (max c 3) (2*(L*(L+K*(L+1))*d)) (fun _ _ ↦ Nat.mul_pos (side_pos ..) (side_pos ..))
+  apply RankMassProtocol.protocol M μ (max c 3) (2*(L*(L+K*(L+1))*d)) (fun _ _ ↦ mass_pos ..)
   · intro P Q
     by_cases hard : 1<(sectionMatrix A P Q).rank
     · rcases data P Q hard with done|cols|rows
       · obtain ⟨p,le,ok⟩ := done
         exact Or.inl ⟨p,le.trans (Nat.le_max_left ..),ok⟩
       · exact Or.inr (Or.inr (column A sg P Q K L positive hard cols))
-      · let S := sectionMatrix A P Q
-        have normal : (sectionMatrix A.transpose Q P).rank = S.rank := Matrix.rank_transpose S
-        obtain ⟨tag,cut⟩ := column A.transpose (fun y x ↦ sg x y) Q P K L positive (normal ▸ hard) rows
-        refine Or.inr (Or.inl ⟨tag,?_⟩)
-        change mass (sectionMatrix A (MultiplicativeFoldProtocol.side P tag false) Q).transpose K L+
-          mass (sectionMatrix A (MultiplicativeFoldProtocol.side P tag true) Q).transpose K L≤mass S.transpose K L at cut
-        simpa only [mass_swap] using cut
+      · exact Or.inr (Or.inl (row A sg P Q K L positive hard rows))
     · exact Or.inl (SignedRankTerminal.cheap M binary P Q _
         (le_trans (show (sectionMatrix A P Q).rank+2≤3 by omega) (Nat.le_max_right ..)))
   · let S := sectionMatrix A univ univ
     have r : S.rank≤2^d := (IntegerRankReduction.submatrix_le A _ _).trans ((sign_rank M binary).trans top)
-    exact (Nat.mul_le_mul (side_cap S K L d r) (side_cap S.transpose K L d ((Matrix.rank_transpose S).le.trans r))).trans_eq
-      (by rw [←pow_add]; congr 1; ring)
+    exact mass_cap S K L d r
 
 /-- A matrix exceeding the adaptive communication bound contains a single
 hard section with fast growth on both orientations at every tested level. -/
