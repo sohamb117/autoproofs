@@ -53,14 +53,24 @@ def check_minor(selected, columns):
 
 def main():
     data = Path(sys.argv[1]).read_bytes()
-    assert sha256(data).hexdigest() == '9d59377cbb907653b0e6b01922f9ef05512462611b71bd0564bf13852ad49fd5'
-    cores = [int(word, 16) for word in data.splitlines()]
-    assert len(cores) == len(set(cores)) == 62147
-    for core in cores:
-        certificate = minor(koszul_rows(core), 13)
-        assert certificate is not None
-        check_minor(*certificate)
-    print(f'{len(cores)} distinct cores, each excluded by an invertible 13-by-13 first-axis Koszul minor')
+    five = len(sys.argv) == 3 and sys.argv[2] == '--five'
+    digest = ('37c6e3098c7d6055bfbb491a8b2249232cfe51302f88496140243f53eb1954e3' if five else
+              '9d59377cbb907653b0e6b01922f9ef05512462611b71bd0564bf13852ad49fd5')
+    assert sha256(data).hexdigest() == digest
+    entries = [tuple(int(word, 16) for word in line.split()) for line in data.splitlines()]
+    assert len(entries) == len(set(entries)) == (43177 if five else 62147)
+    positions = [0, 0]
+    for row in entries:
+        assert len(row) == (2 if five else 1)
+        for i, core in enumerate(row):
+            certificate = minor(koszul_rows(core), 13)
+            if certificate is not None:
+                check_minor(*certificate)
+                positions[i] += 1
+                break
+        else:
+            raise AssertionError('no 13-by-13 minor found')
+    print(f'{len(entries)} entries excluded by verified 13-by-13 minors; positions {positions}')
 
 
 if __name__ == '__main__':

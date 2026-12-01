@@ -88,5 +88,15 @@ theorem flatten_four (l r : E → I) (a b c : Fin 4 → I → F) :
   rw [eq]
   exact four l r a b c
 
+/-- With a normalized primitive pivot, a test whose evaluation is divisible by t
+can be corrected into the exact rational annihilator without changing it modulo t. -/
+theorem lift_annihilator {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (f : M →ₗ[R] R) (pivot v : M) (t z : R) (unit : f pivot=1) (multiple : f v=t*z) :
+    ∃ v' w : M, f v'=0 ∧ v'=v+t•w := by
+  refine ⟨v-(t*z)•pivot,-(z•pivot),?_,?_⟩
+  · simp [unit,multiple]
+  · simp [sub_eq_add_neg,smul_smul]
+
+#print axioms lift_annihilator
 #print axioms flatten_four
 end HollowFour

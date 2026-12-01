@@ -47,4 +47,4 @@ c++ -std=c++20 -O3 proofs/MatrixMultiplicationRank/replays/atomic-grid/hollow_fo
 python3 proofs/MatrixMultiplicationRank/replays/atomic-grid/hollow_four_koszul.py /tmp/hollow-four-cores.txt
 ```
 
-The result still allows five, six or seven nonintegral outside terms. Nonintegral atomic singletons, nonunit transitions and formulas outside this grid also remain open.
+Using the same four rational annihilators to track one distinguished pole raises the lower bound to six nonintegral outside terms. [Five-term reduction](five-term-reduction.md)

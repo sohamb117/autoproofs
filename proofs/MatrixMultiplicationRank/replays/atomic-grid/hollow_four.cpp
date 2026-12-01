@@ -1,6 +1,6 @@
 // Enumerate all four-dimensional cores left by three ordinary binary terms.
 // Compile with a C++20 compiler supporting __uint128_t. The argument names the
-// output file of distinct 64-bit cores checked by hollow_four_koszul.py.
+// output file of distinct 64-bit cores (pairs with --five) checked by hollow_four_koszul.py.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -10,6 +10,7 @@
 #include <iomanip>
 #include <iostream>
 #include <set>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -190,7 +191,7 @@ void enumerate_pencils() {
     assert((pencil_counts==std::array<unsigned,3>{1392,1278168,153356}));
 }
 
-std::vector<int> matching_planes(Triple a,Triple b,Triple c) {
+std::vector<int> matching_planes(Triple a,Triple b,Triple c,int special) {
     Triple ids=product_ids(b,c);
     std::vector<int> choices;
     for (int absent=-1;absent<3;++absent) {
@@ -203,16 +204,23 @@ std::vector<int> matching_planes(Triple a,Triple b,Triple c) {
         std::sort(s.begin(),s.end());
         for (const auto &condition : pos->second) {
             int u=condition.plane%64,v=condition.plane/64;
-            Triple actual{},needed=condition.labels;
-            for (int i=0;i<3;++i) actual[i]=parity(a[order[i]]&u) | (parity(a[order[i]]&v)<<1);
-            // Permutations of identical products preserve the pencil.
-            for (int i=0,j;i<3;i=j) {
-                j=i+1;
-                while (j<3 && s[j]==s[i]) ++j;
-                std::sort(actual.begin()+i,actual.begin()+j);
-                std::sort(needed.begin()+i,needed.begin()+j);
+            Triple evaluations{};
+            for (int i=0;i<3;++i) evaluations[i]=parity(a[i]&u) | (parity(a[i]&v)<<1);
+            if (special>=0 && evaluations[special]!=0) continue;
+            // The pole's primitive factor vanishes here. The divided factor on
+            // this plane can have any label. The ordinary labels stay fixed.
+            for (int differential=0;differential<(special<0 ? 1 : 4);++differential) {
+                Triple actual{},needed=condition.labels;
+                for (int i=0;i<3;++i) actual[i]=order[i]==special ? differential : evaluations[order[i]];
+                if (s[0]==s[2]) {
+                    std::sort(actual.begin(),actual.end());
+                    std::sort(needed.begin(),needed.end());
+                } else for (int i=0;i<2;++i) if (s[i]==s[i+1]) {
+                    if (actual[i]>actual[i+1]) std::swap(actual[i],actual[i+1]);
+                    if (needed[i]>needed[i+1]) std::swap(needed[i],needed[i+1]);
+                }
+                if (actual==needed) choices.push_back(condition.plane | (differential<<12));
             }
-            if (actual==needed) choices.push_back(condition.plane);
         }
     }
     std::sort(choices.begin(),choices.end());
@@ -265,67 +273,108 @@ struct CombinedSystem {
     }
 };
 
-Word restrict_core(const Tensor &t,const Triple &cuts) {
-    const auto &a=complements[cuts[0]],&b=complements[cuts[1]],&c=complements[cuts[2]];
-    Word result=0;
-    for (int i=0;i<4;++i) for (int j=0;j<4;++j) for (int k=0;k<4;++k)
-        result |= ((t[a[i]]>>(6*b[j]+c[k]))&1) << (16*i+4*j+k);
+// The first coordinate list consists of physical input vectors (six-bit masks).
+// The other lists are indices of standard inputs in cyclic order.
+struct CoreView {
+    int axis;
+    std::array<int,4> first,second,third;
+    Word restrict(const Tensor &t) const {
+        Word result=0;
+        for (int i=0;i<4;++i) for (int j=0;j<4;++j) for (int k=0;k<4;++k) {
+            Word value=0;
+            for (unsigned m=first[i];m;m&=m-1) {
+                int bit=std::countr_zero(m);
+                if (axis==0) value ^= t[bit]>>(6*second[j]+third[k]);
+                else value ^= t[third[k]]>>(6*bit+second[j]);
+            }
+            result |= (value&1)<<(16*i+4*j+k);
+        }
+        return result;
+    }
+};
+
+CoreView view(const Triple &cuts,int axis,int primitive) {
+    int plane=cuts[axis]&4095;
+    CoreView result{axis,{},complements[cuts[(axis+1)%3]&4095],complements[cuts[(axis+2)%3]&4095]};
+    if (primitive<0) {
+        for (int i=0;i<4;++i) result.first[i]=1<<complements[plane][i];
+    } else {
+        int u=plane%64,v=plane/64,label=cuts[axis]>>12;
+        // This line lies in the plane and kills the divided first factor.
+        int kernel=label==1 ? v : (label==3 ? u^v : u);
+        assert(!parity(kernel & primitive));
+        std::set<int> span{0,kernel};
+        int count=0;
+        for (int x=1;x<64;++x) if (!parity(x & primitive) && !span.contains(x)) {
+            result.first[count++]=x;
+            auto old=span;
+            for (int y : old) span.insert(y^x);
+        }
+        assert(count==4);
+    }
     return result;
 }
 
+bool five=false;
 unsigned labelled_planes=0,compatible_cuts=0,solutions=0;
-std::set<Word> cores;
-void enumerate_solutions(const CombinedSystem &system,const Tensor &base,const Triple &cuts) {
+using CorePair=std::array<Word,2>;
+std::set<CorePair> cores;
+void enumerate_solutions(const CombinedSystem &system,const Tensor &base,const Triple &cuts,Triple primitive) {
     ++compatible_cuts;
     std::vector<int> free;
-    std::array<Word,54> changes;
-    for (int j=0;j<54;++j) {
-        if (!system.rows[j]) free.push_back(j);
-        changes[j]=restrict_core(generators[j],cuts);
-    }
-    Word packed=restrict_core(base,cuts);
+    for (int j=0;j<54;++j) if (!system.rows[j]) free.push_back(j);
+    auto first=view(cuts,0,primitive[0]);
+    auto second=five ? view(cuts,1,primitive[1]) : first;
     for (Word mask=0;mask<(Word(1)<<free.size());++mask) {
         ++solutions;
-        Word choice=0,n=packed;
+        Word choice=0;
+        Tensor t=base;
         for (unsigned i=0;i<free.size();++i) if ((mask>>i)&1) choice |= Word(1)<<free[i];
         for (int j=0;j<54;++j) {
             if (system.rows[j]) choice |= Word(parity(system.rows[j] & (choice | rhs)))<<j;
-            if ((choice>>j)&1) n ^= changes[j];
+            if ((choice>>j)&1) for (int k=0;k<6;++k) t[k] ^= generators[j][k];
         }
-        cores.insert(n);
+        cores.insert({first.restrict(t),five ? second.restrict(t) : 0});
     }
 }
 
-Wide boundary(int id,Triple a,Triple b,Triple c) {
-    int u=id%64,v=id/64;
+Wide boundary(int code,Triple a,Triple b,Triple c,int special) {
+    int plane=code&4095,u=plane%64,v=plane/64;
     Word m=target_slice[u],n=target_slice[v];
     for (int k=0;k<3;++k) {
         Word w=outer(b[k],c[k]);
-        if (parity(a[k]&u)) m ^= w;
-        if (parity(a[k]&v)) n ^= w;
+        int label=k==special ? code>>12 : int(parity(a[k]&u) | (parity(a[k]&v)<<1));
+        if (label&1) m ^= w;
+        if (label&2) n ^= w;
     }
     return pencil(m,n);
 }
-void match(Triple a,Triple b,Triple c) {
-    auto first=matching_planes(a,b,c);
+void match(Triple a,Triple b,Triple c,int special) {
+    Triple primitive{-1,-1,-1};
+    if (special>=0) {
+        primitive={a[special],b[special],c[special]};
+        if (!primitive[0] || !primitive[1] || !primitive[2]) return;
+    }
+    auto first=matching_planes(a,b,c,special);
     if (first.empty()) return;
-    auto second=matching_planes(b,c,a);
+    auto second=matching_planes(b,c,a,special);
     if (second.empty()) return;
-    auto third=matching_planes(c,a,b);
+    auto third=matching_planes(c,a,b,special);
     if (third.empty()) return;
     ++labelled_planes;
     Tensor base=target;
-    for (int k=0;k<3;++k) for (int j=0;j<6;++j) if ((a[k]>>j)&1) base[j] ^= outer(b[k],c[k]);
+    for (int k=0;k<3;++k) if (k!=special)
+        for (int j=0;j<6;++j) if ((a[k]>>j)&1) base[j] ^= outer(b[k],c[k]);
     for (int u : first) {
         CombinedSystem combined;
-        bool consistent=combined.constrain(0,u,boundary(u,a,b,c));
+        bool consistent=combined.constrain(0,u&4095,boundary(u,a,b,c,special));
         assert(consistent);
         for (int v : second) {
             auto pair=combined;
-            if (!pair.constrain(1,v,boundary(v,b,c,a))) continue;
+            if (!pair.constrain(1,v&4095,boundary(v,b,c,a,special))) continue;
             for (int w : third) {
                 auto all=pair;
-                if (all.constrain(2,w,boundary(w,c,a,b))) enumerate_solutions(all,base,{u,v,w});
+                if (all.constrain(2,w&4095,boundary(w,c,a,b,special))) enumerate_solutions(all,base,{u,v,w},primitive);
             }
         }
     }
@@ -367,7 +416,11 @@ void match_axes() {
                 do {
                     if (!edge_exists(a,b)) continue;
                     do {
-                        if (edge_exists(b,c) && edge_exists(c,a)) { ++labelled; match(a,b,c); }
+                        if (edge_exists(b,c) && edge_exists(c,a)) {
+                            ++labelled;
+                            if (five) for (int special=0;special<3;++special) match(a,b,c,special);
+                            else match(a,b,c,-1);
+                        }
                     } while (std::next_permutation(c.begin(),c.end()));
                 } while (std::next_permutation(b.begin(),b.end()));
             }
@@ -377,16 +430,23 @@ void match_axes() {
 }
 
 int main(int argc,char **argv) {
-    if (argc!=2) { std::cerr << "Usage: hollow-four distinct-cores.txt\n"; return 2; }
+    five=argc==3 && std::string(argv[2])=="--five";
+    if (argc!=2 && !five) { std::cerr << "Usage: hollow-four cores.txt [--five]\n"; return 2; }
     initialize();
     enumerate_pencils();
     prepare_systems();
     match_axes();
-    assert(labelled_planes==322500 && compatible_cuts==139266 && solutions==165186);
+    if (five) assert(labelled_planes==271284 && compatible_cuts==164178 && solutions==181458);
+    else assert(labelled_planes==322500 && compatible_cuts==139266 && solutions==165186);
     std::ofstream file(argv[1]);
-    for (Word x : cores) file << std::hex << std::setw(16) << std::setfill('0') << x << '\n';
+    file << std::hex << std::setfill('0');
+    for (const auto &p : cores) {
+        file << std::setw(16) << p[0];
+        if (five) file << ' ' << std::setw(16) << p[1];
+        file << '\n';
+    }
     file.close();
     if (!file) return 2;
     std::cout << labelled_planes << " labelled triples, " << compatible_cuts << " compatible plane choices, "
-              << solutions << " coefficient assignments, " << cores.size() << " distinct cores\n";
+              << solutions << " coefficient assignments, " << cores.size() << (five ? " distinct core pairs\n" : " distinct cores\n");
 }
