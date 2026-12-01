@@ -98,3 +98,27 @@ Suppose exactly one outside term attains order \(d\). Its residue belongs to \(S
 Indeed every generator vanishes on the all-\(a\) and all-\(b\) coordinate blocks. A nonzero simple tensor in \(S\) must therefore have one factor supported in the \(a\) block and another supported in the \(b\) block. For any cyclically consecutive factor pair, if the first has nonzero \(a\) part and the second has nonzero \(b\) part, those two parts must equal \(E_j,L_j\) for a common \(j\). In that block the coefficient matrix for the pair is a sum of \(E_j\otimes L_j\) after fixing the third coordinate. A rank-one matrix in this span uses a single \(j\), since the \(E_j\) are coordinate vectors and the three \(L_j\) are distinct over the binary field. If consecutive pure \(a\)- and pure \(b\)-factors occur in this order, this is the first row of the table. Otherwise the three factors are a pure \(a\)-factor, a mixed factor, and a pure \(b\)-factor in cyclic order. Applying the pair constraint to both adjacent pairs gives the second row. Conversely its two displayed summands belong to distinct singleton subspaces. The direct sum makes this representation unique.
 
 A separate Python replay builds the 54 generators and checks their span against all \(63^3=250{,}047\) nonzero simple tensors. This condition still allows the listed leading residues, multiple outside terms of largest order, and transitions with nonunit parameters. [Pole replay](replays/atomic-grid/hollow_poles.py)
+
+## Cancellation in pairs of rational summands
+
+Assume that the three normalized hollow parameters are units at two and that the nine singleton terms are individually integral. **The seven outside terms cannot be partitioned into integral sums of one or two terms each.** In particular, at least three outside terms must be nonintegral. Six nonintegral terms arranged into three separately cancelling pairs are excluded as well.
+
+Consider two nonintegral simple tensors whose sum is integral. Their pole orders are equal, say \(d\ge1\). Set \(t=2^d\). After multiplication by \(t\) their primitive leading tensors agree modulo two, so they have a common unit pivot. Normalize each of the three factors of each primitive tensor to equal one in the pivot position. Keep the scalar weights \(u,v\) outside the factors. The integral sum, evaluated first at the pivot and then by varying one coordinate at a time, gives \(u+v=0\pmod t\) and equality of the corresponding factor coordinates modulo \(t\). Both weights are units. Write \(u+v=ts\) and the factors of the second tensor as \(a+t\dot a,b+t\dot b,c+t\dot c\) in terms of the first. Expanding their sum and dividing by \(t\) gives the following tensor modulo two:
+
+\[
+(s a+v\dot a)\otimes b\otimes c
+ +a\otimes(v\dot b)\otimes c+a\otimes b\otimes(v\dot c).
+\]
+
+The division uses integral coordinates and applies at every finite pole order. This first-order expression is represented by the coefficient of \(\epsilon\) in the product of three elements of the dual-number algebra \(D=\mathbb F_2[\epsilon]/(\epsilon^2)\). Lean checks the unit cancellation and the polynomial expansion including its higher-order remainder. [Pair identities](HollowCollisions.lean)
+
+For a partition with \(p\) cancelling pairs, the binary coordinate equations consequently hold in the seven-dimensional algebra \(\mathbb F_2^{7-2p}\times D^p\). The trilinear form sums the ordinary coordinate products and the coefficient of \(\epsilon\) from each dual-number product. For three local coordinates \(x,y,z\) the latter is \(x_1y_0z_0+x_0y_1z_0+x_0y_0z_1\). The lower bound five on the distinguished slice now bounds the rank of contraction by \(x_A\) in this algebra: the physical slice is that contraction restricted by two linear maps. An ordinary coordinate contributes its binary value; a dual coordinate contributes two if \(x_0=1\), and \(x_1\) otherwise. The orthogonality, injection and mixed-block equations use this same trilinear form throughout. For orbit reduction only ordinary coordinates and whole dual blocks of the same kind are permuted.
+
+| Cancelling pairs | Ordinary terms | First-space representatives | Subspace triples | Ordered basis triples | Search nodes | Completions |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 | 33 | 1,015 | 13,728 | 270,470 | 0 |
+| 1 | 5 | 326 | 9,004 | 133,488 | 1,690,244 | 0 |
+| 2 | 3 | 1,486 | 38,962 | 606,192 | 5,823,024 | 0 |
+| 3 | 1 | 2,162 | 64,082 | 1,188,672 | 9,922,880 | 0 |
+
+The C++ replay accepts the number of pairs as its single argument (default zero). It checks the contraction ranks for every algebra element and cyclic symmetry on all \(128^3\) triples before enumerating. The conversion from rational paired summands to binary terms is proved above; the enumeration is external to Lean. More general cancellations among three or more summands, poles on singletons and nonunit transitions remain possible. [Exhaustive search](replays/atomic-grid/hollow_codes.cpp)
