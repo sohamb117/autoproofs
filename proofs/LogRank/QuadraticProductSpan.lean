@@ -39,7 +39,7 @@ theorem intrinsic (C : I → X → ℝ) (signs : ∀ i x, (C i x)^2 = 1) :
         intro w hw
         induction hw using Submodule.span_induction with
         | mem z hz => rcases hz with ⟨i,rfl⟩; exact on_generators i
-        | zero => simpa using (productSpace C).zero_mem
+        | zero => simp
         | add x y hx hy ix iy => simpa [mul_add] using (productSpace C).add_mem ix iy
         | smul a' y hy iy => simpa only [mul_smul_comm] using (productSpace C).smul_mem a' iy
       apply generate u _ v hv
