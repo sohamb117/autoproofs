@@ -71,3 +71,30 @@ python3 proofs/MatrixMultiplicationRank/replays/atomic-grid/hollow_coordinates.p
 c++ -std=c++20 -O2 proofs/MatrixMultiplicationRank/replays/atomic-grid/hollow_codes.cpp -o /tmp/hollow-codes
 /tmp/hollow-codes
 ```
+
+## Where a pole can occur when the transitions are units
+
+Keep the zero-diagonal pattern and assume that all three normalized transition parameters are 2-adic units. Allow arbitrary denominators on the individual summands. **At least one of the seven terms outside the atomic families must attain the largest pole order.** If exactly one of those seven does so, its leading binary tensor must match one of 594 possibilities below.
+
+To see this, keep the normalized coordinate vectors and lift the six inputs from the binary construction to integral inputs over the rationals. Together with the rational atomic inputs these give an integral basis at two, since their reductions are a basis. Each common triangle is integral under the unit hypothesis. For each singleton its first two prescribed factors are integral with nonzero reduction, cyclically. Choose its baseline third coefficient by prescribing the three atomic evaluations and zero on the other six inputs. This is integral by the basis property. Its free correction belongs to the annihilator of its three atomic inputs. The same annihilator on each axis contains the corresponding factor of every term outside the atomic families.
+
+Let \(d>0\) be the maximum pole order of the individual summands, measured by the most negative valuation among their tensor entries. Such a pole exists by the finite exclusion above. Multiply the formula by \(2^d\) and reduce. The target, common triangles and baseline singletons vanish. Each term of maximal pole order has a nonzero leading residue. For a singleton the residue belongs to one of the nine subspaces
+
+\[
+\mathbb F_2^6\otimes E_j\otimes L_j,\qquad
+ L_j\otimes\mathbb F_2^6\otimes E_j,\qquad
+ E_j\otimes L_j\otimes\mathbb F_2^6.
+\]
+
+Their supports are disjoint across the three families, since two different families prescribe opposite blocks on one axis. Within a family, distinct \(j\) have different coordinates at the \(E_j\) position. These subspaces therefore give a direct sum \(S\) of dimension 54. Singleton residues cannot cancel by themselves. At least one outside term attains order \(d\), and its residue remains simple and nonzero on the six coordinates because its primitive factors annihilate the atomic tests.
+
+Suppose exactly one outside term attains order \(d\). Its residue belongs to \(S\). Here is the full list of simple tensors in \(S\), up to cyclic rotation:
+
+| Form | Number including rotations | Leading singleton residues needed |
+| --- | ---: | ---: |
+| \(q\otimes E_j\otimes L_j\), with \(q\ne0\) | 567 | 1 |
+| \(E_k\otimes(E_j+L_k)\otimes L_j\) | 27 | 2 |
+
+Indeed every generator vanishes on the all-\(a\) and all-\(b\) coordinate blocks. A nonzero simple tensor in \(S\) must therefore have one factor supported in the \(a\) block and another supported in the \(b\) block. For any cyclically consecutive factor pair, if the first has nonzero \(a\) part and the second has nonzero \(b\) part, those two parts must equal \(E_j,L_j\) for a common \(j\). In that block the coefficient matrix for the pair is a sum of \(E_j\otimes L_j\) after fixing the third coordinate. A rank-one matrix in this span uses a single \(j\), since the \(E_j\) are coordinate vectors and the three \(L_j\) are distinct over the binary field. If consecutive pure \(a\)- and pure \(b\)-factors occur in this order, this is the first row of the table. Otherwise the three factors are a pure \(a\)-factor, a mixed factor, and a pure \(b\)-factor in cyclic order. Applying the pair constraint to both adjacent pairs gives the second row. Conversely its two displayed summands belong to distinct singleton subspaces. The direct sum makes this representation unique.
+
+A separate Python replay builds the 54 generators and checks their span against all \(63^3=250{,}047\) nonzero simple tensors. This condition still allows the listed leading residues, multiple outside terms of largest order, and transitions with nonunit parameters. [Pole replay](replays/atomic-grid/hollow_poles.py)
