@@ -40,7 +40,7 @@ private def extend {I : Type*} [LinearOrder I] (v : Pair I → ℝ) : Matrix I I
   fun i j ↦ if h : i < j then v ⟨(i,j),h⟩ else if g : j < i then v ⟨(j,i),g⟩ else 0
 
 /-- Reading the strict upper triangle is a linear equivalence. -/
-def equiv (I : Type*) [LinearOrder I] : coeffSpace I ≃ₗ[ℝ] (Pair I → ℝ) where
+noncomputable def equiv (I : Type*) [LinearOrder I] : coeffSpace I ≃ₗ[ℝ] (Pair I → ℝ) where
   toFun z := fun p ↦ z.val p.val.1 p.val.2
   invFun v := ⟨extend v,fun i ↦ by simp [extend],fun i j ↦ by
     rcases lt_trichotomy i j with h|h|h
