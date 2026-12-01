@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\q}{\tfrac23}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries An exact Mahler test on one time class}\par
+For the genuine seed-eight orbit, write $h_0=8$,
+$h_{t+1}=\lfloor3h_t/2\rfloor$, $e_t=\mathbf1_{\{2\mid h_t\}}$,
+$E_t=\sum_{j<t}e_j$, and $c_t=3E_t-t$. Negative credit means the
+machine has halted. Let $r=3/2$, $q=2/3$,
+$\xi=\lim_{n\to\infty}q^n h_n$, $f_t=\{\xi r^t\}$ and $Q_t=r^{c_t}f_t$.
+The exact integer orbit gives $0<f_t<1$ and $3f_t=e_t+2f_{t+1}$.
+
+\sect{A fixed-precision gap for existence}
+Scale $Q_t$ by one additional factor of $q$ when the current height is
+even. Define $R_t=q^{e_t}Q_t$ and $I=\inf_{m\ge0}R_{3m+1}$. Then
+\[
+ \boxed{\quad
+ \begin{aligned}
+ \text{If the machine halts,}&\quad I<4/9,\\
+ \text{if it runs forever,}&\quad I\ge9/19.
+ \end{aligned}\quad}
+\]
+Thus $I<a$ is equivalent to halting for every $a\in[4/9,9/19]$.
+The interval has width $5/171$. The same equivalence holds for the
+existence of a sampled time with $R_t\le a$.
+
+At the first negative round $N$, credit is $-1$ and $N\equiv1\pmod3$.
+If $e_N=1$, then $R_N=q^2 f_N<4/9$.
+If $e_N=0$, then $f_N=qf_{N+1}$, again giving $R_N<4/9$.
+Conversely, permanent solvency gives $Q_t>9/19$ at every time
+by the earlier residual theorem. At a sampled time with $e_t=0$ this
+is exactly the required bound. If $e_t=1$, then $c_t\ge2$ by its residue
+class, and $f_t>1/3$. Hence $R_t>q r^2/3=1/2$.
+
+The infimum concerns the errors of a specific sequence of rational
+approximations to the orbit constant. The identity
+$f_t=\xi r^t-(h_t-1)$ gives
+\[
+ R_t=(27/8)^{E_t}\,q^{e_t}
+             \bigl(\xi-(h_t-1)q^t\bigr).
+\]
+Proving that these scaled errors have infimum below the displayed gap
+would establish halting without identifying the first negative round.
+
+\sect{An explicit deadline}
+If $t\equiv1\pmod3$ and $R_t\le4/9$, a negative round occurs by
+$t+\max(c_t,0)+7$. At an even height the crossing requires $c_t<0$
+already. Otherwise $Q_t=R_t$. Starting from credit $c\ge0$, such a
+small $Q_t$ forces $c$ initial zero digits because an even height at
+positive credit would give $Q_t>1/2$. Set $u=t+c$. At credit zero,
+either the first digit is zero, or the low residual forces $100$.
+The residual is then at most $3/8$. A second such triple leaves a residual
+of at most $9/64<1/3$, forcing a zero digit. The candidate negative
+rounds are $u+1$, $u+4$ and $u+7$. Starting instead from the integer
+height $1806$, the digits start $10010010000000$. At $t=1$ the credit
+is two and $R_1<4/9$, but the first negative credit is at round ten,
+exactly $t+c_t+7$.
+
+\newpage
+\sect{Reading the next bank from the original residual}
+Let $\ell=v_2(h_t-1)$ and $\tau=t+\ell$. Each odd height multiplies
+$h-1$ by $3/2$, so exactly $\ell$ zero digits lead to the next even
+height. These steps preserve $Q$, leaving $Q_\tau=Q_t$ and
+$c_\tau=c_t-\ell$. Given any integer target bank $a$, put
+$J=a+((-\,\tau-a)\bmod3)$, with the remainder in $\{0,1,2\}$.
+Then
+\[
+ \begin{array}{rcl}
+ c_\tau<a&\Longrightarrow&Q_t<(8/27)r^J,\\
+ c_\tau\ge a&\Longrightarrow&Q_t>r^J/3 .
+ \end{array}
+\]
+Indeed $c_\tau\equiv-\tau\bmod3$ and $1/3<f_\tau<1$, so the
+two possible bank ranges are separated by the factor $r^3/3=9/8$.
+Every threshold in the closed interval between the two displayed
+bounds therefore recovers the integer credit comparison exactly.
+
+For $a=0$, using the upper threshold gives the following table.
+A crossing $Q_t$ at or below its listed value means that $c_\tau<0$.
+\[
+\begin{array}{c|ccc}
+ \tau\bmod3&0&1&2\\ \hline
+ \text{upper threshold}&1/3&3/4&1/2\\
+ \text{lower threshold}&8/27&2/3&4/9
+\end{array}
+\]
+A halting orbit always supplies a witness even if the observation time
+is required to have credit exactly two. The last three digits of a
+first failure are $000$, starting at that credit. The next even height
+then has negative credit.
+
+\sect{A maximum of three fractional parts}
+At $t=3m+1$, put
+\[
+ M_t=r^{c_t-2}\max(f_t,f_{t+1},f_{t+2}).
+\]
+At a first failure $c_t=-1$, so $M_t<r^{-3}=8/27$.
+At a sampled time of nonnegative credit, $c_t\ge2$.
+If $M_t\le1/3$, all three fractional parts are at most $1/3$.
+This forces the first two digits to vanish, and consequently
+$f_{t+2}=r^2f_t$ and $Q_t\le1/3$. The residual then forces $c_t$
+zero digits before credit reaches zero and one more zero to take it to
+$-1$. Thus either credit is already negative or the single round
+$t+c_t+1$ has credit $-1$. Every threshold in $[8/27,1/3]$
+characterizes halting by a sampled crossing of $M_t$.
+
+\newpage
+\sect{A finite rational test}
+For $L=\max(c_t,0)+7$, replace $f_t$ in $R_t$ by its exact rational
+partial sum of $L$ digits. Denote the result by $P_t$:
+\[
+ P_t=q^{e_t}r^{c_t}\frac13\sum_{j=0}^{L-1} e_{t+j}q^j.
+\]
+The positive omitted tail gives $P_t<R_t$. On times $t\equiv1\pmod3$,
+\[
+ \exists N:\ c_N<0
+ \quad\Longleftrightarrow\quad \exists t\equiv1\pmod3:\ P_t\le4/9 .
+\]
+A crossing gives a negative round by the end of the finite window.
+The forward direction uses the sampled first failure. For the reverse
+direction, take $c=c_t\ge0$, so $c\ge2$. An initial one would itself
+contribute at least $q r^2/3=1/2$, so $e_t=0$. As long as credit is
+positive, any first one with remaining credit at least one would
+contribute at least $r/3=1/2$. This forces $c$ zeros and leaves a
+seven-digit test at $u=t+c$ with credit zero.
+Writing $d_i=e_{u+i}$, the remaining integer inequality is
+\[
+ 729d_0+486d_1+324d_2+216d_3+144d_4+96d_5+64d_6\le972 .
+\]
+If $d_0=0$, the next round is negative. Otherwise $d_1=d_2=0$.
+If $d_3=0$ then round $u+4$ is negative. If $d_3=1$, the remaining
+allowance is $27$, forcing $d_4=d_5=d_6=0$ and negative credit at $u+7$.
+
+\sect{The observed minimum and the remaining question}
+On sampled times through $2^{30}+9$, $R_t$ has its unique minimum
+at $t=1$. Here $R_1=(3/2)f_1<3/2$. At every later sampled time the
+verified integer trace has credit at least four. An even height in
+this time class therefore has credit at least five, giving
+$R_t>q r^5/3=27/16$. At an odd height $R_t=Q_t>27/16$ by the
+previous residual-minimum theorem. Through $2^{20}$ both the integer
+and analytic arguments are kernel-checked. Through $2^{30}+9$ the
+integer inputs are supplied by the signed, reproducible parity replay.
+
+The formal arguments are split across the next-even and bank comparison
+modules, the corrected-gate and maximum modules, and their finite
+specializations. Their axiom audits use only standard Lean axioms.
+These bounds locate the closest observed sample. Whether the infinite
+sequence ever drops below $4/9$ remains open.
+\end{document}
