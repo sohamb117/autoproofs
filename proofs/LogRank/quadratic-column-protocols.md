@@ -33,3 +33,23 @@ Greedy elimination of the square-free Boolean monomials in graded order produces
 The same estimate holds with \(t-r\) replaced by \(h=1+\binom r2-\operatorname{rank}T\), where \(T\) has a constant column and the unordered pairwise products of actual basis columns of \(S\). Indeed, \(h=\dim L\) is independent of the choice of sign basis. Writing a column in that basis with coefficient vector \(a\), its tensor square consists of a diagonal term in at most \(r\) dimensions and the linear image of its off-diagonal products \(a_i a_j\) in \(L\). Thus \(t\le r+h\). Neither product-rank expression is known to give a polylogarithmic cost for all matrices. [BilinearSignDimension.lean](BilinearSignDimension.lean) · [QuadraticProductDimension.lean](QuadraticProductDimension.lean)
 
 The square-root dependence is already attained in order of magnitude for one-way column naming. In the sign table indexed by a coordinate \(i\in[r]\) and an arbitrary Boolean word \(y\), set \(S_{iy}=(-1)^{y_i}\). For \(r\ge1\) there are exactly \(2^r\) distinct columns, the sign rank is \(r\), and the ordered row-product rank is \(1+\binom r2\). Its excess is therefore \(\binom{r-1}{2}\), and naming an arbitrary column requires \(r\) bits. [CubeMomentSharpness.lean](CubeMomentSharpness.lean)
+
+## Small growth in higher product ranks
+
+For \(d\ge0\), let \(R_d\) be the real rank of the matrix with a row for every ordered tuple \((x_1,\ldots,x_d)\) and entries \(\prod_{i=1}^d S_{x_i y}\). Tuples may repeat a row. For a nonempty row set this rank equals the dimension of the degree-at-most-\(d\) Boolean monomials on the normalized columns. Indeed, the anchor row becomes constant one after normalization, so tuples can be padded to length \(d\). Changing back from normalized signs multiplies each column by its anchor sign to power \(d\), an invertible scaling. [HigherSignMoments.lean](HigherSignMoments.lean)
+
+For any integers \(B>0\) and \(k\ge0\), the condition
+\[
+ R_{k+1}-R_k<\binom B{k+1}
+\]
+implies an exact deterministic protocol of cost at most \((B-1)\lceil\log_2 r\rceil+2\) bits for \(r\ge1\). In the downward-closed monomial basis, the left side counts the members of size \(k+1\). Any member of size at least \(B\) would contain at least \(\binom B{k+1}\) of them. Thus every member has size at most \(B-1\). The empty set and the active singleton coordinates together have cardinality at most \(r\), so at most \(r^{B-1}\) members are possible. [HigherMomentCount.lean](HigherMomentCount.lean) · [HigherMomentProtocol.lean](HigherMomentProtocol.lean)
+
+At a plateau \(R_{d+1}=R_d=q\), the number of normalized column directions equals \(q\) exactly, for every choice of anchor. The monomial basis then has no member of size \(d+1\). Downward closure rules out every larger size, so its entire cardinality is its degree-\(d\) count. At most \(2q\) original sign columns occur and a protocol costs at most \(\lceil\log_2 q\rceil+2\) bits. [MomentPlateau.lean](MomentPlateau.lean) · [HigherMomentProtocol.lean](HigherMomentProtocol.lean)
+
+Taking \(B=3\) and \(k=2\), equality \(R_3=R_2\) gives a protocol of cost \(2\lceil\log_2 r\rceil+2\). This can apply at the largest possible quadratic increment for a normalized profile with \(n\) active coordinates. Take columns to be the subsets of \([n]\) of size at most two. Each of the \(n\) ordinary rows records whether its index is in the set, and an anchor row is identically zero. This Boolean matrix has sign rank \(1+n\) and \(R_2=R_3=1+n+\binom n2\). [CubicSaturationExample.lean](CubicSaturationExample.lean) · [HigherMomentProtocol.lean](HigherMomentProtocol.lean)
+
+## Large excess on both sides of an easy interactive problem
+
+Alice holds an index \(i\) and an \(n\)-bit word \(a\), while Bob holds a word \(b\) and an index \(j\). The requested bit is \(b_i\mathbin{\mathrm{XOR}}a_j\). The sign matrix has rank \(r=n^2\). Both its row-product and column-product ranks equal \(n(1+\binom n2)\), giving excess \(n\binom{n-1}{2}\) on both sides. For \(n\ge6\), each excess is at least \(n^3/4\). These identities follow by factoring the sign matrix and its ordered products as tensor products of coordinate lookup tables. [CrossedCubeMoments.lean](CrossedCubeMoments.lean)
+
+The players can compute the bit in \(2\lceil\log_2 n\rceil+2\) bits. Alice sends \(i\), Bob sends \(j\) and \(b_i\), and Alice announces the answer. Thus bounding the quadratic excess of one of the two orientations by a polylogarithm at the root fails even for logarithmic-cost problems. [CrossedCubeProtocol.lean](CrossedCubeProtocol.lean)
