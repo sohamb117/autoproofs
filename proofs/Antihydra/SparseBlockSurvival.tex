@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\small\scshape Antihydra from seed 8}\par
+{\LARGE\bfseries A sparse residue test for nonhalting}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and $C_n=3E_n-n$, where
+$E_n$ counts even heights before $n$. The machine halts at its first
+negative credit. The seed-eight checkpoint $T=2^{20}$ has $C_T=522584$
+and every earlier prefix is solvent.
+
+\textbf{The sufficient condition.}
+Call a block of 1024 successive heights sparse if at most 384 are even.
+Starting at $T+a$, $0\le a<1024$, let $V_a(q)$ count sparse blocks among
+the first $q$ disjoint blocks. If, for a single such $a$,
+\[
+          V_a(2^j)\ \le\ 450+\frac{2^j}{18}
+          \qquad\text{for every integer }j\ge0,
+\]
+then seed 8 runs forever. Whether the actual orbit satisfies this bound
+is open.
+
+\textbf{What any failure would require.}
+An ordinary block gains at least $3\cdot385-1024=131$ credits unless
+it is sparse. Every block loses at most 1024. Thus the net change in $q$
+complete blocks is at least $131q-1155V_a(q)$. The initial offset $a$
+and final remainder $r$ can spend at most $a+r\le2046$ credits.
+If $C_N<0$, then $N$ is sufficiently late to write
+$N=T+a+1024q+r$ for every offset, with $0\le r<1024$. Integrality gives
+\[
+               1155V_a(q)\ \ge\ 131q+520539 .
+\]
+In particular, more than $131/1155$ of these blocks would be sparse, for
+each alignment. The $q$ may depend on $a$.
+If $q>0$, round it up to a power of two $Q$ with $q\le Q\le2q$.
+The proposed bound implies
+$1155V_a(q)\le519750+(1155/9)q<520539+131q$.
+For $q=0$ the failure inequality is already impossible.
+
+\textbf{How sparse is the residue set?}
+The parity word over $m$ steps depends only on the starting height modulo
+$2^m$. The two lifts $r$ and $r+2^m$ have the same first $m$ digits.
+Their heights after those steps differ by $3^m$, so their next digits
+are opposite. Induction gives exactly $\binom mk$ residues with $k$ even
+heights. For the set $S$ of sparse starting classes this yields
+\[
+  |S|=\sum_{k=0}^{384}\binom{1024}{k},
+  \qquad 2^{973}<|S|<2^{974}.
+\]
+Its fraction of all residues is below $2^{-50}$. The missing estimate
+concerns visits to $S$ by the deterministic sequence
+$h_{T+a+1024i}\bmod 2^{1024}$. Counting residues alone gives no such
+estimate.
+
+{\small\textbf{Formalization.} \texttt{SparseBlockSurvival.lean} verifies the
+all-alignment failure inequality and the dyadic sufficient condition.
+\texttt{SparseBlockResidues.lean} checks the histogram, both integer
+bounds, and the residue membership test in Lean 4.19.}
+\end{document}
