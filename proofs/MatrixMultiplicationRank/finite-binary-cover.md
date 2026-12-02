@@ -82,6 +82,36 @@ In fact the quotient must have an expression with the *specific* independent pai
 
 For the proof, take the rational span of the primitive first factors indexed by \(J\) and intersect it with the ambient integral lattice. This is a direct summand over \(O\). Its binary reduction is \(U_J\) by an integral basis adapted to the rational span, or equivalently by the linear-degree evaluation kernel. Quotient the rational tensor and lattice by this summand. The terms in \(J\) disappear, and the pairs indexed by \(I\) have an invertible minor over \(O\) since they are independent upon reduction. An integral left inverse therefore extracts each remaining weighted projected first factor from the integral target. Reducing gives the claimed binary formula. In particular the same nonzero \(K_A\) is contained in the intersection of the spaces \(U_J\) for *all* basis complements.
 
+### A shared linear residual for all three axes and every defect
+
+The pair-basis conditions constrain more than the most negative pole. Define
+\[
+ V_A=\bigcap_J U_J
+\]
+over all complements to a basis of the binary \(BC\) pairs, and define \(V_B,V_C\) cyclically. Every pole has \(a_i\in V_A\). If its label belongs to \(J\), its reduction lies in \(U_J\) by definition; if the label is retained, integrality of its *weighted* projection forces its primitive projection to reduce to zero. Thus all poles lie among the labels
+\[
+ H_{\mathrm{possible}}=\{i : a_i\in V_A,\ b_i\in V_B,\ c_i\in V_C\}.
+\]
+In particular \(\dim V_A\le d_{BC}\), and the bounds hold simultaneously on the three axes.
+
+Here is a linear test on the actual target, with sharper information from the individual possible poles. Choose a nonempty subset \(H\subseteq H_{\mathrm{possible}}\) of pole labels and binary coefficients \(w_i\), with \(w_i=0\) for \(i\in H\). Put \(P_{BC}(H)=\langle b_i\otimes c_i:i\in H\rangle\) and likewise on the other pairs. The following inclusion must hold for at least one choice:
+\[
+ \begin{aligned}
+ 0\ne E_w &=T-\sum_i w_i a_i b_i c_i,\\
+ E_w &\in V_A\otimes V_B\otimes V_C
+       + A\otimes P_{BC}(H)
+       + B\otimes P_{AC}(H)
+       + C\otimes P_{AB}(H).
+ \end{aligned}
+\]
+All spaces are placed in \(A\otimes B\otimes C\) in the indicated factor order. Take \(w_i=1\) for terms of unit scalar weight and zero otherwise. The nonvanishing is forced by binary rank 23. For fixed \(H\), membership with the *same* \(w\) across all axes is a single binary linear system. One may first use the larger span formed with all possible poles and leave every \(w_i\) free for an inexpensive necessary test.
+
+To prove the claim, an integral covector killing the rational span of a basis complement \(J\) satisfies \(\lambda_i f(A_i)\in O\) for **all** labels: the discarded factors vanish and the retained weighted projections were proved integral. Reductions of these covectors fill \(U_J^\perp\), since the saturated span is a direct summand. As \(J\) varies, their reductions span \(V_A^\perp\). Choose lifts of a basis of this annihilator with the same integrality property, by taking integral linear combinations, and extend them to an integral basis of the full dual. In the dual coordinates on the factor lattice, the complementary block to \(V_A\) of *each* pole of order \(h_i>0\) is divisible by \(2^{h_i}\). Do this independently on all three factor spaces. These are auxiliary basis choices for decomposing tensor coordinates; they do not impose any symmetry assumption on the target.
+
+Expand each pole into inside and complementary components on the three axes. Terms with at least two complementary components have strictly positive valuation after multiplication by \(\lambda_i\). A term with only its first component complementary is integral and reduces into \(A\otimes(b_i\otimes c_i)\), and likewise cyclically. The sum of all-inside components is integral, because the target and all the other contributions are integral by now. Its reduction lies in the core \(V_A\otimes V_B\otimes V_C\). This proves the displayed inclusion, with the specific observed pairs of each pole, for arbitrarily large denominator exponents.
+
+For example \(R(T\bmod K_A)\le r-d_{BC}\) by the definition of \(K_A\): after that quotient all slices belong to \(P_{BC}\), which has a basis of \(r-d_{BC}\) simple pairs. If \(d_{BC}=2\), \(K_A\) must have dimension two because a point quotient has rank at least 21 and \(r-2\le20\). Since every \(U_J\) contains \(K_A\) and has dimension at most two, all equal that **one binary plane determined by the marked pairs**. In particular if all three defects are two, all poles reduce inside three explicitly determined binary planes, and the displayed residual is supported on their \(2\times2\times2\) core together with the indicated single-axis displacements. This wholly non-unit case needs no physical saturation or small-deletion hypothesis.
+
 ### A defect of one forces an optimal point quotient
 
 If \(d_{BC}=1\), the binary pair list has a unique nonempty dependency, supported on a circuit \(S\). Deleting any \(j\in S\) gives a basis. Hence \(U_{\{j\}}=\langle a_j\rangle=K_A\) for all such \(j\). Write \(a\) for its nonzero vector. Every binary point quotient of matrix multiplication has rank at least 21. Thus \(r=22\), the quotient by \(a\) has rank exactly 21, and each of the 21 retained terms survives. In particular at length at most 21 **every** pair defect is at least two. [Tomar, proof of Corollary 3.2](https://arxiv.org/html/2610.11823v3#S3.SS2)
@@ -120,6 +150,18 @@ The weighted sum \(H=(p_3-p_1-p_2)/2\) is integral. Its first flattening has ran
 This tensor lies outside that span. It belongs to the annihilator of the reduced integral trilinear kernel, which has dimension three. In fact \(e_0bc,e_1bc,\bar H\) are a basis of that annihilator.
 
 The special support in this example consists of three distinct reduced points. Taking the trilinear equations of just those points would give codimension two, whereas the limit of the rational trilinear kernels has codimension three. Even handling collisions within each individual residue point would miss this dependence across different points. This example uses its own small target tensor, so it tests the reduction rule independently of any conjecture about matrix multiplication.
+
+## High-defect, nonsaturated patterns really survive at every finite precision
+
+For every \(N\ge1\) there is a rational tensor \(T_N\ne T_{\mathbf Q}\) congruent to the integer multiplication tensor modulo \(2^N\), whose exact rational rank is 22. It has a minimal 22-product formula in which **all 66 physical factor matrices are invertible over the rationals** and all three primitive binary pair defects are at least two. Thus this part of the finite cover is nonempty. Distinguishing exact rational multiplication from nearby tensors is essential.
+
+Schönhage's 21-product approximation gives a rational Laurent-polynomial decomposition of a tensor \(M(\epsilon)\) whose coefficient array belongs to \(T_{\mathbf Q}+\epsilon\mathbf Z[\epsilon]^{729}\). In particular the actual sum is polynomial despite the negative powers used by individual terms. The explicit formula uses six products of each of two off-diagonal types and three products of each of three diagonal types. Set \(\epsilon=2^N\). This gives a length-21 rational formula for an integral tensor congruent to the desired one modulo \(2^N\). Its three binary pair defects are at least two: the point-quotient proof above uses only integrality of the sum and its binary reduction, and a defect of one would require at least 22 terms. The specialized 21 labelled terms are nonzero, as directly seen from the formula. [Schönhage, *Partial and Total Matrix Multiplication*](https://doi.org/10.1137/0210032) · [Explicit equations, Algorithm 2, page 3](https://courses.grainger.illinois.edu/cs598tmc/fa2020/notes/MM_notes.pdf)
+
+Adjoin one nonzero coordinate product with coefficient \(2^N\). This retains the congruence and cannot decrease any of the three pair defects: one more pair increases a span dimension by at most one. Now vary the 22 rational triples in a sufficiently small product of dyadic balls around their factor coordinates, absorbing the weights into individual factors. Both the output congruence and every primitive binary factor remain fixed throughout this neighborhood. This uses continuity of the polynomial summation map, and local constancy of the projective residue at each nonzero factor.
+
+It remains to guarantee exact rank 22 in that neighborhood. Over an algebraic closure of \(\mathbf Q\), let \(S_j\) be the Zariski closure of sums of at most \(j\) simple tensors in the 729-dimensional affine tensor space. The cone of simple tensors has dimension 25, so \(\dim S_{21}\le525<729\). Moreover \(S_{22}\ne S_{21}\). Equality would make \(S_{21}\) stable under addition of each simple tensor, by continuity of translation and the definition by closure. Since the simple tensors span, it would then be the entire space. Thus the preimage of \(S_{21}\) under the 22-term summation map is a proper closed subset of parameter space. The conditions that any one physical matrix be singular, or that the sum equal the exact target, also give proper closed subsets. A product of nonempty dyadic balls in rational affine coordinates is Zariski dense, by the univariate root bound applied one coordinate at a time. Choose a rational list outside that finite union. Its sum \(T_N\) has rank at most 22 by its given formula and even geometric border rank greater than 21 by construction. Its physical rank sums are all 66, while the three pair defects are unchanged.
+
+The polynomial-kernel and residual tests above require only that the candidate tensor be integral and have binary reduction \(T\). The tensors just constructed therefore supply actual patterns for the **minimal-22** family, even with maximal nonsaturation on all physical axes. Since the family is finite, some single pattern occurs for unbounded \(N\). This does not give an exact rational formula for \(T_{\mathbf Q}\). In particular no bound on pole orders has been imposed that would make the rational factor parameters compact.
 
 ## What survives the finite test
 
