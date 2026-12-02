@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Where real digit expansions lose the seed-eight parity rule}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $y_n=h_n-1$, and
+$e_n=1$ when $h_n$ is even, zero otherwise.
+The seed halts precisely when a prefix of $N$ digits contains fewer than $N/3$ ones.
+Set $\beta=3/2$, $\xi=\lim_n \beta^{-n}h_n$, and $f_n=\{\xi\beta^n\}$.
+The identities $2y_{n+1}=3y_n+e_n$ and $3f_n=e_n+2f_{n+1}$
+place two separate conditions on one digit sequence. Over the reals,
+\[
+      2f_0=2(\xi-7)=\sum_{i=0}^{\infty} e_i\,\beta^{-i-1}.
+\]
+
+\sect{A failed proof on the exact constant}
+A natural way to try proving halting is to choose digit $1$ whenever
+$\beta x\ge1$, starting at $x=2f_0$, then replace $x$ by $\beta x-d$.
+This greedy expansion reaches credit $-1$ for the first time at digit 49.
+The calculation uses the kernel-verified enclosure
+$0.864177262056<f_0<0.864177262057$. The genuine orbit and the greedy
+encoding give different answers on the same exact real number.
+\[
+\begin{array}{lrr}
+ &\text{ones through 49}&\text{credit}\\ \hline
+ \text{greedy encoding}&16&-1\\
+ \text{genuine seed digits}&24&23
+\end{array}
+\]
+The exact constant with its floor rule still determines the true orbit. The
+fourth greedy digit already violates that arithmetic condition.
+Its first four digits are $1111$, for which
+$7\cdot3^4+27+18+12+8=632\equiv8\pmod{16}$.
+The genuine digits $1110$ give $624\equiv0\pmod{16}$.
+Conversely, take the greedy digits of $2(1-f_0)$ and complement them.
+They encode precisely $2f_0$ as well. The digits before complementation
+start with zero and have no adjacent ones. The complemented encoding
+has at least half ones in \emph{every} prefix. Lean proves both real sums,
+the first greedy failure, the actual count, and the global reflected bound.
+
+\sect{The obstruction survives every fixed correct prefix}
+A direct finite covering shows that each $x\in[0,1]$ admits a real
+base-$3/2$ expansion with at most five ones per 16-digit block.
+For a word $w$ with digits $w_0,\dots,w_{15}$ in chronological order put
+\[
+ A_w=\sum_{i=0}^{15} w_i\,2^{i+1}3^{15-i}.
+\]
+Its allowed interval for $3^{16}x$ is $[A_w,A_w+2^{16}]$. A chain of
+714 overlapping intervals, each from a word of weight at most five,
+covers $[0,3^{16}]$. The kernel checks the endpoints and weights using
+integer arithmetic. Choose any covering word and repeat on
+$(3^{16}x-A_w)/2^{16}\in[0,1]$. After $j$ blocks the geometric
+remainder is at most $(2/3)^{16j}$, and each block costs at least one
+unit of credit.
+
+After any finite true prefix ending at $T$, the remaining real value is
+$x=2f_T\in(0,2)$. If $x>1$, an initial finite string of ones takes it into
+$[0,1]$: after $k$ such steps the residual is $2-\beta^k(2-x)$.
+The covering construction then forces an eventual negative prefix
+in a real expansion that agrees with every one of the prescribed digits.
+Selecting a continuation in the real identity is therefore an invalid
+step even after arbitrarily many exact seed congruences have been imposed.
+
+\newpage
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Where the arithmetic estimate stops}\par
+The corresponding $2$-adic identity is
+\[
+        \sum_{i\ge0} e_i (2/3)^i=-21\quad\text{in }\mathbb Z_2 .
+\]
+Modulo $2^n$, the parity of the first uncancelled term determines its
+digit, so each residue identifies a unique length-$n$ word. This property
+does select the genuine word at $-21$. A direct way to try a density
+proof is to weight words using independent digits with one-probability
+$1/3$ and ask how much tilted mass reaches this \emph{specified} residue.
+
+Let $P_n(a)$ be the resulting mass of $a\bmod 2^n$ under the displayed
+digit sum, and put $D_n(a)=2^nP_n(a)$. At $a=-21$ it follows exactly
+that $D_n=(4/3)^n2^{-E(n)}$. A new digit multiplies $D_{n-1}$ by
+$2/3$ or $4/3$. In normalized Fourier inversion the contribution of
+characters of exact conductor $2^n$ is the difference between inversion
+at levels $n$ and $n-1$: the even frequencies see the pushforward to
+the smaller quotient. At the true residue, this entire band is exactly
+\[
+        D_n-D_{n-1}=\begin{cases}
+         -D_{n-1}/3,& e_{n-1}=1,\\
+         +D_{n-1}/3,& e_{n-1}=0 .
+        \end{cases}
+\]
+Consequently, bounding individual bands by absolute value loses precisely
+the sign determined by the true next digit. A bound uniform in the target
+also fails: at $a=0$ the all-zero word has $D_n(0)=(4/3)^n$.
+The required estimate is cancellation \emph{across} the bands at $-21$.
+The published quantitative lower bound for true even digits saves
+$\gg\log n\log\log n$ in the exponent; the halting decision would require
+control at the linear threshold for every prefix. These arguments give
+neither a genuine negative-credit prefix nor an all-time lower density.
+
+\sect{Verification}
+\texttt{RealGreedyObstruction.lean} checks the two encodings of the actual
+constant. \texttt{RealPhaseCover.lean} checks the covering chain and its
+soundness. \texttt{RealPhaseContinuation.lean} treats repeated choices
+and their remaining real error. The finite-group Fourier calculation on
+this page is a paper argument.
+\end{document}
