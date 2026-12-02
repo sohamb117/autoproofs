@@ -25,6 +25,8 @@ Put d=π^h and absorb the sign of one term into a factor. Since their difference
 
 Its residue has precisely the displayed tangent form. Each of the r−2 integral terms separately reduces to zero or a simple tensor, so the binary target has rank at most (r−2)+3 = r+1. Tomar's rank 23 and r≤22 force r=22, all twenty other residues nonzero and the tangent residue to have rank three. If any primed vector were proportional to its unprimed partner, two ordinary products would suffice for that tangent residue by collecting terms. This proves transversality on all three axes. [Tomar, Theorem 1.1](https://arxiv.org/abs/2610.11823v3)
 
+Any feasible pair or triple deletion determines a unique ordinary dyadic lattice triple. Consequently distinct feasible deletion pairs are disjoint. [Unramified uniqueness and the matching bound](unique-deletion-lattice.md)
+
 ### Which binary tangent directions can the twenty terms complete?
 
 In the second alternative denote the repeated factor on the first axis by a and its transverse partner by a′. Projecting the first axis modulo ⟨a⟩ turns the tangent tensor into the one product ā′⊗b⊗c. The other twenty terms therefore give a point-quotient formula of length at most 21 with one distinguished product. Every binary point quotient of matrix multiplication has rank at least 21. Hence this formula is optimal, all twenty other products survive the projection, and none of their first factors equals a. The point-quotient statement holds on all three axes, with the *same* twenty products. [Tomar, Theorem 3.1 and proof of Corollary 3.2](https://arxiv.org/html/2610.11823v3#S3.SS2)
