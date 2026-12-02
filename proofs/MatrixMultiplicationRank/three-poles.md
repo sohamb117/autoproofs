@@ -13,7 +13,7 @@ $$
 
 Modulo two this is a restriction of multiplication in the three-dimensional square-zero extension of the binary field by a two-dimensional vector space. For comparison, two equally singular summands give the tangent tensor associated with the two-dimensional dual numbers. A putative rational rank-22 formula with exactly three summands of this equal pole order has at most nineteen other products after reduction, so its square-zero residue must have binary tensor rank at least four by Tomar's rank-23 lower bound. [Normalization and square-zero algebra proof](DyadicTriple.lean) · [Binary lower bound](https://arxiv.org/abs/2610.11823)
 
-Projecting at each common factor proves that a formula of length at most 22 in this class must have length exactly 22. Both shared axes of the residue have dimension three, and three additional three-space classes are excluded. [Two point quotients](three-pole-quotients.md)
+Projecting at each common factor proves that a formula of length at most 22 in this class must have length exactly 22. Both shared axes of the residue have dimension three, and three additional three-space classes are excluded. [Two point quotients](three-pole-quotients.md) · [Unequal orders and the cubic case](unequal-three-poles.md)
 
 The dataset has 2,154 schemes with exactly three nonintegral summands at two. In 2,095 schemes all three valuations are −1. Of the remaining 59, 58 have valuation multiset (−2,−2,−1) and one has (−3,−3,−2). The equal-order computation applies to the 2,095 formulas.
 
