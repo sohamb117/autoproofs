@@ -62,6 +62,8 @@ or both
 
 in F₂. The matrices N₁,N₂ lift to the corresponding normalized **individual** cycles, even when the common binary factors came from different rational lifts. Each degree-k trace lifts to π^(kh) times the trace of a rational word in those original cycles, in the same vertex basis up to conjugation. A unit residue therefore forces kδ to be an integer. In the first case 3δ is integral. In the second, both 4δ and 6δ are integral, so 2δ is integral. Thus a minimum with reduced denominator at least four forces at least four tied terms in every optimal model. The [exact example with δ=4/5](binary-pole-flow.md) illustrates this restriction at length 23, since its positive pole and complete tensor identity give the same leading-residue argument.
 
+For denominator at least ten, every optimal model has at least six maximal terms. At denominator greater than three, a four-term maximum splits into two equal pairs in distinct degree triples. [Degree cancellation](optimal-degree-packets.md) · [Sharp two-triple bound](two-degree-bound.md)
+
 ### Verification
 
 `MaximalPolePencils.pencil` in namespace `MatrixRank` kernel-checks the finite alternative for every two binary 3×3 matrices and their sum, using three-bit column vectors and all 512 possible matrices. Its printed axioms are `propext` and `Quot.sound`. The mixed defect rank identity is proved in `StructuralDefect.lean`. The optimization, valuation, filtration, lifting, and assembly into the maximal-pole conclusions are written proofs. These implications leave the unrestricted rational rank open.

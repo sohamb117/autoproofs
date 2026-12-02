@@ -2,7 +2,9 @@
 
 Let a rational formula of length at most 22 compute ordinary \(3\times3\) matrix multiplication. Write \(\delta>0\) for its minimum maximal dyadic pole and \(q\) for the reduced denominator of \(\delta\), with \(v_2(2)=1\). In an optimal lattice model obtained from rational apartment bases and rational weights, each of the three leading binary matrices of a maximally polar term has a degree in \(\mathbf Q/\mathbf Z\). Group those labels by their ordered triples of degrees.
 
-**The leading tensors cancel separately within each degree triple.** If \(q>3\), at least two distinct degree triples occur. In particular, if precisely four labels attain the maximum then their binary leading tensors form two equal pairs with different degree triples. Four pairwise distinct leading tensors are impossible. Five maximal labels at \(q>3\) split into a pair and a triple; the triple has two common factor directions. The assertion about numbers of tied labels also holds at arbitrary real optima: one may rationalize the apartment inequalities while preserving exactly the same set of maximal labels. [Attainment and preservation of ties](optimal-poles.md) · [Three-term binary circuit](DyadicLeading.lean)
+**The leading tensors cancel separately within each degree triple.** If \(q>3\), at least two distinct degree triples occur. In particular, if precisely four labels attain the maximum then their binary leading tensors form two equal pairs with different degree triples. Four pairwise distinct leading tensors are impossible. If the denominator is at least ten, at least six labels must be maximal. [The two-triple denominator bound](two-degree-bound.md)
+
+Five maximal labels at \(q>3\) split into a pair and a triple; the triple has two common factor directions. The assertion about numbers of tied labels also holds at arbitrary real optima: one may rationalize the apartment inequalities while preserving exactly the same set of maximal labels. [Attainment and preservation of ties](optimal-poles.md) · [Three-term binary circuit](DyadicLeading.lean)
 
 ### Degrees and optimality
 
