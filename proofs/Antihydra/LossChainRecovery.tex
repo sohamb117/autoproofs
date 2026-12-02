@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Repaying consecutive losses on seed 8}\par
+For $h_0=8$, set $h_{n+1}=\lfloor3h_n/2\rfloor$ and $y_n=h_n-1$.
+The credit $c_n$ starts at zero, gains two at even heights and loses one at odd heights.
+A negative credit halts the machine. The queue width is $Q_n=c_n+1$.
+
+\textbf{Recovery from a chain of losses.}
+A block starting at $y_s=8k$ with $57k+1=8^r q$ and $q$ odd reads
+$000(100)^r0$, where each one records an even height. It loses exactly four credits and its partial loss never exceeds four. Suppose $M\ge1$ such blocks occur consecutively, with arbitrary lengths. In the following formula, $r,q$ belong to the \emph{last} block, and $H$ is the original height just after it. The exact endpoint equation proved in \texttt{ConsecutiveWidthLoss.lean} gives
+\[
+       38(H-1)+27=27^{r+1}q,\qquad
+       1+\nu_2(H)=\nu_2(27^{r+1}q+11).
+\]
+At an even height $H$, one step multiplies it by $3/2$. Exactly $\nu_2(H)$ consecutive even heights therefore follow the losses. If $\nu_2(27^{r+1}q+11)\ge2M+1$, their first $2M$ rounds repay all $4M$ credits. The maximum temporary loss over the chain and repayment is $4M$, however long the neutral triples last.
+
+\textbf{A restriction at every eligible width.}
+If the seed halts, consider the last time its queue width is at least $w$ before failure. Every eligible $500000\le w\le522585$ has such a time after or at the checkpoint $2^{20}$, and the width there is exactly $w$. If $M$ losing blocks start at that visit and $4M<w$, then
+\[
+                         \nu_2(27^{r+1}q+11)\le 2M.
+\]
+Indeed, a repayment before failure would contradict the definition of the last visit. A later repayment would keep the credit nonnegative through the alleged failure, by the bound on temporary loss. For $M=1$ this excludes $q\equiv7\pmod8$ at even $r$ and $q\equiv5\pmod8$ at odd $r$.
+
+On the genuine seed, blocks of lengths seven and four begin at round $3060$. Four even rounds then restore the initial credit at round $3075$. The relative credits at rounds $3060,3067,3071,3075$ are $0,-4,-8,0$.
+
+\textbf{A nine-round obstruction to one-step repayment.}
+Consider a real reserve $P(\nu_2(y_n),\nu_3(y_n),n\bmod 9,y_n)$ that is nondecreasing in its last argument for each fixed triple. At rounds $1048579$ and $1048588$, the triple is $(2,0,7)$, the shifted height increases, and the credit falls from $522590$ to $522587$. Thus $P$ cannot decrease over the segment. Summing the nine stepwise differences shows that at least one round satisfies $\Delta P-\Delta c\ge1/3$. This rules out the proposed bound $\Delta P\le\Delta c$ on all genuine rounds after the checkpoint.
+
+\textbf{Verification and open question.}
+\texttt{LossChainRecovery.lean} and \texttt{OneStepReserve.lean} prove these statements using only standard Lean axioms. No eligible width is known to recover at every future visit. The quotient condition gives a sufficient repayment test; controlling its occurrence on the seed remains open.
+\end{document}
