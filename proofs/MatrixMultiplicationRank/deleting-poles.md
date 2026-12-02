@@ -25,6 +25,25 @@ Put d=π^h and absorb the sign of one term into a factor. Since their difference
 
 Its residue has precisely the displayed tangent form. Each of the r−2 integral terms separately reduces to zero or a simple tensor, so the binary target has rank at most (r−2)+3 = r+1. Tomar's rank 23 and r≤22 force r=22, all twenty other residues nonzero and the tangent residue to have rank three. If any primed vector were proportional to its unprimed partner, two ordinary products would suffice for that tangent residue by collecting terms. This proves transversality on all three axes. [Tomar, Theorem 1.1](https://arxiv.org/abs/2610.11823v3)
 
+### Which binary tangent directions can the twenty terms complete?
+
+In the second alternative denote the repeated factor on the first axis by a and its transverse partner by a′. Projecting the first axis modulo ⟨a⟩ turns the tangent tensor into the one product ā′⊗b⊗c. The other twenty terms therefore give a point-quotient formula of length at most 21 with one distinguished product. Every binary point quotient of matrix multiplication has rank at least 21. Hence this formula is optimal, all twenty other products survive the projection, and none of their first factors equals a. The point-quotient statement holds on all three axes, with the *same* twenty products. [Tomar, Theorem 3.1 and proof of Corollary 3.2](https://arxiv.org/html/2610.11823v3#S3.SS2)
+
+Projecting modulo the plane L=⟨a,a′⟩ instead kills the entire tangent tensor. Consequently the rank of the quotient by L is at most 20. In Tomar's certified table the following plane representatives have lower bound 21. The integer codes use row-major binary matrix entries, the first entry being the low bit. Left and right changes of basis and transposition preserve each exclusion. [Tomar, Proposition 3.3 and Table 1](https://arxiv.org/html/2610.11823v3#S3.SS3) · [Fixed class table](https://github.com/tejasvi/rank333-f2/blob/ecc17abf9983c6b3f94d538a0374131e548f548a/lean/RT/K3eD_Cls.lean) · [Table decoding](https://github.com/tejasvi/rank333-f2/blob/ecc17abf9983c6b3f94d538a0374131e548f548a/lean/RT/Defs.lean)
+
+| Tomar class | Three nonzero matrices | Their ranks | Distinguishing property |
+|---|---|---|---|
+| 485 | 10, 20, 30 | 2, 2, 2 | Common left kernel of dimension one, zero common right kernel |
+| 487 | 10, 84, 94 | 2, 3, 3 | Ratio of the two invertible matrices has order four |
+| 490 | 10, 275, 281 | 2, 3, 3 | Ratio of the two invertible matrices has order three |
+
+These are two coordinate-free restrictions on **each** of the three tangent planes.
+
+* A plane cannot have two invertible matrices and a third of rank two. Normalize one invertible matrix to I and write the other as G. Then I+G has nullity one. The rational canonical form of G over F₂ is either a single unipotent Jordan block of size three, or the direct sum of the identity on a line and a companion matrix for t²+t+1. These have orders four and three respectively. Thus the two listed orbits exhaust the possibilities.
+* A plane of three rank-two matrices cannot have a common right kernel but no common left kernel, or vice versa. To verify orbit uniqueness, transpose if necessary and view A,B,A+B as surjections F₂³→F₂² with zero common kernel. Their three kernel lines are pairwise distinct. Let u,v,w be their respective nonzero vectors. If w=u+v, then Av=Bu=p≠0. On a vector z outside ⟨u,v⟩, both Az and Bz lie outside ⟨p⟩. Their sum is in ⟨p⟩ since the field is binary, giving rank at most one for A+B. Thus u,v,w form a basis. In this basis, Av, Bu and Aw=Bw must be pairwise distinct nonzero vectors of F₂² by the three surjectivity assumptions. This determines the pair up to bases and gives class 485 or its transpose.
+
+For any tangent plane with quotient rank exactly 20, the same projection argument shows that all twenty remaining first factors must lie outside the plane. No height, pole-order or atomic-grid condition enters these binary completion restrictions.
+
 A binary 23-product formula with such a distinguished triple is a necessary condition for the second alternative. A choice of integral lifts must additionally satisfy all 729 rational matrix-unit identities for the complete formula.
 
 `DeletingPoles.lean` checks completion of the single omitted summand in an arbitrary additive subgroup, and the complementary class equality. The DVR divided difference, specialized tangent identity and transverse-factor implication are checked in `DyadicPair.lean` as `chart_of_normalized_pair`, `residue_chart` and `all_transverse`. The building, Helly, binary rank invocation and the full assembly are written mathematical arguments.
