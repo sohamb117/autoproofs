@@ -46,6 +46,8 @@ These are two coordinate-free restrictions on **each** of the three tangent plan
 
 For any tangent plane with quotient rank exactly 20, the same projection argument shows that all twenty remaining first factors must lie outside the plane. In class 479, at most twelve of those twenty cosets can contain a rank-one matrix. The transverse-slice test excludes all 540 representatives with at least thirteen such cosets. [Tangent lifting criterion and replay](tangent-quotient-lift.md) No height, pole-order or atomic-grid condition enters these binary completion restrictions.
 
+For every such binary formula and each pair of axes, the ordinary pair matrices stay linearly independent after quotienting by the four-dimensional tangent block. The ordinary matrix ranks sum to at least 22 on every axis. [Pair-span disjointness](tangent-span-disjoint.md) · [Ordinary rank bounds](cubic-ordinary-rank.md)
+
 A binary 23-product formula with such a distinguished triple is a necessary condition for the second alternative. A choice of integral lifts must additionally satisfy all 729 rational matrix-unit identities for the complete formula.
 
 `DeletingPoles.lean` checks completion of the single omitted summand in an arbitrary additive subgroup, and the complementary class equality. The DVR divided difference, specialized tangent identity and transverse-factor implication are checked in `DyadicPair.lean` as `chart_of_normalized_pair`, `residue_chart` and `all_transverse`. The building, Helly, binary rank invocation and the full assembly are written mathematical arguments.
