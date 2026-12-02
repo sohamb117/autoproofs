@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,microtype,url}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\be}{\beta}\newcommand{\logb}{\log_2}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries How often can the seed-eight orbit revisit an odd cofactor?}\par
+Write $h_0=8$, $h_{n+1}=\lfloor 3h_n/2\rfloor$, $y_n=h_n-1$, and $E(N)=\#\{i<N:h_i\text{ is even}\}$. For every such $i$, take the odd part $q_{i+1}$ of $y_{i+1}$. Let $D(N)$ count the distinct values of these $E(N)$ odd parts.
+
+\sect{An unconditional restriction at every prefix}
+For all $N\le 2^j$,
+\[
+             0\le E(N)-D(N)\le 4j+5.
+\]
+Thus a first failure of $3E(N)\ge N$ requires at least $(N-1)/3-4j-5$ distinct odd cofactors in the genuine history. The same near-injectivity estimate applies at prefixes of positive credit. It sets a limit on repetition and leaves the number of even heights undetermined. The proof uses only the seed recurrence and elementary inequalities. Lean verifies the quantified bound in \texttt{TrueCofactorInventory.lean}.
+
+\sect{Locating the first correction}
+Let $e_s=1$ for an even height, and $e_s=0$ otherwise. Put $\be=3/2$.
+Then $2y_{s+1}=3y_s+e_s$, with $e_s\equiv y_s\pmod 2$. For an interval $[s,s+d)$ containing a hit ($e_i=1$), write
+\[
+        R(s,d)=\frac{y_{s+d}}{\be^d y_s},\qquad L(s,d)=\log R(s,d).
+\]
+Iteration of the recurrence gives $0<R-1<1/y_s$ and $y_s\ge 7\be^s$. When $y_s=2^a q$ with $q$ odd, the first $a$ rounds have $e=0$, and the first hit is at $x=s+a$ with $y_x=3^a q$. Consequently
+\[
+             \frac{1}{6y_x}\le L(s,d)<\frac{1}{y_x}.
+             \tag{1}
+\]
+For the upper bound restart the interval at $x$. Its first step already contributes $\log(1+1/(3y_x))$, which is at least $1/(3y_x+1)\ge 1/(6y_x)$. These bounds hold at arbitrary positions and lengths.
+
+If $y_{s+d}=2^b q$ has the same odd part as $y_s$, then $R=2^k/3^d$ for the nonnegative integer $k=d+b-a$. In particular,
+\[
+       1/3^d\le R-1<1/y_s,\qquad y_s<3^d.
+       \tag{2}
+\]
+One immediate consequence is exact injectivity among post-hit starts in any short interval of $m$ rounds beginning at $T$ with $3m\le T+1$. For a repeated label one would have $7\be^{T+1}\le y_s<3^d\le 3^m$, whereas $\be^3>3$.
+
+\newpage
+\sect{Why the beginnings of all repetitions cluster}
+Compare intervals $[s,s+d)$ and $[t,t+f)$ containing hits. Assume the odd parts of the two endpoints agree \emph{within each} interval. Their two common odd parts can differ. Write $L_1=k\log 2-d\log 3$ and $L_2=l\log 2-f\log 3$. If $2f\le y_s$ and $2d\le y_t$, both $fL_1$ and $dL_2$ lie in $(0,1/2)$. Hence
+\[
+              fL_1-dL_2=(fk-dl)\log 2=0.
+\]
+Indeed, the coefficient is an integer and $\log 2\ge1/2$. For intervals ending by $2^j$, the size conditions hold whenever both starts are at least $2j$, since $7\be^{2j}\ge2\cdot 2^j$.
+
+Let $x$ and $z$ be the first hit times in the two intervals, ordered so $x\le z$. Equation (1) and $fL_1=dL_2$ give $y_z<6(d/f)y_x\le6\cdot2^j y_x$. But $y_z\ge\be^{z-x}y_x$, so $z<x+2j+5$.
+
+Call an occurrence at $s=i+1$ recurring if its odd part also occurs later in the same prefix. Choose one later occurrence as its partner. Between them there is always a genuine hit, at least the one immediately preceding the partner. The first-hit times attached to distinct recurring occurrences are themselves distinct and ordered: if $s<t$ are post-hit starts, the hit at $t-1$ places the first hit from $s$ strictly before $t$. The preceding bound therefore confines the first hits of \emph{all} recurring starts $s\ge2j$ to an interval of at most $2j+5$ integer positions. The discarded initial segment contains at most $2j$ hits. Each label contributes precisely one last occurrence, giving the bound on $E(N)-D(N)$.
+
+There are at most eight recurring occurrences within the terminal half of any prefix, independent of $N$. Indeed, (2) implies $s<3d$ on every repeated interval. If $s,t\ge N/2$ and both intervals end by $N$, then $d/f<3$ and $y_z<18y_x$. Since $\be^8>18$, the same injection now bounds the number of recurring occurrences by eight.
+
+\sect{An independent constraint from triples}
+For $N\ge3$ put $M=N-3$. Let $A$ count $0\le i<N-2$ with $h_i\equiv1\pmod8$, and let $B$ count residues $2,3,4$ once and residue zero twice over the same indices. Write $V(M)=\#\{i<M:e_i\ne e_{i+3}\}$. The seed recurrence gives
+\[
+           2N+V(M)\le6E(N)+4A.
+\]
+At a first failure one has the exact identity $A=B+2$. The three successive digits beginning at $i$ contain no hit exactly when $h_i\equiv1\pmod8$. Their weight above one is precisely the corresponding contribution to $B$. Summing the three-digit windows and accounting for the initial and terminal digits gives the identity. The inequality charges a lag-three mismatch to a change between adjacent three-digit windows. Full details and the corresponding quantitative mismatch bounds appear in \texttt{CriticalTriples.lean}. These assertions also use only elementary arithmetic.
+
+\newpage
+\sect{What the external logarithm bounds add}
+\textbf{Identical odd parts.} The explicit Simons--de Weger bound, quoted by Lagarias in the proof of (2.4) on page 11, gives
+\[
+   |k\log 2-d\log3|>\frac1{484\,d^{13.3}}\qquad(d\ge1).
+\]
+For a repeated odd part on a genuine interval, the logarithm is positive and smaller than $1/y_s$. Hence $y_s^{10}<484^{10}d^{133}$. It follows that no two post-hit odd parts coincide after time $11+23j$ in a prefix ending by $2^j$. Lean checks both implications with the displayed bound explicitly passed as \texttt{RhinBound}. The universal all-prefix counting theorem on page one uses the elementary determinant argument independently.
+
+\textbf{Different reduced cofactors.} Suppose some hit occurs between $s$ and $t=s+d$, and that
+\[
+    y_s=g2^a3^b u,\qquad y_t=g2^c3^e v,
+             \qquad g,u,v\in\mathbb Z_{>0}.
+\]
+After cancelling $g$, the quotient becomes $R=2^{d+c-a}3^{e-d-b}(v/u)$. Matveev's multiplicative estimate over $\mathbb Q$ gives
+\[
+ s\log(3/2)<10^{12}\bigl(1+\log(6t+13)\bigr)
+                          \bigl(1+\log\max(u,v)\bigr).               \tag{3}
+\]
+Indeed, take the bases $2,3,v/u$ with heights bounded by $1,2,1+\log\max(u,v)$ respectively. Remove bases equal to one or carrying a zero exponent. There are at most three factors, field degree one, and the standard coefficient $1.4\cdot30^6\cdot3^{4.5}\cdot2$ is below $10^{12}$. The elementary upper bound $y_n\le2^{n+3}$ bounds the exponent parameter by $6t+13$. Applying the lower bound for $R-1$ alongside $R-1<1/y_s$ proves (3). In particular, if both reduced cofactors are at most $(6t+13)^A$, then
+\[
+           s\log(3/2)<10^{12}(A+1)\bigl(1+\log(6t+13)\bigr)^2.
+\]
+The conclusion concerns actual endpoints at arbitrary separation. It restricts two nearly smooth return heights, even when their common factor $g$ is large. Lean proves these reductions in \texttt{TrueCofactor.lean} under \texttt{LogarithmBound}; the appeal to Matveev for $10^{12}$ is on paper.
+
+\sect{Sources}
+J. C. Lagarias, \emph{Ternary expansions of powers of 2}, proof of (2.4), citing Simons and de Weger, Lemma 12. \url{https://arxiv.org/abs/math/0512006}
+
+E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izvestiya: Mathematics 64 (2000), 1217--1269. The multiplicative form used here appears as Theorem 2 in F. Luca and R. Oyono, Integers 13 (2013), A33. \url{https://math.colgate.edu/~integers/n33/n33.pdf}
+\end{document}
