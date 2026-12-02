@@ -1,0 +1,30 @@
+# Deleting marked terms from a dyadic obstruction
+
+Let a rational identity for ordinary 3×3 matrix multiplication have r ≤ 22 nonzero products. Use the [seven-term obstruction](seven-term-obstruction.md). A set of labels is called feasible here if there are vertex bases over some finite extension of Q₂ in which all its marked tensors have integral entries. The restriction-of-norms and rational-apartment arguments in that proof show that feasibility is equivalent to a common point in the product of three Q₂ buildings. It can always be realized over a totally ramified extension with residue F₂.
+
+**Deleting any one specified label leaves an infeasible family.** Suppose all products except one were integral in a common model. The target in the chosen physical bases is the standard integral matrix-unit tensor. The missing tensor is the target minus the sum of all other terms, so it too is integral. Feasibility of the full family would contradict the binary rank bound. This argument is valid even if the initial extension has a larger residue field, by the equivalence just stated. Helly therefore finds a subset of at most seven labels **avoiding the specified label**, with a balanced negative certificate of at most 13 coefficients on that subset. No one label meets every minimal infeasible subset.
+
+For a minimal infeasible set J and i in J, choose a model integralizing J minus i. Such a model exists by minimality. Modulo the lattice of integral tensors, the sum of all products outside J is exactly the negative of the class of product i. That class is nonzero because J is infeasible. In particular outside J at least one product has a pole in every such model. If r=22 and J has seven labels, the fifteen complementary products must cancel the entire class of the omitted term. The argument does not assume that those fifteen can themselves be made simultaneously integral.
+
+## The case of deleting two labels
+
+There are two possibilities.
+
+1. For **every** pair of omitted labels, the remaining family is infeasible. Then for every specified pair there is a negative certificate avoiding both labels, with at most seven labels and at most 13 coefficients.
+2. Some pair can be omitted to obtain a feasible family. Then necessarily r=22, and over F₂ the multiplication tensor has a decomposition into twenty nonzero simple products and a three-term tensor with the form
+
+       a′ ⊗ b ⊗ c + a ⊗ b′ ⊗ c + a ⊗ b ⊗ c′.
+
+   Each of (a,a′), (b,b′), (c,c′) is linearly independent. The displayed three-term tensor has binary rank exactly three. Together with the other twenty terms it gives an optimal binary 23-product formula with a distinguished subsum of dual-number type.
+
+To prove the second alternative, realize feasibility of the remaining terms over a totally ramified dyadic extension with uniformizer π and residue F₂. By the one-deletion result **both** omitted simple tensors are nonintegral. Their sum is integral by the tensor equality. They have the same pole order h>0, since the term with smaller minimum valuation could otherwise have no cancellation in an entry realizing that minimum. Multiply both by π^h to get primitive simple tensors with equal leading residues up to sign.
+
+Put d=π^h and absorb the sign of one term into a factor. Since their difference is entrywise divisible by d, select a triple of pivot coordinates with nonzero residue. On each simple tensor normalize its first two pivot factors to one using units, absorbing those units into its third factor. The third pivot is a unit. Comparing the tensor entries with two fixed pivots gives factorwise congruences modulo d. In these normalizations the integral pair sum is the divided difference of
+
+    (a+d a′) ⊗ (b+d b′) ⊗ (c+d c′)  and  a ⊗ b ⊗ c.
+
+Its residue has precisely the displayed tangent form. Each of the r−2 integral terms separately reduces to zero or a simple tensor, so the binary target has rank at most (r−2)+3 = r+1. Tomar's rank 23 and r≤22 force r=22, all twenty other residues nonzero and the tangent residue to have rank three. If any primed vector were proportional to its unprimed partner, two ordinary products would suffice for that tangent residue by collecting terms. This proves transversality on all three axes. [Tomar, Theorem 1.1](https://arxiv.org/abs/2610.11823v3)
+
+A binary 23-product formula with such a distinguished triple is a necessary condition for the second alternative. A choice of integral lifts must additionally satisfy all 729 rational matrix-unit identities for the complete formula.
+
+`DeletingPoles.lean` checks completion of the single omitted summand in an arbitrary additive subgroup, and the complementary class equality. The DVR divided difference, specialized tangent identity and transverse-factor implication are checked in `DyadicPair.lean` as `chart_of_normalized_pair`, `residue_chart` and `all_transverse`. The building, Helly, binary rank invocation and the full assembly are written mathematical arguments.
