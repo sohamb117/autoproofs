@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Fixed-width recovery and the limits of modular induction}\par
+For $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, an even height adds two credits and an odd one spends one. Write $c_n=3E(n)-n$, $Q_n=c_n+1$, where $E(n)$ counts even heights before round $n$. A first negative credit means that the machine halts. At $T=2^{20}$ a kernel certificate gives $Q_T=522585$ and solvency through $T$.
+
+\sect{An arithmetic recovery that costs at most three credits}
+Suppose a round begins with $h=8k+1$, and let $v=\nu_2(57k+1)$. If $v\equiv1$ or $2\pmod3$, the following two conclusions hold for the genuine future from that height.
+\[
+   d=6+3\lfloor v/3\rfloor,\qquad c_{s+d}\ge c_s,
+   \qquad \min_{0\le i\le d} c_{s+i}\ge c_s-3 .
+\]
+Thus the queue can recover over arbitrarily long strings of neutral triples while risking only three credits. A visit with $Q_s\ge4$ and such a valuation cannot be the last exit from width $Q_s$ before a halt.
+
+To see the source of the bound, write $y=h-1$ and $Z(y)=(3y+(y\bmod2))/2$. In the following words a one records an even original height. The first three rounds read $000$ and leave $y=27k$. Put $V(u)=\nu_2(19u+9)$. Its initial value at $u=27k$ is $v$. When $V(u)\ge3$, the triple reads $100$ and
+\[
+            8(19 Z^3(u)+9)=27(19u+9).
+\]
+Each such triple reduces the valuation by three, contributes zero net credit, and has no negative partial change. At remaining valuation one or two, the next triple starts with a one and contains at least two ones. It returns at least three credits. These exact triple identities are from the branch's \emph{Terminal contacts} argument. Applying them at arbitrary starting credit gives the uniform recovery and lower bound above.
+
+At a hypothetical first failure $N$, each chosen width $4\le w\le Q_T$ has a last visit $s_w$ with $Q_{s_w}=w$. Every later credit through $N$ is below $c_{s_w}$. The first three heights from $s_w$ are odd, so $h_{s_w}=8k+1$. The recovery theorem excludes the other two valuation classes even if its computed return would lie beyond $N$. Indeed, a first failure during that recovery would require losing more than three credits. Consequently $\nu_2(57k+1)\equiv0\pmod3$ at every one of these last visits. Widths with $16\mid h-1$ always pass this necessary test, since their $k$ is even. We have no proof that any entire target width is protected.
+
+\newpage
+\sect{What a fixed-width inductive certificate must encode}
+Fix $500000\le w\le522585$. Call a starting class modulo $2^{500000}$ exceptional if its next $500000$ steps contain at most $166666$ even heights. Earlier work proves that the genuine last exit from width $w$ before a first halt would have exceptional height. Consider an inductive proof attempting to exclude these classes whenever $Q_n=w$ after $T$.
+
+Let $I(n,x,c)$ contain the genuine checkpoint state and propagate one round whenever both the old and the new credit are nonnegative. At the selected width, $I$ is supposed to exclude every exceptional height. The last-exit theorem then implies solvency of the seed: if there were a first failure, induction would still reach its earlier exceptional last-exit state.
+
+\textbf{Progressions through genuine states.} For every $n\ge T$ and $p>0$, some
+\[
+                 (n,\ h_n+pt,\ c_n),\qquad t\ge0,
+\]
+must lie outside $I$. To see why, assume that an entire such progression belongs to $I$ and write $p=2^k m$ with $m$ odd. During the next $k$ rounds, all heights follow the seed's true parity prefix. All these rounds are solvent by the preceding argument. The images form a progression of odd stride $3^k m$ at one fixed time and credit. Either parity can be prescribed by selecting a subprogression; after its next round the resulting progression again has odd stride.
+
+An even followed by an odd increases credit by one. A single odd decreases it by one. By these choices reach $w-1$ without visiting negative credit. The surviving odd-stride progression contains a positive height $1\pmod{2^{500000}}$, whose next half-million rounds are all odd. This contradicts the required exclusion at width $w$. No closure beyond a hypothetical halt was assumed.
+
+\textbf{Consequences for the proof attempt.} The argument rules out height rows that are periodic beyond any polynomial $K(n+|c|+1)^D$, even if the period depends arbitrarily on both $n$ and $c$. On the true arithmetic trajectory, $h_{2m}\ge8\cdot2^m$ and $|c_{2m}|\le4m$. At arbitrarily late true states the height thus exceeds the cutoff, where the proposed periodicity would force the forbidden progression. The same progression argument excludes predicates that accept a full residue class through any of these true states, even if the modulus is selected adaptively there. Exact nonperiodic height information can escape this obstruction.
+
+\sect{Formal status}
+\texttt{ClockedWidthRecovery.lean} proves the recovery and its last-exit consequence. \texttt{ClockedWidthBarrier.lean} proves the obstruction for the total signed recurrence. \texttt{ClockedSolventBarrier.lean} proves the version using only solvent transitions from the actual checkpoint and the actual specified exceptional set. The proofs use only standard Lean axioms. The avoidance statement for the genuine seed at even one fixed width remains open.
+\end{document}
