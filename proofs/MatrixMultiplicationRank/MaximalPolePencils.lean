@@ -49,5 +49,33 @@ theorem pencil (m n : Fin 512) (hm : cubeZero m.val = true) (hn : cubeZero n.val
   have hn' : n.val ∈ nils := List.mem_filter.mpr ⟨List.mem_range.mpr n.isLt, hn⟩
   simpa [hs] using h m.val hm' n.val hn'
 
+def mul (m n : Nat) : Nat :=
+  act m (act n 1) + 8 * act m (act n 2) + 64 * act m (act n 4)
+
+def traceOne (m : Nat) : Bool := (m % 2 + m / 16 % 2 + m / 256 % 2) % 2 == 1
+
+/-- The indicated degree-three trace, or both degree-four and degree-six traces, are nonzero. -/
+def tracePattern (m n : Nat) : Bool :=
+  let mm := mul m m
+  let nn := mul n n
+  traceOne (mul mm n) || (traceOne (mul mm nn) && traceOne (mul (mul (mul mm n) m) nn))
+
+def traceAudit : Bool := nils.all fun m => nils.all fun n =>
+  !cubeZero (m ^^^ n) || !noCommonKernel m n || tracePattern m n
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem trace_checked : traceAudit = true := by decide +kernel
+
+theorem small_traces (m n : Fin 512) (hm : cubeZero m.val = true) (hn : cubeZero n.val = true)
+    (hs : cubeZero (m.val ^^^ n.val) = true) (hk : noCommonKernel m.val n.val = true) :
+    tracePattern m.val n.val = true := by
+  have h := trace_checked
+  simp only [traceAudit, List.all_eq_true] at h
+  have hm' : m.val ∈ nils := List.mem_filter.mpr ⟨List.mem_range.mpr m.isLt, hm⟩
+  have hn' : n.val ∈ nils := List.mem_filter.mpr ⟨List.mem_range.mpr n.isLt, hn⟩
+  simpa [hs, hk] using h m.val hm' n.val hn'
+
+#print axioms small_traces
 #print axioms pencil
 end MatrixRank.MaximalPolePencils

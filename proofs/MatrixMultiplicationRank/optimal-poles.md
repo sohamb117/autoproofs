@@ -48,6 +48,20 @@ In particular bc is invertible, since its kernel is killed by both Nᵢ. Hence b
 
 Consequently, **if any axis is saturated, at least four terms tie for the largest pole at every optimal model**. For example, saturation on A gives AᵢBᵢCᵢAᵢ=Aᵢ for every i, making each AᵢBᵢCᵢ an idempotent. All its characteristic coefficients are integral. Cyclic rotations have the same characteristic polynomial. The two-maximal case would force a pole in one of these coefficients, the three-maximal case would force all axis rank sums to be at least 30, and saturation means an axis rank sum of 27.
 
+### The denominator of the optimum with at most three ties
+
+**For any formula under consideration, if at most three terms attain the optimal pole δ, then its reduced denominator is 1, 2 or 3.** Here there is no hypothesis on the original single-term coefficients. If any normalized maximal cycle is nonnilpotent, some degree d≤3 characteristic coefficient is a unit in the normalized matrices. Its original rational value has valuation −dδ, an integer, as in the two-term argument. This also covers every two-term tie.
+
+If all normalized maximal cycles are nilpotent, a three-term tie yields the same pencil N₁,N₂,N₁+N₂ as above: the earlier argument required only nilpotence in the residue field. The kernel-checked `small_traces` alternative gives either
+
+    tr(N₁² N₂) = 1,
+
+or both
+
+    tr(N₁² N₂²) = 1,     tr(N₁² N₂ N₁ N₂²) = 1
+
+in F₂. The matrices N₁,N₂ lift to the corresponding normalized **individual** cycles, even when the common binary factors came from different rational lifts. Each degree-k trace lifts to π^(kh) times the trace of a rational word in those original cycles, in the same vertex basis up to conjugation. A unit residue therefore forces kδ to be an integer. In the first case 3δ is integral. In the second, both 4δ and 6δ are integral, so 2δ is integral. Thus a minimum with reduced denominator at least four forces at least four tied terms in every optimal model. The [exact example with δ=4/5](binary-pole-flow.md) illustrates this restriction at length 23, since its positive pole and complete tensor identity give the same leading-residue argument.
+
 ### Verification
 
 `MaximalPolePencils.pencil` in namespace `MatrixRank` kernel-checks the finite alternative for every two binary 3×3 matrices and their sum, using three-bit column vectors and all 512 possible matrices. Its printed axioms are `propext` and `Quot.sound`. The mixed defect rank identity is proved in `StructuralDefect.lean`. The optimization, valuation, filtration, lifting, and assembly into the maximal-pole conclusions are written proofs. These implications leave the unrestricted rational rank open.
