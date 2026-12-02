@@ -58,4 +58,50 @@ estimate.
 all-alignment failure inequality and the dyadic sufficient condition.
 \texttt{SparseBlockResidues.lean} checks the histogram, both integer
 bounds, and the residue membership test in Lean 4.19.}
+
+\newpage
+{\small\scshape Antihydra from seed 8}\par
+{\LARGE\bfseries One rare set at 22,586 queue sizes}\par
+Set $m=500000$ and define $S_m$ to consist of the residues modulo $2^m$
+whose next $m$ heights contain at most $k=166666$ even heights.
+The queue size at time $s$ is $C_s+1$.
+
+\textbf{Theorem.} If seed 8 ever halts, then for each integer
+$500000\le w\le522585$ there is a time $s\ge 2^{20}$, before the halt,
+at which both
+\[
+              C_s+1=w,\qquad h_s\bmod 2^{500000}\in S_m .
+\]
+The same set $S_m$ works for all 22,586 queue sizes, and
+$|S_m|/2^{500000}<2^{-40834}$. The starting times are distinct because
+their credits differ. Their windows may overlap.
+
+\textbf{Why every width must visit.} Let $N$ be the first failure and
+fix $w$ in the stated range. At time $T=2^{20}$ the queue contains
+522585 entries. Let $s$ be the last time up to $N$ at which the queue
+contains at least $w$. Each round can remove at most one entry, so the
+queue contains exactly $w$ at $s$, and $s+w\le N$. Over every nonempty
+prefix of the remaining run, the credit change from $s$ is negative.
+For the first $m$ steps this gives $3(E_{s+m}-E_s)<500000$ and hence
+$E_{s+m}-E_s\le166666$. This is exactly the membership test for $S_m$.
+
+\textbf{Size of the exceptional set.} Give a parity word with $i$ even
+heights weight $2^{m-i}$. The sum of the weights of all words is $3^m$.
+The parity histogram on the previous page therefore gives
+\[
+  2^{333334}|S_m|\le 3^{500000}
+        =(3^{200})^{2500}< (2^{317})^{2500}=2^{792500}.
+\]
+Dividing by $2^{333334}$ and then by the number $2^{500000}$ of starting
+classes proves the fraction claimed.
+
+\textbf{What would settle nonhalting.} It suffices to prove that one of
+these widths has no such visit after $T$. The residue count controls the
+size of $S_m$ among all integers modulo $2^m$. Establishing avoidance for
+the seed at even one width remains open.
+
+{\small\textbf{Formalization.} \texttt{GenerationRareResidues.lean} verifies
+the bound and the simultaneous visits. It uses the last-exit schedule in
+\texttt{GenerationLastExit.lean} and the parity histogram in
+\texttt{SparseBlockResidues.lean}.}
 \end{document}
