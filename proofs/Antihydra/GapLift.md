@@ -118,4 +118,3 @@ $$
 $$
 using $\log_2(27/19)<.51$ and $\log_2 3<1.585$.
 This proves the degree bound.
-

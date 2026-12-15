@@ -163,4 +163,3 @@ $\ln((22+n)/2)<.000196 K$ for $K\ge52000$, (2) and (3) imply (1).
 The accompanying rational checks use a lower bound for $\pi$,
 geometric tails for the series, and monotonicity of
 $\ln((21+K)/2)/K$ above 52000.
-
