@@ -1,0 +1,5 @@
+a=6 n=64 K=29 bound=87 dip=4 energy test=3 projection test=4 min density 1/4 final height bits 40 y mod 10^9+7=148865441
+a=10 n=64 K=30 bound=90 dip=7 energy test=6 projection test=4 min density 2/8 final height bits 41 y mod 10^9+7=881382074
+a=30 n=64 K=23 bound=69 dip=10 energy test=3 projection test=4 min density 7/31 final height bits 43 y mod 10^9+7=90520936
+a=8 n=65536 K=32749 bound=98247 dip=0 energy test=0 projection test=0 min density 21/46 final height bits 38340 y mod 10^9+7=837534103
+a=8 n=1073741824 K=536874118 bound=1610622354 dip=0 energy test=0 projection test=0 min density 21/46 final height bits 628098706 y mod 10^9+7=706869031
