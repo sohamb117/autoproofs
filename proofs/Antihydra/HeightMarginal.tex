@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\begin{document}
+\hdr{\LARGE\bfseries Bounding the first harmonic from one height bit}\par
+Set $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$ and $e_n=\mathbf1_{2\mid h_n}$.
+Let $G_N=\sum_{n<N}(\cos(2\pi x_n)+1.3\sin(2\pi x_n))$, where
+$x_n=\{\xi(3/2)^n/2\}$ and $\xi=\lim_n(2/3)^n h_n$.
+For a prefix of length $N$, predict the seventh-lowest bit of each $h_n$
+from the six bits beneath it. The best predictor assigns whichever bit occurred
+more often to each of the 64 inputs. Write $p_N$ for its fraction of correct
+guesses. For every $N>0$ we obtain
+\[
+ \boxed{\quad 10000G_N\le5027N+7144(2p_N-1)N+1032.\quad}             \tag{1}
+\]
+This bound makes no assumption on how often the six-bit inputs occurred.
+If the predictor is correct at most
+$1/2+(363N-23552)/(14288N)$ of the time, then $3\sum_{n<N}e_n\ge N$.
+A first failure would require accuracy strictly above
+$1/2+(363N-18942)/(14288N)$. Both thresholds tend to $52.5406\%$.
+The all-prefix condition and the seed's halting status remain open.
+
+\sect{Obtaining the bound from the genuine height transitions}
+For $q=2^k$, put $H_k(r)=\#\{n<N:h_n\equiv r\pmod q\}$ and
+$B_k(N)=\sum_{r<q/2}|H_k(r)-H_k(r+q/2)|$. In each residue pair the
+optimal number of correct guesses is the larger count, so $B_k=2Np_N-N$
+for the corresponding predictor. Let $F(h)=\lfloor3h/2\rfloor$ and let
+$g(h\bmod2048)$ be the integer upper score for $10000$ times the projected
+harmonic from \texttt{MahlerOptimalWord}. A finite certificate supplies
+a price $A_k$ and a potential $P_k$ such that for all heights
+\[
+ g(h\bmod2048)+P_k(h\bmod1024)
+ \le A_k(h\bmod q)+P_k(F(h)\bmod1024).                              \tag{2}
+\]
+It suffices to check the 2048 incoming residues. Summing along the actual
+trajectory cancels all internal potentials. The prices have the form
+$A_k(r)=C_k+d_r$, $A_k(r+q/2)=C_k-d_r$ for $0\le r<q/2$. Thus, writing
+$D_k=\max|d_r|$ and $K_k=\max P_k-P_k(8)$, we obtain
+\[
+ 10000G_N\le C_kN+\sum_{r<q/2}d_r\bigl(H_k(r)-H_k(r+q/2)\bigr)+K_k
+              \le C_kN+D_k B_k(N)+K_k .
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Modulus $q$&Center $C_k$&Amplitude $D_k$&Endpoint $K_k$&
+Asymptotic allowed $B_k/N$\\\midrule
+32&5348&6650&4730&0.6316\%\\
+64&5121&7085&2802&3.7968\%\\
+128&5027&7144&1032&5.0812\%\\\bottomrule
+\end{tabular}
+\end{center}
+The final column uses the sufficient harmonic slope $0.539$ from
+\texttt{MahlerSharp}. The graph inequalities were found by linear
+programming and checked with integer arithmetic. No optimality of a
+table is required.
+
+\newpage
+\hdr\sect{Combining independent dyadic levels}
+The short price gives a second test involving only collisions of parity
+blocks, with no coefficients to fit to the sample. Take $k=7$, $m=64$,
+$C=5027$, $D=7144$, and $a(h)=A_7(h\bmod128)-C$. The exact table gives
+\[
+ a(h+64)=-a(h),\qquad |a(h)|\le D,\qquad
+ \sigma^2=\frac1{128}\sum_{h<128}a(h)^2=24{,}571{,}802.25.
+\]
+Let $J\ge1$, $Q=64\cdot2^J$, and $H_Q(u)=\#\{n<N:h_n\equiv u\pmod Q\}$
+with the modulus used as subscript on this page. Put
+\[
+  \Delta=Q\sum_{u<Q} H_Q(u)^2-64\sum_{v<64}H_{64}(v)^2.
+\]
+Then
+\[
+  \boxed{\quad10000G_N\le CN+1032+D(J-1)+\sqrt{\sigma^2\Delta/J}.\quad} \tag{3}
+\]
+Each sum of squares counts ordered pairs of equal residue classes. The
+first $K$ forward parity bits are a permutation of the $2^K$ possible
+incoming-height residues, so counting pairs of equal consecutive
+$K$-bit words gives exactly the same number.
+
+For the proof, $F^j(h+2^jv)=F^j(h)+3^jv$. Consequently the function
+$a_j(h)=a(F^j(h))$ has period $128\cdot2^j$ and changes sign under a
+shift of $64\cdot2^j$. The functions $a_0,\ldots,a_{J-1}$ each have
+zero average in every residue class modulo 64 and are pairwise orthogonal
+for the uniform measure on $\mathbb Z/Q\mathbb Z$. Indeed, at the
+half-period of the later function its sign changes, while every earlier
+function is unchanged. Each $a_j$ has mean square $\sigma^2$: from the
+$2b$ residues modulo $2b$, the images of the even and odd arguments are
+$3u$ and $3u+1$ modulo $b$, both permutations for any power of two $b$.
+Thus $T=\sum_{j<J}a_j$ has mean square $J\sigma^2$.
+
+Within each residue class modulo 64 subtract its average count
+$64H_{64}(u\bmod64)/Q$ from $H_Q(u)$. Since $T$ has conditional mean
+zero, this leaves $\sum_{u<Q}T(u)H_Q(u)$ unchanged. The summed squares
+of these centered counts equal $\Delta/Q$. Cauchy--Schwarz gives
+$|\sum_{u<Q}T(u)H_Q(u)|\le\sqrt{J\sigma^2\Delta}$.
+For $L=\sum_{n<N}a(h_n)$, going forward by $j$ positions changes the
+sum by at most $2Dj$. Summing over $j<J$ now gives
+$JL\le\sqrt{J\sigma^2\Delta}+DJ(J-1)$. Inserting this into (2) proves (3).
+
+\newpage
+\hdr\sect{The actual orbit through one billion rounds}
+The tape for $T=2^{30}=1{,}073{,}741{,}824$ has ten genuine lookahead
+bits and satisfies the independent full-height integer identity described
+in \texttt{MahlerBillion}. We scanned every prefix, recording the last
+length $N$ at which each integer sufficient test failed:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$q$&$\sum_{n<T}A_k(h_n)$&Signed, actual $P_N$&Signed, worst $P_N$&
+Absolute $B_k$\\\midrule
+32&5,742,455,346,597&10,424&10,464&399,568\\
+64&5,498,663,601,134&466&884&12,483\\
+128&5,397,703,948,390&55&70&14,784\\\bottomrule
+\end{tabular}
+\end{center}
+The first test uses $\sum A_k+P_k(h_N)-P_k(8)\le5390N-22520$,
+the second replaces the potential difference by $K_k$, and the third
+replaces the signed sum by $C_kN+D_kB_k(N)$. The corresponding
+$B_k(T)$ are 98,922, 145,154, and 214,202. All three tests are
+sufficient, so a failed test does not establish negative credit.
+
+For a common endpoint $N=2^{30}-20$, all twenty-bit windows fit within
+the same tape. Their measured collision counts are
+\begin{center}
+\begin{tabular}{@{}rr@{}}\toprule
+$Q$ & $\sum_{u<Q}H_Q(u)^2$\\\midrule
+64&18,014,398,701,103,684\\
+16,384&70,369,826,410,994\\
+1,048,576&1,100,593,419,792\\\bottomrule
+\end{tabular}
+\end{center}
+Formula (3) gives $G_N/N<0.503388$ from the first two rows ($J=8$)
+and $G_N/N<0.506856$ from rows one and three ($J=14$).
+These are upper estimates at the specified endpoint.
+The existing integer simulations give a longer finite safe range.
+
+\sect{Verification}
+\texttt{MahlerMarginalTables} checks the integer edges in (2).
+\texttt{MahlerHeightMarginal} telescopes them on seed eight and proves
+the predictor inequalities. \texttt{MahlerMarginalPredictor} proves
+that every fixed table for six input bits must make at least one error in
+every interval $[s,2s)$ with $s\ge252$. The resulting logarithmic number
+of errors is weaker than the linear count required in (1).
+\texttt{MahlerMarginalOrthogonal} verifies
+the change of sign under transport, orthogonality across levels, and
+the one-level collision inequality. The full combination in (3) is a
+written proof on page two. \texttt{MahlerMarginalSeed} directly checks the modulus-128 signed
+test at every seed prefix from 71 through 128, and its failure at 70. The
+billion-round scan is an independent integer computation. \texttt{MahlerMarginalReplay.cpp} reads the same
+Lean coefficient tables and the identity-checked parity tape. Compile
+with \texttt{c++ -std=c++17 -O3 MahlerMarginalReplay.cpp -o replay} and
+run \texttt{./replay 30 seed-30.bits MahlerMarginalTables.lean}.
+
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Can the next block repay a four-credit loss?}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and put $y_n=h_n-1$. Write a one for an even $h_n$ and a zero for an odd $h_n$. The credit $c_n$ starts at zero and changes by $+2$ on a one and $-1$ on a zero. The blank-tape machine halts precisely when some $c_n<0$.
+
+\textbf{A transition between losing blocks.}
+At an entry $y_s=8k$, put $v=\nu_2(57k+1)$. Earlier work proves recovery to the starting credit whenever $v\not\equiv0\pmod3$. In the complementary case write $57k+1=8^r q$ with $q$ odd, and put $b=4+3r$. Then
+\[
+     c_{s+b}=c_s-4, \qquad
+     38y_{s+b}+27=27^{r+1}q.                         \tag{1}
+\]
+The first three rounds read $000$ and leave $y=27k$. There follow $r$ neutral triples $100$. If $u$ is the shifted height at the end of the triples, repeated use of the triple identity gives
+\[
+       8^r(19u+9)=27^r(19\cdot27k+9)
+                   =8^r\cdot9\cdot27^r q .
+\]
+The remaining valuation is zero, so $u$ is even. Its next round reads zero and leaves $y_{s+b}=3u/2$. This gives both parts of (1).
+
+If the endpoint begins another losing block, write $y_{s+b}=8k'$ and $57k'+1=8^{r'}q'$ with $q'$ odd. Substitution in (1) gives
+\[
+       3^{4+3r}q-2^{4+3r'}q'=65.                      \tag{2}
+\]
+Thus the two odd quotients obey the same fixed difference for every choice of the two block lengths.
+
+\textbf{An actual pair on seed 8.}
+The shifted heights at rounds $26735$ and $26742$ are both $120\pmod{128}$. At either entry $k\equiv15\pmod{16}$ and $57k+1\equiv8\pmod{16}$. Consequently $r=r'=1$. The exact credit falls twice in succession.
+\[
+\begin{array}{c|rrr}
+n&26735&26742&26749\\\hline
+c_n&13177&13173&13169
+\end{array}
+\]
+In particular, even a losing block containing a neutral triple can be followed immediately by another such loss on the genuine orbit. The existing seed certificate covers all these rounds. Equation (2) supplies no uniform bound on the odd quotients at later visits, and a first arrival four credit units lower can precede the last visit there. Survival for all prefixes remains open.
+
+\textbf{Verification.}
+The Lean 4.19 module \texttt{ConsecutiveWidthLoss.lean} proves (1), (2), and the displayed seed residues and credits. Its numerical proof uses the kernel and an endpoint certified in \texttt{SeedMillion.lean}.
+\end{document}

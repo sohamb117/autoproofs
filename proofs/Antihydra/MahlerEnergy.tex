@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\hdr}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+\hdr {\LARGE\bfseries A lag-six criterion for seed 8}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$ and let $E_N$ count the even heights
+$h_0,\ldots,h_{N-1}$. The machine survives all rounds if and only if
+$3E_N\ge N$ for every $N$. Define
+\[
+ \xi=\lim_{n\to\infty} h_n(2/3)^n,\qquad
+ f_n=\{\xi(3/2)^n\},\qquad
+ Q_N(h)=\sum_{n<N}(f_n+f_{n+h}-1)^2.
+\]
+For this seed $7.864177262056<\xi<7.864177262057$. The following
+implication is unconditional as a statement about each individual prefix.
+\[
+ \boxed{\quad Q_N(6)\le 0.11N
+   \quad\Longrightarrow\quad E_N> \frac{401}{1200}N-1.058.\quad}
+\]
+In particular $3E_N\ge N$ follows for $N\ge1270$ under this energy bound.
+A proof that the bound holds on the whole outstanding tail would settle the seed.
+\sect{The end correction and the numerical margin}
+Write $R_a=\sum_{j<6}f_{a+j}$ and $B_N=\sum_{n<N}(f_n+f_{n+6}-1)$.
+The seed satisfies $0<f_n<1$, $3f_n-2f_{n+1}=1-(h_n\bmod2)$, and
+$E_N=\sum_{n<N} f_n+2(f_0-f_N)$. Shifting the two finite sums gives
+\[
+ 2E_N-N=B_N+R_0-R_N+4(f_0-f_N).
+\]
+The first six heights are $8,12,18,27,40,60$. The interval for $f_0=\xi-7$
+and the digit recurrence yield $R_0+4f_0>7.884$; at the other end
+$R_N+4f_N\le10$. Cauchy--Schwarz gives $B_N^2\le NQ_N(6)$.
+Since $\sqrt{0.11}<199/600$, this proves the displayed implication.
+
+\sect{An integer test involving thirty consecutive heights}
+Set $s_n=1-2(h_n\bmod2)$ and $r=2/3$. The bounded signal
+$z_n=2f_n-1$ satisfies $z_n=(s_n+2z_{n+1})/3$. Define integers
+\[
+ T_{0,n}=0,\qquad T_{L+1,n}=3^Ls_n+2T_{L,n+1}.
+\]
+Then $z_n-T_{L,n}/3^L=r^L z_{n+L}$. Both $z_n$ and its truncated
+approximation lie in $[-1,1]$. With $D_N(h,L)=\sum_{n<N}(T_{L,n}+T_{L,n+h})^2$
+we obtain
+\[
+ \left|\frac{Q_N(h)}{N}-\frac{D_N(h,L)}{4\,3^{2L}N}\right|
+ \le 2r^L\qquad(N>0).
+\]
+Indeed the two centered pair signals differ by at most $r^L$ and their
+sum in absolute value is at most two. For $h=6$, $L=24$, an upper
+bound of $0.1098$ on the normalized integer statistic implies
+$Q_N(6)/N<0.11$. Lean verifies the upper estimate needed for this implication.
+
+\newpage
+\hdr \sect{Exact correlation coefficients}
+Let $v_j=2^j3^{23-j}$ for $0\le j<24$ and $v_j=0$ otherwise.
+Let $a_j=v_j+v_{j-6}$ for $0\le j<30$, with $v_i=0$ for $i<0$.
+For $C_N(i,j)=\sum_{n<N}s_{n+i}s_{n+j}$, the identity
+\[
+ D_N(6,24)=\sum_{i,j<30}a_i a_j C_N(i,j)
+\]
+gives an alternative way to study the sufficient bound. The diagonal
+$C_N(i,i)=N$ is fixed. Under uniform independent signs the mean
+normalized score is exactly $\sum_j a_j^2/(4\cdot3^{48})$ and lies
+between $0.1087$ and $0.1088$. An integer calculation with the thirty
+weights gives
+\[
+ 5\sum_{i,j<30}a_i a_j\big(1+999\,\mathbf1_{i=j}\big)
+ \le 549\cdot4\cdot3^{48}.
+\]
+Consequently, if $1000C_N(i,j)\le N$ for all distinct $i,j<30$, then
+$D_N(6,24)/(4\cdot3^{48}N)\le0.1098$. The weighted sum criterion
+allows larger individual correlations.
+
+\sect{Why lag six appears}
+For comparison, take independent fair signs at all times.
+The absolutely convergent future expansion is $z_n=\frac13\sum_{j\ge0}r^js_{n+j}$.
+The only surviving terms in its covariance have equal digit indices. Thus
+\[
+ \EE z_nz_{n+h}=\frac{r^h}{9(1-r^2)}=\frac{r^h}{5},
+ \qquad \frac{\EE Q_N(h)}{N}=\frac{1+r^h}{10}.
+\]
+The predicted energy first falls below $1/9$ at $h=6$, where
+its value is $793/7290$. The relevance of $1/9$ comes from the Cauchy
+bound on $2E_N-N$. The signs for seed 8 are deterministic. The covariance
+calculation is a comparison model. The conjecture of Andrieu, Eliahou and
+Vivion predicts normal minimal words in base $3/2$. Here $h_n-1$ is the
+ceiling orbit starting at 7, and its minimal digit $2(h_{n+1}-1)-3(h_n-1)$
+is precisely the even indicator. Normality would imply the predicted
+limiting energy, by applying finite word frequencies and the uniform
+truncation estimate. This asymptotic statement supplies no explicit onset.
+\hfill\href{https://arxiv.org/abs/2510.11723}{arXiv:2510.11723}
+
+
+\newpage
+\hdr \sect{An unconditional bound for both lag signs}
+Fix a positive lag $h$. For all $s\ge 2h+10$, the window $[s,2s)$ contains both
+a position $i$ with $s_i=s_{i+h}$ and one with $s_i\ne s_{i+h}$. This
+allows $h$ to grow with the starting index.
+
+If the parity matches throughout a run of length $r$ starting at $s$,
+the positive integer $u_i=h_{i+h}-h_i$ satisfies $2u_{i+1}=3u_i$
+throughout that run. For opposite parities throughout, use the positive
+integer $u_i=h_{i+h}+h_i-1$; it satisfies the same recurrence.
+In either case the coprimality of $2$ and $3$ implies $2^r\mid u_s$.
+Since $u_s\le 2h_{s+h}$ and $2^{s+h}h_{s+h}\le8\cdot3^{s+h}$,
+a run with $r=s$ would give
+\[
+  2^{2s+h}\le16\cdot3^{s+h}.
+\]
+At $s=2h+10$ the reverse strict inequality follows from
+$2^{20}>16\cdot3^{10}$ and $32>27$. Increasing $s$ multiplies
+the left side by four and the right side by three. This proves the claim.
+
+Write $M_N$ and $A_N$ for the numbers of matches and mismatches at lag $h$
+among starts $i<N$. Each gains at least $k$ between $s$ and any
+$N\ge s\,2^k$. At lag six the first 128 starts have 65 matches and 63
+mismatches. Consequently $130+2k-N\le C_N(0,6)\le N-126-2k$ whenever
+$128\cdot2^k\le N$.
+
+For the corresponding real-place bounds let $u_i=f_i+f_{i+h}-1$.
+Then $3u_i-2u_{i+1}=(s_i+s_{i+h})/2$. At a mismatch $|u_i|\le2/3$.
+At each start $(3u_i-2u_{i+1})^2\le15u_i^2+10u_{i+1}^2$, with left
+side one precisely at a match. Summing and retaining the endpoint terms gives
+\[
+  M_N\le25 Q_N(h)+10(u_N^2-u_0^2),\qquad
+  9 Q_N(h)\le9N-5A_N.
+\]
+For seed 8 this yields the unconditional lag-six envelope
+\[
+   55+k\le25 Q_N(6),\qquad 9Q_N(6)\le9N-315-5k
+       \qquad(128\cdot2^k\le N).
+\]
+The logarithmic improvement in the upper estimate leaves the positive
+linear gap to the sufficient $0.11N$ energy bound open.
+
+\sect{Verification}
+{\raggedright
+\texttt{MahlerEnergy.lean} proves the prefix implication and its sparse form.
+Checking it only at $m_{j+1}=m_j+\lfloor m_j/500\rfloor$ suffices once
+$m_0\ge6350$ and the first $m_0$ prefixes are safe. Monotonicity of $E_N$
+pays for every intervening prefix.\par
+\texttt{MahlerEnergyDigits.lean} proves the integer filter and truncation estimate.
+\texttt{MahlerEnergyModel.lean} checks the correlation identity and exact constants.
+\texttt{MahlerLagCounts.lean} proves the dyadic bounds and lag-six envelope.
+The infinite independent-sign covariance is derived on page 2.\par}
+\end{document}

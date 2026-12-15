@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{H}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Polynomial and periodic safety invariants}\par
+\medskip
+
+Write $\HH(x)=\lfloor 3x/2\rfloor$. Start with height $h_0=8$ and credit $c_0=0$.
+At height $x$, an even round earns two units of credit and an odd round spends one.
+An odd round at zero credit halts. Extend the height and the signed credit arithmetically
+past any first halt, so $h_n=\HH^n(8)$ and $c_n=3E(n)-n$, with $E(n)$ the number
+of even heights among $h_0,\ldots,h_{n-1}$.
+
+A \emph{safety invariant} $I\subseteq\N^2$ contains $(8,0)$ and gives every member
+a successful successor in $I$. Thus it contains the entire orbit and certifies
+$c_n\ge0$ for all $n$.
+
+\paragraph{Theorem.}
+No such invariant is a finite Boolean combination of integer polynomial comparisons
+in $(x,c)$ and predicates periodic in $x$ at each fixed $c$.
+The positive period of each predicate may depend arbitrarily on $c$.
+The conclusion covers, for example, any finite combination of quadratic inequalities,
+parity tests, and congruences modulo a fixed integer. The statement concerns the
+two state variables $x,c$. The existence of a first negative seed credit remains open.
+
+\paragraph{Arithmetic progressions.}
+Fix a credit $c$ and a progression of positive heights $x+pt$, $t\ge0$, $p\ge1$.
+Write $p=2^k m$ with $m$ odd. For any $r,u\ge0$ the first $r$ parities of
+$z$ and $z+2^ru$ agree and
+\[
+  \HH^r(z+2^ru)=\HH^r(z)+3^r u .
+\]
+This follows by induction, since a height increment divisible by two is multiplied
+by $3/2$ in one round. After $k$ rounds the progression therefore has heights
+$\HH^k(x)+3^kmt$. Set $L=c+2k+1$. Since $3^km$ is odd, choose $t$ to make that
+height congruent to $1$ modulo $2^L$. Its next $L$ rounds are all odd. Indeed,
+$\HH(1+2u)=1+3u$, which removes one factor of two from the height minus one
+whenever this height is odd. The available credit after the first $k$ rounds
+is at most $c+2k$. The chosen state must halt within $k+L$ rounds, allowing
+for a halt earlier in the prefix. Consequently no fixed-credit row of $I$ can
+contain an infinite arithmetic progression.
+
+\paragraph{Growth required of a cutoff.}
+Suppose that beyond some $F(c)$, membership in the row of credit $c$ repeats with
+positive period $p(c)$. Any member at height $x>F(c)$ would force the entire
+progression $x+p(c)t$ into the row. Hence every member satisfies $x\le F(c)$.
+After $2n$ successful rounds the credit is at most $4n$ and the height is at least
+$8\cdot 2^n$, since $\HH^2(x)\ge2x$ for $x\ge8$. Thus every such cutoff satisfies
+\[
+  \max_{0\le c\le4n} F(c)\ \ge\ 8\cdot 2^n \qquad(n\ge0).
+\]
+In particular a cutoff of the form $F(c)=K(c+1)^D$ is impossible.
+
+\newpage
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\Large\bfseries Why polynomial tests stabilize}\par\medskip
+
+For an atom $P(x,c)\ge0$, expand $P(x,c)=\sum_{i=0}^d a_i(c)x^i$ with
+$a_i\in\mathbb Z[c]$. There are nonnegative integers $K,D$ such that
+$|a_i(c)|\le K(c+1)^D$ for all $i,c$. For example, take $D$ to be the largest
+degree of the nonzero coefficient polynomials and $K$ the largest sum of their
+absolute coefficients. The zero polynomial can use $K=D=0$.
+
+Fix $c$ and put $A=K(c+1)^D$. For each integer $x>A$, the sign of $P(x,c)$ is
+the sign of the highest nonzero $a_i(c)$, with value zero if every coefficient
+vanishes. In Horner evaluation a nonzero integer accumulator $v$ has $|v|\ge1$.
+The update $xv+a_j(c)$ preserves its sign since $|xv|>A\ge |a_j(c)|$.
+This argument includes credits at which the degree in $x$ drops.
+
+Every polynomial atom therefore stabilizes in height beyond a polynomial cutoff.
+A periodic test has its given period on the entire row. For a conjunction, take
+a common polynomial upper bound on the two cutoffs and the product of the two
+periods at that credit. Negation preserves both. Induction gives a polynomial cutoff
+for the whole formula, contradicting the growth estimate on page 1.
+
+\paragraph{Exact criterion with unrestricted cutoffs.}
+A safety invariant with ultimately periodic rows and no prescribed bound on
+$F$ exists if and only if
+\[
+   c_n\ge0\ \text{ for every }n,
+   \qquad c_n\longrightarrow+\infty.
+\]
+For the forward implication, fix $C$. The finitely many rows $0\le c\le C$
+have heights bounded by $\max_{c\le C}F(c)$. The actual height increases without
+bound, so eventually every reachable credit exceeds $C$.
+Conversely, assume both conditions and take the set of actual orbit states.
+It is an inductive safety invariant. The credit visits each fixed value only
+finitely often, giving each row an empty tail of period one. This construction
+uses the entire orbit and supplies no decision procedure for the two conditions.
+
+\paragraph{Formal verification and related work.}
+\texttt{PolynomialInvariant.lean} proves the formula obstruction, the cutoff growth
+estimate, and the unrestricted criterion in Lean 4.19. The proofs use ordinary
+integer arithmetic and order, independently of the Subspace Theorem used in
+the companion density argument. The source imports the arithmetic block identities
+through \texttt{PrefixCertificate.lean}. The displayed theorems depend only on
+Lean's standard propositional extensionality, choice, and quotient soundness.
+
+B. Ehrlich established the obstruction for semilinear and Presburger-definable
+invariants, including the horizontal progression argument.
+The polynomial sign estimate and the unrestricted row criterion above extend
+the analysis of how the usable height of a row can depend on its credit.\par
+\href{https://github.com/ehrlich-b/palomar/blob/fc6577c01ff1507d9b68e0e0ec1734ec679d5cd7/antihydra/README.md}{B. Ehrlich, \emph{Antihydra has no semilinear inductive safety invariant} (2026).}
+\end{document}

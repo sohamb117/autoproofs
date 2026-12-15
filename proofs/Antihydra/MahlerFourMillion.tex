@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries An exact four-million-round checkpoint}\par
+Let $h_0=8$, $h_{i+1}=\lfloor3h_i/2\rfloor$. Write $E(N)$ for the
+number of even heights among $h_0,\ldots,h_{N-1}$ and $C(N)=3E(N)-N$.
+The machine survives through round $N$ exactly when $C(t)\ge0$ for
+every $t\le N$.
+
+\medskip
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Rounds evaluated & $4{,}194{,}304$\\
+Even heights & $2{,}095{,}972$\\
+Credit at the endpoint & $2{,}093{,}612$\\
+Every prefix has at least one-third even heights through & $6{,}287{,}916$\\
+Every prefix has at least $21/46$ even heights through & $4{,}591{,}176$\\
+\hline
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Prefix proof.}
+The evaluator in \texttt{SeedMillion.lean} checks each block of 8,192
+rounds using the Lean kernel. The new certificate joins 512 such blocks.
+Each block records its terminal height, credit change and minimum credit.
+All 512 blocks satisfy the minimum-credit condition.
+After round $4{,}194{,}304$, monotonicity gives
+$3E(N)\ge3\cdot2{,}095{,}972=6{,}287{,}916$ for every later $N$.
+This proves the stated extension.
+
+For the stronger fraction, $E(t)\ge E(n)$ at every $t\ge n$. Whenever
+$21m\le46E(n)$, every $t\in[n,m]$ therefore has $21t\le46E(t)$.
+The proof reuses the earlier certificate through round $1{,}147{,}196$
+and checks this inequality on successive block endpoints. At the last
+endpoint it permits extension through $\lfloor46\cdot2{,}095{,}972/21\rfloor
+=4{,}591{,}176$. The equality $E(46)=21$ makes the fraction sharp for the entire range.
+
+\textbf{Consequence for the Mahler sum.}
+Let $g=\log_2 3$, $\xi=\lim h_n(2/3)^n$ and
+$f_n=\{\xi(3/2)^n\}$. For any nonnegative integers $N,k$ satisfying
+\[
+       4{,}194{,}311\,g^k\le N+7
+\]
+the previously proved effective estimate at a checkpoint yields
+\[
+        \sum_{n<N}f_n > 2{,}095{,}970.271645475886 + k .
+\]
+This gives a lower bound for every $N$ beyond the checkpoint by choosing
+the largest available $k$. Its additional term grows logarithmically.
+
+\textbf{Verification.}
+\texttt{MahlerFourMillion.lean} verifies the endpoint, its one-third
+extension and the real sum bound. \texttt{MahlerFourMargin.lean} verifies
+the sharp $21/46$ prefix result. The finite certificates use kernel
+evaluation. The 512-block replay took 7 minutes 56 seconds with Lean 4.19
+and a 64 MiB thread stack (\texttt{lean -s 65536}).
+The behavior of the machine on all future rounds remains open.
+\end{document}

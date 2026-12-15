@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries The first failure as extinction of one generation}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$,
+$e_n=\mathbf1_{\{2\mid h_n\}}$, $E_n=\sum_{j<n}e_j$,
+and $c_n=3E_n-n$. The machine halts at the first negative credit.
+Treat an even height as a parent with three children and an odd height
+as a parent with none. In processing order the number of pending nodes
+is $c_n+1$ up to the first failure.
+
+\sect{Sampling at the starts of generations}
+Write $B(n)=3E_n+1$ and define
+\[
+     n_0=0,\qquad n_{k+1}=B(n_k),\qquad d_k=n_{k+1}-n_k .
+\]
+The sequence of endpoints is nondecreasing. The initial population is
+$d_0=1$. Each subsequent population $d_{k+1}$ is three times the
+number of even heights in $[n_k,n_{k+1})$. At the start of a nonempty
+generation, $c_{n_k}=d_k-1$, so even if every remaining parent has no
+children, no credit can become negative strictly before $n_{k+1}$.
+Thus
+\[
+ \boxed{\quad \text{the machine halts}\quad\Longleftrightarrow\quad
+   \exists k:\ d_k>0,\quad 2^{d_k}\mid h_{n_k}-1.\quad}
+\]
+In that case $n_{k+1}$ is the \emph{first} negative round.
+Indeed, the first $v_2(h_{n_k}-1)$ heights at $n_k$ are odd. During
+those steps $h-1$ is multiplied by $3/2$. The displayed divisibility
+means the whole generation is sterile. The width then becomes zero
+and stays zero. If no width vanishes the endpoints are unbounded,
+so their safe prefixes cover all ordinary rounds. Boundedness of
+$(n_k)$ is therefore an equivalent index-free condition for halting.
+
+\sect{An infimum with exactly two possible values}
+Let $r=3/2$, $\xi=\lim_{n\to\infty}r^{-n}h_n$, and $f_n=\{\xi r^n\}$.
+For a block of length $L$ beginning at $s$, set
+\[
+ D(s,L)=r^L f_s-f_{s+L}
+       =(h_{s+L}-1)-r^L(h_s-1).
+\]
+If the block contains $m$ even heights, then
+\[
+       r^m-1\ \le D(s,L)\le\ r^L-r^{L-m}.
+\]
+Each even at offset $j$ contributes $\tfrac12 r^{L-1-j}$.
+Placing all $m$ hits last gives the lower bound, and placing them
+first gives the upper bound. The drift is zero exactly on an all-odd
+block; otherwise it is at least $1/2$.
+Consequently $D(n_0,d_0)=1/2$ and
+\[
+ \inf_{k\ge0}D(n_k,d_k)=
+ \begin{cases}0,&\text{if the machine halts},\\[2pt]1/2,&\text{if it runs forever}.\end{cases}
+\]
+Both alternatives attain the infimum. In the halting case the observations
+are identically zero from the sterile generation onward.
+
+\newpage
+\sect{A necessary excursion after the verified seed checkpoint}
+One can restart the generations at any safe time $T$. Put $s_0=T$,
+$s_{j+1}=B(s_j)$, $L_j=s_{j+1}-s_j$, and write $m_j$ for the number
+of even heights in this generation. The starting size is
+$W=c_T+1$, and $L_{j+1}=3m_j$. If halting occurs, some generation
+has zero population. Immediately before the first population below
+$W$, the genuine generation satisfies
+\[
+    L_j\ge W,\qquad 3m_j<W,\qquad
+    9(L_j-2m_j)^2> W L_j .
+\]
+In particular the bound on the \emph{number} $m_j$ holds irrespective
+of how large $L_j$ has become or how late it begins.
+
+\begin{center}
+\begin{tabular}{r r r l}
+$T$ & Minimum $L_j$ & Maximum $m_j$ & Source of the finite inputs\\ \hline
+$2^{20}$ & $522{,}585$ & $174{,}194$ & Lean kernel\\
+$2^{30}$ & $536{,}880{,}531$ & $178{,}960{,}176$ & deterministic integer replay
+\end{tabular}
+\end{center}
+These bounds apply however late the first negative round occurs.
+In the second row the normalized difference $(L_j-2m_j)/\sqrt{L_j}$
+must exceed $\sqrt{536{,}880{,}531}/3>7{,}723$. No independence or
+randomness hypothesis is used. For the second row Lean verifies the
+implication from solvency through $T$ and $c_T=536{,}880{,}530$. The
+previously checked parity replay supplies both integer inputs.
+
+\sect{Finite observation and open step}
+The replay used for the table has the published SHA-256 digest
+{\small\ttfamily 38f45fa9bed601a31ec0ccbcceee45b5fcecc6e4381c1afc614bfd45d7ed48fd}.
+\texttt{GenerationReplay.py} reads that packed trace and reports
+generation endpoints, widths, leading odd runs, and offspring counts.
+All 46 complete generations in this trace grew. The longest initial odd
+run had length seven. The last complete generation started at round
+$529{,}151{,}203$. Its $264{,}552{,}687$ parents contained
+$132{,}272{,}014$ even heights, giving $396{,}816{,}042$ children.
+
+\texttt{GenerationExtinction.lean} identifies the exact first failure.
+\texttt{GenerationDrift.lean} verifies the block bounds and their
+integer versions after clearing denominators.
+\texttt{GenerationMinimum.lean} proves both possible infimum values.
+\texttt{GenerationExcursion.lean} proves the forced future population
+drop and its two checkpoint specializations. All audited declarations
+use only standard Lean axioms. Existence of a sterile seed-eight generation
+remains open.
+\end{document}

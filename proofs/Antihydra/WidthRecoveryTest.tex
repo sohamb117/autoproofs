@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath}
+\setlength\parindent{0pt}\setlength\parskip{7pt}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Width recovery after round 1,048,576}\par
+The seed-8 queue visited the interval of eligible widths $[500000,522585]$ exactly 24 times between rounds $1048576$ and $1572864$, including both endpoints. Every visit recovered. The longest wait was 20 rounds, from round $1048600$ to $1048620$.
+
+Write $T=1048576$, and let $Q_n=1+3E(n)-n$, where $E(n)$ counts the even heights among $h_0,\ldots,h_{n-1}$ for $h_0=8$ and $h_{n+1}=\lfloor3h_n/2\rfloor$. A visit at offset $i$ recovers at the least positive delay $d$ for which $Q_{T+i+d}\ge Q_{T+i}$. The delays below correspond in order to the offsets in the same row.
+
+\begin{center}
+\renewcommand\arraystretch{1.19}
+\begin{tabular}{r|l|l}
+Eligible width visited & Offsets from $T$ & First recovery delays\\\hline
+522579 & 30, 39 & 1, 1\\
+522580 & 29, 38, 41 & 2, 2, 1\\
+522581 & 28, 31, 34, 37, 40 & 3, 1, 1, 3, 2\\
+522582 & 27, 33, 36, 42 & 5, 2, 6, 1\\
+522583 & 23, 26, 32, 35 & 1, 6, 3, 8\\
+522584 & 22, 25, 43 & 2, 18, 1\\
+522585 & 0, 21, 24 & 1, 3, 20
+\end{tabular}
+\end{center}
+
+\textbf{Why the table is complete.}
+The certified height at $T$ is congruent to $411980192632$ modulo $2^{44}$. Those 44 low bits determine all 44 parity choices and hence all queue widths from offset zero through offset 44. The Lean kernel checks eligibility at each offset below 44, then checks each reported return and every shorter positive delay.
+
+The queue width at offset 44 was $522586$. To cover the remaining interval, the kernel checks the lowest credit in each of eleven blocks of 32768 rounds beginning there. A sufficient credit reserve at offset 360492 covers the last 163796 rounds because one round can spend at most one credit. Thus $522586$ is the exact minimum width on $44\le i\le524288$.
+
+\textbf{Scope.}
+The kernel theorem \texttt{WidthRecoveryTest.all\_visits} characterizes all three table fields over the tested interval. The proof uses the existing \texttt{SeedMillion} checkpoint and standard Lean axioms. Nonhalting would follow from a suitable recovery guarantee at every later visit to one eligible width. The interval proved here has a finite endpoint.
+\end{document}

@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{v_2}
+\newcommand{\hdr}[1]{{\small\scshape Three-by-three matrix multiplication}\par
+  \vspace{2pt}{\LARGE\bfseries #1}\par\medskip}
+\begin{document}
+\hdr{A seven-term obstruction over the rationals}
+Write $T=\sum_{i=1}^r A_i\otimes B_i\otimes C_i$ for an exact rational
+matrix-multiplication formula with nonzero terms. The three spaces $X,Y,Z$
+have dimension three. The arrows are $A_i:Y\to X$, $B_i:Z\to Y$,
+$C_i:X\to Z$. A change of bases at the three vertices preserves $T$, as
+does scaling the arrows of term $i$ by $s_i,t_i,(s_it_i)^{-1}$.
+
+\textbf{Theorem.} If $r\le22$, some subset of at most seven terms admits
+no simultaneous integral model over any finite extension
+of $\Q_2$. In particular, those same labels support a product of at most
+13 distinct characteristic coefficients, with positive integer exponents,
+whose reduced rational denominator is even. Its value is invariant under
+all the basis changes and scalings above. Each coefficient comes from a
+word of length at most nine in the mixed triples $A_iB_jC_k$.
+
+\textbf{Integral models.} A simultaneous model consists of one lattice
+at each vertex and one pair of scalars per term such that each scaled
+arrow maps the source lattice into the target lattice. The lattices and
+scalars are over the specified extension. A finite totally ramified
+extension has residue field $\F_2$. Reducing a model of the entire
+formula would give at most 22 terms over $\F_2$, contradicting Tomar's
+binary rank theorem [1]. The issue is how many terms must already be
+incompatible.
+
+\textbf{One convex constraint per term.} Use the product of the three
+reduced Bruhat--Tits buildings of $\mathrm{PGL}_3(\Q_2)$. A point at
+each vertex is an additive norm modulo constants [2]. In a splitting
+basis with weights $w$, put
+\[
+ u(M_{ab})=\val(M_{ab})+w(\text{target }a)-w(\text{source }b)
+\]
+for every nonzero entry of an arrow. Its minimum is the largest $c$
+such that the target norm of $Mv$ is at least the source norm of $v$
+plus $c$ for all $v$. This follows by testing the basis vectors and
+applying the ultrametric inequality. Three such minima $a,b,c$ admit
+shifts $x,y,-x-y$ making them nonnegative precisely when $a+b+c\ge0$.
+Indeed take $x=-a$, $y=-b$. The shifts also absorb changes of norm
+representatives.
+
+Thus the feasible norm triples for term $i$ satisfy
+$u(A_{ab})+u(B_{cd})+u(C_{ef})\ge0$ for every triple of its nonzero
+entries. These inequalities are affine on each product apartment. Every
+two points share an apartment, in which the geodesic is their straight
+segment [2]. The feasible set is therefore geodesically convex.
+
+\newpage
+\hdr{Localizing the obstruction}
+\textbf{Passing between models and norm triples.} An integral model over
+an extension gives lattice norms there. Restrict them to the rational
+vertex spaces. Valuations are normalized by $\val(2)=1$. Each unscaled
+arrow satisfies the corresponding norm inequality on every rational
+input with the same real shift it had over the extension. The restricted
+norms split over the local field $\Q_2$ [2].
+
+Conversely, suppose a finite set of terms has a common feasible point.
+Fix a rational splitting basis at each of its three vertices. All arrow
+entries now belong to $\Q_2$, with integer valuations. The constraints
+on weights and term shifts are a finite system of nonstrict rational
+linear inequalities. Its nonempty real solution set contains a rational
+point. Choose a common denominator $e$ for the weights and shifts, and
+adjoin $\pi$ with $\pi^e=2$. This is a totally ramified extension.
+A basis coordinate of weight $w_a$ is realized by the lattice vector
+$\pi^{-ew_a}v_a$, where $v_a$ is the original basis vector at that
+coordinate. Term shifts $x_i,y_i$ are realized by $\pi^{ex_i},\pi^{ey_i}$.
+The inequalities say exactly that the scaled entries in the new bases
+are integral.
+
+\textbf{Why seven.} The three reduced buildings are two-dimensional.
+Their product is a six-dimensional CAT(0) space. Its dimension can also
+be read off from the locally finite polysimplicial structure. If every
+seven or fewer term constraints intersected, Ivanov's finite Helly theorem
+[3] would give an intersection of the entire family. The preceding
+construction would then give an integral model and the forbidden binary
+formula. Select an empty subfamily with $s\le7$ terms. Restriction of
+norms shows the same subfamily fails over every finite extension, including
+extensions with larger residue fields.
+
+\textbf{Detecting failure with scalar invariants.} On these $s$ labels
+consider all words $W$ of lengths $1$ through $9$ in the mixed triples.
+For each nonzero coefficient $c_d(W)=[t^{3-d}]\det(tI-W)$, $1\le d\le3$,
+let $n_A,n_B,n_C\in\mathbb Z^s$ count the three kinds of labels in $W$.
+Write
+\[
+ \gamma=\val(c_d(W)),\qquad h=d(n_A-n_C,n_B-n_C).
+\]
+For a vector $z$ of valuations of term scalings, the resulting
+coefficient has valuation $\gamma+h\cdot z$. We show that feasibility
+of all inequalities $\gamma+h\cdot z\ge0$ would yield an integral model
+even if these $s$ labels fail to span their arrow spaces.
+
+\newpage
+\hdr{Extracting the invariant}
+Take a rational solution and realize the shifts over
+$K=\Q_2(2^{1/e})$ as before. Augment each scaled arrow list by
+$\pi^q$ times the nine matrix units in fixed bases. There are finitely
+many short word coefficients. Each new one involving a padded arrow
+acquires a strictly positive power of $\pi^q$ by homogeneity, so one
+sufficiently large $q$ makes every short coefficient integral.
+
+Let $S$ be all mixed triples of the augmented lists. Breuillard's
+nonarchimedean joint spectral radius theorem [4, Thm.~7], applied over
+$\mathbb C_2$, bounds the joint spectral radius by one from the short
+word data (the required length in dimension three is at most nine).
+Powers of any fixed word then show that its spectral radius is at most
+one. Every word consequently has trace in $\mathcal O_K$.
+
+The matrix units in the augmented lists imply that $S$ spans $M_3(K)$.
+Choose a basis $D_1,\dots,D_9$ from $S$. The trace pairing is
+nondegenerate, so the nine trace values $\operatorname{tr}(WD_j)\in
+\mathcal O_K$ bound all entries of every word $W$ in a fixed fractional
+ideal. The module $L_X=\sum_W W\mathcal O_K^3$, including the empty word,
+is therefore a lattice stable under all mixed triples. Set
+$L_Z=\sum_k C_kL_X$ and $L_Y=\sum_j B_jL_Z$. These are full lattices by
+the spanning property. All arrows respect the lattices by construction.
+Discard the added arrows to obtain the impossible model of the $s$ terms.
+
+Farkas' lemma now gives nonnegative multipliers with zero weighted
+sum of $h$ and negative weighted sum of $\gamma$. Normalize their sum
+to one and minimize the weighted cost at a vertex of this polytope.
+Each of the two blocks of $h$ sums to zero. The augmented columns
+$(1,h)$ on the support of a vertex are independent, hence there are
+at most $2s-1\le13$. Clear denominators of this rational vertex to
+obtain positive integer exponents. The product of the supported
+coefficients has negative valuation. Vertex changes conjugate each
+word, and the zero weighted sum of $h$ cancels every term scaling.
+
+\textbf{Verification and remaining question.} Lean checks the
+per-apartment rescaling criterion and convexity, characteristic-polynomial
+invariance under vertex changes, submodule propagation, and soundness of
+a balanced certificate. The building, Helly, spectral-radius, and witness
+existence arguments above are written proofs using the cited results.
+An unrestricted rank lower bound of 23 still requires excluding
+22-term formulas that carry this obstruction.
+
+{\small
+[1] T.~S.~Tomar, \href{https://arxiv.org/abs/2610.11823v3}{\emph{The rank of $3\times3$ matrix multiplication over $\mathbb F_2$ is 23}}, Thm.~1.1.\par
+[2] J.-K.~Yu, \href{https://gkorpal.github.io/files/Yu2009.pdf}{\emph{Bruhat--Tits Theory and Buildings}}, section 2.1.3.\par
+[3] S.~Ivanov, \href{https://doi.org/10.3934/era.2014.21.109}{\emph{On Helly's theorem in geodesic spaces}} (2014).\par
+[4] E.~Breuillard, \href{https://arxiv.org/abs/2103.09089}{\emph{On the joint spectral radius}}, Thm.~7.\par}
+\end{document}

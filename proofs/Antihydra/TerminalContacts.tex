@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\newcommand{\vt}{v_2}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries The last descent before a seed-8 failure}\par
+\medskip
+Let $h_0=8$, $h_{n+1}=\lfloor 3h_n/2\rfloor$, and $y_n=h_n-1$.
+The bit $b_n=y_n\bmod2$ records an even height, and
+$E(N)=\sum_{n<N} b_n$. The machine runs forever precisely when
+$3E(N)\ge N$ at every prefix. We prove an equivalent test at selected
+three-round block boundaries. Whether the seed satisfies it remains open.
+
+\sect{Which block can cause the first failure?}
+Put $S_t=E(3t)-t$. If $N$ is the first failing prefix, then
+$N=3J+1$, $S_J=0$, and $b_{3J}=0$. Indeed, the ordinary credit
+$3E(n)-n$ falls only in unit steps, so it crosses from zero to minus one.
+In a block of three rounds, $S_t$ changes by its number of ones minus one.
+
+The seed begins with $111$, so $S_1=2$. Trace back from $S_J=0$ to the
+last preceding block with positive surplus. Such a block must start at
+$S_t=1$, read $000$ and end at $S_{t+1}=0$. Each succeeding block
+strictly before $J$ starts and ends at zero and therefore contains one
+one. That one must occur first, as an initial zero would fail immediately.
+The terminal segment thus reads
+\[
+                000\, (100)^r\,0 .
+\]
+Write $y_{3t}=8k$ for the height at the entrance to $000$. Three zero
+bits occur exactly at multiples of eight, and the exit height is $27k$.
+
+\sect{An exact valuation and timestamp}
+For the shifted step $Z(u)=(3u+(u\bmod2))/2$, the triple $100$
+occurs exactly when $u\equiv5\pmod8$. On that triple,
+\[
+                8(19 Z^3(u)+9)=27(19u+9).
+\]
+Thus each copy of $100$ reduces $\vt(19u+9)$ by three. The triple exists
+whenever this valuation is at least three. When the remaining valuation
+is zero, the next bit is zero and the prefix fails. When it is one or
+two, the next bit is one and that triple contains at least two ones,
+which restores positive surplus.
+At the start of the run $19(27k)+9=9(57k+1)$. In particular
+\[
+\boxed{\quad
+ \exists N\colon 3E(N)<N
+ \quad\Longleftrightarrow\quad
+ \exists t,k\colon E(3t)=t+1,\quad y_{3t}=8k,\quad \vt(57k+1)\equiv0\pmod3 .
+ \quad}
+\]
+A descending block satisfying the right-hand side forces a failure at
+$N=3t+4+\vt(57k+1)$. An earlier failure is possible for an arbitrarily
+chosen descent. At the last descent preceding a first failure this
+formula gives the first failing time itself.
+
+\newpage
+\sect{How late the last descent must occur}
+The growth bound for the shifted orbit gives
+$2^{3t}(8k+1)\le 8\cdot3^{3t}$. With
+$v=\vt(57k+1)$, we have $2^v\le57k+1$ and $8(57k+1)<57(8k+1)$.
+Consequently, at a first failure and its last descent,
+\[
+                 2^N<912\cdot3^{3t}.
+\]
+In ordinary rounds the descent begins after
+$(N-\log_2 912)\log_3 2$, where $\log_3 2\approx0.63093$.
+For example, at round 36 the seed has $y_{36}=17{,}176{,}656=8k$ and
+$\vt(57k+1)=0$. Its block surplus is eight, so this valuation produces
+no failure there. The surplus condition in the test matters.
+
+\sect{Reading the decision in octal}
+Read the octal digits of $k$ from least to most significant, appending
+leading zeros as necessary. Compare them with the repeating sequence
+$7,6,7,0,1,0$. At the first difference, the descent forces failure
+precisely when the two digits differ in parity. This gives a six-state
+test whose termination follows from $57k+1>0$.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Phase & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Expected digit & 7 & 6 & 7 & 0 & 1 & 0\\
+Carry & 1 & 50 & 49 & 56 & 7 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $e$ is the expected digit in the current phase and $c,c'$ the
+current and next carries, then $57e+c=8c'$. For $k=8q+e$ this removes
+an exact factor eight from $57k+c$ and advances the phase. An unmatched
+digit gives valuation zero for opposite parity and valuation one or two
+for equal parity. The period also follows from $57\cdot4599=8^6-1$.
+
+Every prescribed congruence class of $k$ modulo $3^m$ contains
+arbitrarily large instances of every valuation $v$. More precisely, in
+any $2^{v+1}$ consecutive positions of that progression, exactly one has
+$\vt(57k+1)=v$. The decision has no eventual integer period $P>0$:
+for arbitrarily large $k$ in any given triadic class, the decisions at
+$k$ and $k+P$ differ. These are statements about numerical quotients.
+Excluding the adverse ones at the actual seed's descending blocks is
+the remaining dynamical question.
+
+{\small\raggedright
+Lean 4.19 sources: \texttt{AcceleratedTerminalContacts},
+\texttt{AcceleratedTerminalPlateau}, and \texttt{AcceleratedTerminalOctal}.
+The proofs use the standard Lean and mathlib axioms.\par}
+\end{document}

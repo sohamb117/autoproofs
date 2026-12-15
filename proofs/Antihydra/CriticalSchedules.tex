@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries How far a failing prefix must leave a critical schedule}\par
+\medskip
+For $h_0=8$, $h_{i+1}=\lfloor 3h_i/2\rfloor$, let $y_i=h_i-1$,
+$b_i=y_i\bmod2$ and $E(n)=\sum_{i<n}b_i$. A one marks an even height.
+A first failure is the least $N$ with $3E(N)<N$. The following
+restrictions on such a prefix use the fixed initial height and elementary
+integer arithmetic. Whether the seed ever fails remains open.
+
+\sect{One chosen position per triple}
+In each triple of rounds choose any of the three positions, with hindsight
+if desired. Through $t$ triples let $O$ count actual ones outside the chosen
+positions. Let $S$ count changes in the choice between each of the $t$
+blocks and its successor. The choice just after the last block can always
+be set equal to the last one. Write $D_t=E(3t)-t$ for block surplus.
+At every descent in the criterion of \emph{The last descent before a seed-8
+failure}, $D_t=1$ and $8\mid y_{3t}$. The orbit then satisfies
+\[
+                 \boxed{\quad(t+6)5^{2O+S}\le6\cdot8^{2O+S}.\quad}
+\]
+For a fixed choice, the number of actual ones outside it must be at least
+$\tfrac12\log_{8/5}((t+6)/6)$. The stronger dependence on $D_t$ is
+useful because the bound also holds whenever $D_t=1$, even without
+testing the height. At a first failure $N=3t+1$, the same inequality
+holds with exponent $2O+S+1$. The corresponding bound between blocks
+$s$ and $t$ of equal surplus has right-hand factor $s+6$ and uses the
+values of $O$ and $S$ just on that interval.
+
+Here is the integer mechanism. On a triple of type $100,010,001$ the
+affine numerator $8y_{3t+3}-27y_{3t}$ equals $a=9,6,4$, respectively.
+Each matching triple that keeps its phase therefore gives
+$8(19y_{3t+3}+a)=27(19y_{3t}+a)$. A run of $r$ such triples from block
+$s$ forces $8^r\mid 19y_{3s}+a$. Since
+$2^{3s}(y_{3s}+1)\le8\cdot3^{3s}$,
+\[
+                8^{s+r}<152\cdot27^s,\qquad 5(s+r)\le8s+12.
+\]
+After charging one failed match or phase change, the next run starts
+with $5(s+r+1+6)\le8(s+6)$. A cut can arise from a missed chosen
+position, a one outside it, or a phase change. When $D_t=1$ there is
+one fewer miss than outside one. Iteration through all runs, including
+the final one, gives the boxed inequality.
+
+\sect{Longer periods with the same constants}
+Fix any template of $3d$ rounds with exactly $d$ ones, $d\ge1$. At a
+first failure $N=3dT+1$, let $O$ count actual ones outside the repeated
+template in the $T$ complete copies. The template and its period may
+be chosen separately for each candidate endpoint. Then
+\[
+                (T+6)5^{2O+1}\le6\cdot8^{2O+1}.
+\]
+Thus even a pattern switching phase at every triple must accumulate
+exceptions if it repeats a short cycle for sufficiently many copies.
+An equal-surplus interval of $n$ copies starting at copy $s$ satisfies
+the same inequality with $T+6$ replaced by $s+n+6$ and $6$ by $s+6$.
+For a template with one one per triple, an unfinished last copy is also
+allowed. Use the number of complete copies for $T$ and count $O$
+through the entire prefix, including that last partial copy. At an arbitrary
+endpoint with nonnegative surplus $D$, the exponent is $2O+1-D$; hence
+it is $2O$ at the descending contacts of the seed.
+
+\newpage
+\sect{Why the period does not enter the constants}
+For a word $w$ of length $m\ge3$, set $A=2^m$, $B=3^m$ and
+$P=\sum_{i<m}2^i3^{m-1-i}w_i$. One matching copy sends $y$ to
+$y'$ with $Ay'=By+P$. Thus $A((B-A)y'+P)=B((B-A)y+P)$.
+For $r$ consecutive matches beginning at copy $s$, coprimality gives
+$A^r\mid (B-A)y_{ms}+P$. The signal is positive and less than
+$B(y_{ms}+1)$. The seed's growth band yields
+$A^{s+r}<8 B^{s+1}$. Take fifth powers and use $3^5<2^8$ and $m\ge3$
+to obtain $5(s+r)\le8s+12$. The argument from page one now applies
+to whole copies. Between equal-surplus endpoints the template and
+the actual word have the same total number of ones. The number of
+nonmatching copies is at most $2O$.
+
+\sect{A fixed past can precede an almost maximal terminal run}
+The last descent criterion tests whether $v_2(57k+1)$ is a multiple of
+three at $y_{3t}=8k$ with $D_t=1$. A multiple $3r$ gives exactly $r$
+neutral $100$ triples after the descending $000$, followed by a zero.
+A finite segment of the actual past, taken on its own, cannot even force
+the terminal valuation to stay far below the size of its argument.
+
+More precisely, prescribe any starting shifted height $u$ and $L$
+successive parity bits from its true orbit. There exists a fixed odd
+$c$ with $0<c<114\cdot3^L$ such that for every $R$ one can find
+another starting height $x$ and integers $k,r$ with
+\[
+\begin{split}
+ r&\ge R,\qquad (Z^i x)\bmod2=(Z^i u)\bmod2
+           \quad(0\le i<L),\\
+ Z^L x&=8k,\qquad 57k+1=8^r c,\qquad v_2(57k+1)=3r,
+\end{split}
+\]
+where $Z(u)=(3u+(u\bmod2))/2$. Thus the difference
+$\log_2(57k+1)-v_2(57k+1)=\log_2 c$ stays constant while $r$ grows.
+
+To construct the lifts, take $z<16\cdot3^L$ congruent to zero modulo
+16 and to $Z^L u$ modulo $3^L$. Set $a=z/8$ and $c=57a+1$.
+For every $r$ divisible by $6\cdot3^L$, write
+$8^r=1+57\cdot3^L H$. This divisibility follows by cubing inductively
+from $8^6=1+57\cdot4599$. Set $k=a+3^L Hc$. For large $r$,
+$8k=Z^L u+3^L q$ with $q\ge0$. Then $x=u+2^L q$ has the desired
+initial trace. Starting those two traces with the same credit also
+preserves the change in credit over the copied segment. A fixed
+starting height, including the seed $7$, supplies additional
+information. Excluding irregular low-surplus histories with that
+specific starting height remains open.
+
+{\small\raggedright
+Lean 4.19 sources:
+\texttt{AcceleratedCriticalSchedule}, \texttt{AcceleratedCriticalPeriods},
+and \texttt{AcceleratedCriticalLifts}. The stated bounds and the
+construction use only standard axioms.\par}
+\end{document}

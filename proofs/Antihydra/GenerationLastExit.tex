@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}\raggedright
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Defending a single queue width against extinction}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, and let $E(n)$ count the even heights before $n$. The pending queue has $Q(n)=3E(n)-n+1$ entries. Processing one entry either adds two net entries or removes one. A generation started at $s$ contains $Q(s)$ entries and produces three descendants per even height in that interval. The machine halts when the queue first reaches zero.
+
+\sect{Every width must have a last exit}
+Suppose the queue contains $W>0$ entries at a safe time $T$ and first reaches zero at $N>T$. For each scheduled width $1\le w\le W$, let $s_w$ be the last time through $N$ at which $Q(s_w)\ge w$. Then $T\le s_w$, $Q(s_w)=w$, and $s_w+w\le N$. A unit downward step is the largest possible loss. For every $1\le d\le N-s_w$,
+\[
+                    3\bigl(E(s_w+d)-E(s_w)\bigr)<d.
+                    \tag{1}
+\]
+For $1\le v<w$, one also has $s_w+w-v\le s_v$. Indeed, $w-v$ steps can leave the queue no lower than $v$, and $s_v$ is the last visit to that level or above.
+
+The genuine generation restarted at $s_w$ has precisely $w$ entries and at most $3\lfloor(w-1)/3\rfloor$ descendants. Such a restart uses the same seed trajectory and the same generation map $s\mapsto3E(s)+1$. Restart times for arbitrary widths need not belong to the generation schedule started at zero.
+
+\sect{Four allowed residue classes at a last exit}
+For $w\ge3$, (1) forbids any even height in the first three rounds. This requires $8\mid h_{s_w}-1$. For $w\ge6$, (1) also allows at most one hit in the first six. The actual floor map then requires
+\[
+                         h_{s_w}\pmod{64}\ \in\ \{1,17,33,57\}.
+                         \tag{2}
+\]
+All four residues realize six strictly losing prefixes. Lean checks the finite classification and the reduction from an arbitrary integer height to its residue.
+
+Consequently one may choose any particular $w\in[6,W]$. If all later visits to $Q(s)=w$ avoid the four classes in (2), seed eight runs forever. The condition allows arbitrary behavior at other widths. An arithmetic estimate on these visits is still needed. In particular, solvent paths may enter the four classes and recover later, so a residue test at an arbitrary time does not detect a halt.
+
+\newpage
+\sect{A single phase threshold for every width at least five}
+Write $r=2/3$, $e_i=\mathbf1_{\{2\mid h_i\}}$, and use the genuine phase $0\le f_i<1$ satisfying $f_i=e_i/3+rf_{i+1}$. Set $s=s_w$, $L=N-s$, and $m=E(N)-E(s)$. The terminal loss of $w$ entries gives $L=3m+w$ exactly. By (1), the $j$-th hit can occur no earlier than offset $3j$, counting hits from one and offsets from zero. Thus
+\[
+ f_s-r^L f_N
+   \ \le\ \tfrac13\sum_{j=1}^{m}r^{3j}
+   \ =\ \tfrac8{57}\bigl(1-r^{3m}\bigr).
+\]
+For $w\ge5$, $r^w\le32/243<8/57$. The remaining term $r^{3m+w} f_N$ is strictly smaller than the subtracted geometric tail. Every one of the designated last exits therefore satisfies the same strict inequality
+\[
+                              f_{s_w}<\frac8{57}.
+\]
+A genuine recovery shows why this phase test must be conditioned on width and applied only as a sufficient barrier. At round 35 the queue has width 26 and $h_{35}\equiv33\pmod{64}$. The next five heights are odd, forcing $f_{35}<(2/3)^5<8/57$. The width has returned to 26 by round 50.
+
+A lower bound of $8/57$ at every later visit to \emph{one} chosen width $w\ge5$ is sufficient to exclude a halt. The threshold is independent of the unknown failure time, and the proof uses no distributional assumption.
+
+\sect{Unconditional consequences on the genuine seed}
+The existing kernel certificate at $T=2^{20}$ gives $W=522{,}585$. A future halt would require $522{,}581$ distinct, ordered visits below the phase threshold, one at each width from $5$ through $522{,}585$. Every width from $6$ onward must also meet (2).
+
+Taking widths $w_j=1024j$ for $1\le j\le510$ makes the 510 intervals $[s_{w_j},s_{w_j}+1024)$ pairwise disjoint. Each has at most 341 even heights and every nonempty prefix in each interval has strictly negative credit change. Their locations may be far apart. This consequence uses the previously certified bank and applies however late a halt occurs.
+
+\sect{Verification and remaining inference}
+\texttt{GenerationLastExit.lean} verifies the exact widths, their ordering, their decreasing offspring counts, the modulo-64 test, both sufficient conditions, and the seed-specific simultaneous and disjoint-window statements. \texttt{GenerationLastExitPhase.lean} proves the discounted bound with its finite geometric tail. All audited theorems use only the standard Lean axioms.
+
+The missing arithmetic statement can be tested on one specified queue width. We cannot yet prove that the seed avoids (2) on every future visit to any such width, or that its true phase there stays above $8/57$. Either proof would rule out every sterile generation.
+\end{document}

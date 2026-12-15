@@ -1,0 +1,75 @@
+import Mathlib.Data.Int.Basic
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace IncidenceCertificate
+-- INSERT DATA
+
+def entry (a : Nat → Int) (t i j : Nat) := a (t*9+i*3+j)
+def eta (k : Nat) : Int := #[1,5,19][k]!
+def dot3 (t i : Nat) : Int := (List.range 3).foldl (fun x j => x+entry sb t i j * eta j) 0
+def ip (k : Nat) := #[0,0,1][k%3]!
+def jp (k : Nat) := #[1,2,2][k%3]!
+def syma (k : Nat) := #[0,0,0,1,1,2][k%6]!
+def symb (k : Nat) := #[0,1,2,1,2,2][k%6]!
+
+def dentry (row col : Nat) : Int :=
+  let t := row/3
+  let eval := fun i => if i=syma col then entry sa t (col/6) (symb col)
+    else if i=symb col then entry sa t (col/6) (syma col) else 0
+  dot3 t (jp row) * eval (ip row) - dot3 t (ip row) * eval (jp row)
+
+def zentry (row col : Nat) : Int :=
+  if row < 69 then
+    let t := row/3
+    let val := entry sc t (col%9/3) (col%3)
+    (if ip row=col/9 then dot3 t (jp row)*val else 0) -
+      (if jp row=col/9 then dot3 t (ip row)*val else 0)
+  else
+    if (row-69)/3=col/9 ∧ (row-69)%3=col%3 then 2 * eta (col%9/3) else 0
+
+def coefficient (k : Nat) : Int :=
+  (List.range 23).foldl (fun h t => h+sa (t*9+k/81)*sb (t*9+k/9%9)*sc (t*9+k%9)) 0
+def wanted (k : Nat) : Int :=
+  if k/81%3 = k/27%3 ∧ k/9%3 = k/3%3 ∧ k%3 = k/243 then 4 else 0
+
+def productEntry (n : Nat) (a b : Nat → Int) (i j : Nat) : Int :=
+  (List.range n).foldl (fun s k => s+a (i*n+k)*b (k*n+j)) 0
+
+def allAt (n : Nat) (p : Nat → Bool) := (List.range n).all p
+
+def pack (n : Nat) (b : Int) (f : Nat → Int) :=
+  (List.range n).foldr (fun i acc => f i + b*acc) 0
+def coeffBase : Int := 65537
+def sourceSum : Int := (List.range 23).foldl (fun acc t => acc+
+    pack 9 (coeffBase^81) (fun j => sa (t*9+j)) *
+    pack 9 (coeffBase^9) (fun j => sb (t*9+j)) *
+    pack 9 coeffBase (fun j => sc (t*9+j))) 0
+def targetSum : Int := (List.range 27).foldl (fun acc k => acc +
+    4*coeffBase^(81*(3*(k/9)+k/3%3)+9*(3*(k/3%3)+k%3)+3*(k%3)+k/9)) 0
+def maxOK (n : Nat) (x : Nat → Int) (b : Int) :=
+  allAt n (fun i => decide (-(b: Int) ≤ x i ∧ x i ≤ b))
+def inverses (n : Nat) (a h : Nat → Int) (packedH : Nat → Int) (b scale : Int) :=
+  allAt n (fun i => packedH i == pack n b (fun j => h (i*n+j))) &&
+  allAt n (fun i => (List.range n).foldl (fun s k => s+a (i*n+k)*packedH k) 0 ==
+    scale * b^i)
+theorem all_coefficients_packed : sourceSum = targetSum := by decide
+theorem source_bounds : maxOK 207 sa 8 && maxOK 207 sb 8 && maxOK 207 sc 8 = true := by decide
+theorem D_selected : allAt (18*18) (fun k => mD k == dentry dr[k/18]! (k%18)) = true := by decide
+theorem Z_selected : allAt (27*27) (fun k => mZ k == zentry zr[k/27]! (k%27)) = true := by decide
+theorem D_inverse_packed : inverses 18 mD hD packedHD radixD scaleD = true := by decide
+theorem Z_inverse_packed : inverses 27 mZ hZ packedHZ radixZ scaleZ = true := by decide
+theorem inverse_bounds : maxOK 324 mD maxMD && maxOK 324 hD maxHD &&
+    maxOK 729 mZ maxMZ && maxOK 729 hZ maxHZ = true := by decide
+theorem radices : 23*8^3+4 < coeffBase ∧ 18*maxMD*maxHD+scaleD < radixD ∧
+    27*maxMZ*maxHZ+scaleZ < radixZ ∧ 0 < scaleD ∧ 0 < scaleZ := by decide
+
+#print axioms all_coefficients_packed
+#print axioms source_bounds
+#print axioms D_selected
+#print axioms Z_selected
+#print axioms D_inverse_packed
+#print axioms Z_inverse_packed
+#print axioms inverse_bounds
+#print axioms radices
+end IncidenceCertificate

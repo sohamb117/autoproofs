@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\head}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\G}{G_{13/10}}
+\begin{document}
+\head{\LARGE\bfseries An upper bound for the seed-8 harmonic}\par
+Set $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$, $e_n=\mathbf1_{2\mid h_n}$,
+$E_N=\sum_{n<N}e_n$ and $S_N=\#\{0\le n<N:e_n\ne e_{n+1}\}$.
+Write $\xi=\lim_n(2/3)^nh_n$, $f_n=\{\xi(3/2)^n\}$ and
+$x_n=\{\xi(3/2)^n/2\}$. The projected first harmonic is
+\[
+ \G(N)=\sum_{n<N}\bigl(\cos(2\pi x_n)+(13/10)\sin(2\pi x_n)\bigr).
+\]
+Lean verifies the following unconditional upper bounds:
+\begin{align}
+ \G(N)&<N+3.688-0.21 S_N,                                           \tag{1}\\
+ \G(N)&<\G(T)+N-T+11.49-0.21k
+       &&(T\ge12,\ T2^k\le N).                                      \tag{2}
+\end{align}
+For example, $S_{128}=64$, and $128\cdot 2^k\le N$ gives
+$\G(N)<N+3.688-0.21(64+k)$. The existing first-harmonic criterion gives
+$3E_N\ge N$ whenever $\G(N)\le0.539N-2.252$. The optimal coefficient for
+the corresponding universal symbolic lower estimate,
+$(1+\sqrt5)/6$, and its attainment are kernel-verified in
+\texttt{MahlerOptimal} and \texttt{MahlerOptimalLag}.
+
+\sect{The upper estimate and its converse}
+Put $u_n=|f_n-e_n|$ and use the bounded quadratic functions
+\[
+ C_0(u)=-0.1144u+4.8776u^2,\qquad
+ C_1(u)=3.3137-5.6602u+1.731u^2.
+\]
+For $C_n=C_{e_n}(u_n)$ define the loss
+$D_N=N+(13\pi/5)(f_N-f_0)-\G(N)$. Then
+\[
+     0.21S_N+C_N-C_0^{\rm init}\ \le D_N\le(23\pi/5)(S_N+1),
+     \qquad C_0^{\rm init}=C_{e_0}(u_0).                            \tag{3}
+\]
+Indeed, write $v=|f_{n+1}-e_n|$, $\theta=2\pi v/3$. The loss on a single
+step is $1-\cos\theta+(-1)^{e_n}(13/10)(\theta-\sin\theta)$.
+Here $u_n=2v/3$, while $u_{n+1}=v$ if $e_{n+1}=e_n$ and $1-v$ otherwise.
+The recurrence gives $0\le v\le2/3$ on the equal branches and
+$1/3\le v\le1$ on the switch branches. Rational sine and cosine Taylor
+bounds followed by polynomial positivity on these four intervals give a
+local loss of at least $0.21\mathbf1_{e_n\ne e_{n+1}}+C_{n+1}-C_n$.
+For the other direction use $1-\cos\theta\le\theta$, $0\le\sin\theta\le\theta$
+and $\theta=\pi u_n$. Summation uses $\sum_{n<N}u_n\le2S_N+2$.
+
+The seed enclosure gives $C_0^{\rm init}<2.577$ and
+$(13\pi/5)(1-f_0)<1.1095$. All endpoint corrections lie in
+$[-0.001,3.314]$. These bounds give (1). Applying the same telescoping
+sum after $T$ and the known $S_N-S_T\ge k$ gives (2).
+Since $S_N\le2E_N$ for the seed starting with $e_0=1$, a uniform estimate
+$\G(N)\le(1-\delta)N+C$ would give the explicit necessary condition
+\[
+       \delta N\le(46\pi/5)E_N+36\pi/5+C .                           \tag{4}
+\]
+In particular, every fixed positive saving in the slope would imply a
+positive lower density of even seed heights.
+
+\newpage
+\head{\LARGE\bfseries A billion-round arithmetic check}\par
+At $T=2^{30}=1,073,741,824$, a deterministic integer computation gives
+\[
+ E_T=536,874,118,\qquad \min_{0\le n\le T}(3E_n-n)=0,\qquad
+            W_T=5,165,523,329,149 .
+\]
+Here $W_N$ is an integer upper estimate for $10^4\G(N)$.
+The last $n\in[1,T]$ at which $W_n$ exceeds each indicated affine bound
+is shown below. A dash means that no prefix exceeds the bound.
+\begin{center}
+\begin{tabular}{@{}l r@{}}\toprule
+Bound for $W_n$ & Last exceeding prefix\\\midrule
+$5390n-22520$ &50\\
+$5100n$ &---\\
+$5000n$ &963\\
+$4900n$ &1,324\\
+$4800n$ &1,073,741,824\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $\G(n)\le0.51n$ for $1\le n\le T$ and $\G(n)\le0.49n$ for
+$1325\le n\le T$. The observed $E_T$ alone extends $3E_n\ge n$ through
+$3E_T=1,610,622,354$. Combining the endpoint $W_T$ with (2) gives, for
+all $T2^k\le N$,
+\[
+                 \G(N)<N-557,189,479.5951-0.21k.                    \tag{5}
+\]
+Already $k=0$ extends $\G(N)\le0.539N-2.252$ over every prefix from
+51 through $1,208,653,963$. The slope in (5) leaves the uniform
+all-prefix question open.
+
+\sect{How to reproduce and check the finite result}
+For each eleven-bit word $w=\sum_{j=0}^{10}2^je_{n+j}$, rational
+interval arithmetic encloses the phase $x_n$. It gives an integer score
+$s(w)$ by taking the ceiling of $10^4$ times an upper bound on its
+projected trigonometric value. The Lean proof in \texttt{MahlerOptimalWord}
+establishes $10^4\G(N)\le W_N=\sum_{n<N}s(w_n)$.
+The table generator calculates these same rational expressions with
+Python fractions. The C++ program uses integer GMP arithmetic and
+the block identity $H^L(z+2^Lr)=H^L(z)+3^Lr$ for $H(z)=\lfloor3z/2\rfloor$.
+Its independent full-integer check uses the odd digits $p_i=1-e_i$:
+\[
+          8\cdot3^T=2^Th_T+\sum_{i<T}p_i2^i3^{T-1-i}.                \tag{6}
+\]
+Reading (6) modulo $2$ forces the first digit. Dividing out the resulting
+step proves correctness of the rest by induction. This equivalence and
+the concatenation rule for the numerator are kernel-checked in
+\texttt{MahlerSeedIdentity}. The executable also scans the saved bits a
+second time to check every tally. Direct one-step iteration independently
+reproduces all nine output values through $65,536$.
+The billion-round inputs and tallies were evaluated outside Lean.
+\begin{verbatim}
+c++ -std=c++17 -O3 MahlerSeedHarmonic.cpp -lgmpxx -lgmp -o seed-harmonic
+python3 MahlerSeedHarmonic.py | ./seed-harmonic 30
+python3 MahlerSeedHarmonic.py --check-executable ./seed-harmonic
+\end{verbatim}
+\end{document}

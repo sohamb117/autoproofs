@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\head}{{\small AUTOPROOFS / ANTIHYDRA}\par}
+\begin{document}\raggedright
+\head{\LARGE\bfseries A first failure forces a Fourier violation on three fixed rays}\par
+Let $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$ and $e_i=1$ when $h_i$ is even,
+zero otherwise. Write $E_n=\sum_{i<n} e_i$ and $c_n=3E_n-n$.
+The machine halts at the first negative credit.
+For $\xi=\lim_n(2/3)^nh_n$ and $x_n=\{\xi(3/2)^n/2\}$, put
+\[
+   G(u)=\sum_{i<u}\left(\cos(2\pi x_i)+\tfrac{13}{10}\sin(2\pi x_i)\right).
+\]
+If seed eight halts, then some $u>819{,}200$ satisfies
+\[
+  \boxed{u\in\{16\cdot2^k,\,20\cdot2^k,\,25\cdot2^k:k\ge0\},
+           \qquad G(u)>0.46u.}
+\]
+Lean verifies this implication using the existing kernel certificate for
+the first $2^{20}$ rounds. The published integer replay gives solvency
+through $1{,}610{,}622{,}366$, which moves the witness past $2^{30}$.
+Thus the first sample eligible after that checkpoint is $1{,}342{,}177{,}280$.
+Existence of a future violation, and the halting decision, remain open.
+
+
+\sect{Using both ends of the interval}
+For a safe starting time $T$ put $W=c_T+1$ and
+$F(u)=E_{T+u}-E_T$. If $p\le L\le q$ and $c_{T+L}<0$, then
+\[
+   2F(p)+F(q)+W\le q .
+\]
+Indeed $3F(L)+W\le L$, $F(p)\le F(L)$, and $F(q)\le F(L)+q-L$.
+The last inequality allows the credit to recover after the failure.
+At $T=0$ one has $W=1$. Consecutive points of the displayed three families
+satisfy $25q\le32p$, so one surrounding sample $u$ must obey
+$41E_u<16u$. It also satisfies $25L<32u$ if $p\le L<q$.
+
+The earlier sharp seed potential gives
+$G(u)>u-P E_u-2.64$, with $P=(5-\sqrt5)/2$. Consequently
+\[
+ G(u)>\left(1-\frac{16P}{41}\right)u-2.64
+       =\frac{1+8\sqrt5}{41}u-2.64 .
+\]
+The coefficient exceeds $0.4606961$, so for $u\ge4096$ this implies
+$G(u)>0.46u$. All tail samples forced by the finite seed certificate exceed
+this threshold.
+
+\sect{What the genuine finite trajectory shows}
+The same packed tape and interval arithmetic used for the billion-round
+signed harmonic can report the Fourier sum at just the displayed samples.
+There are 79 samples through $2^{30}$. Exactly the samples at $50$,
+$512$ and $1{,}024$ exceed $0.46u$. Of the 31 samples above $819{,}200$,
+the largest $G(u)/u$ occurs at $u=2^{21}$, where certified intervals give
+\[
+  0.4479506369 < G(u)/u < 0.4479508170 .
+\]
+The full-prefix interval scan also reproduces its last violation at $1{,}245$.
+Independently, \texttt{CheckpointSeed.lean} proves the minimum $E_u/u$ on
+the 49 three-ray samples through $2^{20}$ is $63/128$, attained at $u=128$.
+On the two-ray parity mesh below the exact minimum is $23/48$, at $u=48$.
+
+\newpage
+\head{\LARGE\bfseries Quantitative deficit and endpoint tests}\par
+\sect{A second fixed mesh for the restarted parity count}
+Consider instead $u=2^k$ or $3\cdot2^k$. The largest ratio between
+successive offsets from $2$ onward is $3/2$.
+If a later negative round exists, one of these sample times satisfies
+\[
+   21F(u)+7W\le9u,\qquad 8Wu\le21\bigl(u-2F(u)\bigr)^2 .
+\]
+The second inequality follows by squaring $3u+14W\le21(u-2F(u))$
+and using $(3u-14W)^2\ge0$. At $T=2^{30}$, the packed integer replay
+gives $W=536{,}880{,}531$, so the necessary shortfall from $3u/7$
+is at least $178{,}960{,}177$ evens. The centered deficit
+$(u-2F(u))/\sqrt{u}$ is at least $14{,}301.25$.
+For example, at the first eligible offset $2^{29}$ the count must
+be at most $51{,}127{,}356$ if that offset supplies the witness.
+At $T=2^{20}$ the corresponding $W=522{,}585$ is fully kernel-checked.
+
+\sect{Using two harmonic samples and the switches between them}
+Let $S(n)$ count changes between $e_i$ and $e_{i+1}$ for $i<n$.
+A failure in $[p,q)$ implies
+$S(q)-S(p)\le2q-4E_p-2E_q$: on either side of the failure every switch
+touches a mismatch with the all-odd then all-even template, apart from
+the two boundary digits. For $p\ge32{,}768$, the potential bound gives
+$64E_p\ge25p$ whenever $G(p)\le0.46p$. Consequently, on adjacent samples
+$7\cdot2^k,10\cdot2^k,14\cdot2^k$, a negative credit forces
+\[
+ G(p)>0.46p\quad\text{or}\quad G(q)>0.46q\quad\text{or}\quad
+ 12\bigl(S(q)-S(p)\bigr)\le5(q-p).
+\]
+If the seed halts, one such bracket has $p>734{,}003$. Among all 20
+complete brackets above that bound through $2^{30}$, the largest harmonic
+ratio was below $0.447983$. The smallest switch rate was $523{,}512/1{,}048{,}576
+>0.49925$ on $[2{,}621{,}440,3{,}670{,}016)$.
+
+\sect{Locating a candidate first negative round}
+At $c_{T+L}=-1$, set $H=q-W-2F(p)-F(q)$. The identity
+\[
+ H=2\bigl(F(L)-F(p)\bigr)+\bigl(q-L-F(q)+F(L)\bigr)
+\]
+counts twice the evens before the putative split and once the odds after it.
+Hence $L=W+3F(p)+3i$ for some $0\le i\le\lfloor H/2\rfloor$.
+Small endpoint slack leaves few possible splits.
+
+For a proposed split set $s=T+p$, $a=L-p$, $b=q-L$, $d=a+b$, and
+$z_j=e_{s+j}-\mathbf1_{j\ge a}$. The integer
+\[
+ K=2^d h_{s+d}-3^d(h_s-1)-2^a3^b
+   =\sum_{j<d}2^j3^{d-1-j}z_j
+\]
+uses only the two endpoint heights and the proposed split. It vanishes
+exactly for the all-odd then all-even parity template. Otherwise its
+binary valuation gives the first mismatching index, and its ternary
+valuation counts the matching steps after the last mismatch.
+This uses the unit coefficient of the unique extremal term at each prime.
+
+\sect{Verification}
+\texttt{CheckpointFrontier.lean} proves the two-ended bounds, slack identity
+and two-sample deficit. \texttt{CheckpointHarmonic.lean} proves the
+three-sample Fourier consequence. \texttt{CheckpointDefects.lean} proves the
+endpoint and valuation identities. \texttt{CheckpointSwitches.lean} proves
+the two-sample Fourier and switch alternative. The finite Fourier observations use
+\texttt{MahlerSignedScan.cpp} with \texttt{--checkpoint-frontier}.
+\end{document}

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\newcommand{\sect}[1]{{\large\bfseries #1}\par}
+\newcommand{\val}{\nu_2}
+\begin{document}
+{\small AUTOPROOFS / ANTIHYDRA}\par
+{\LARGE\bfseries Repayment between neighboring odd returns}\par
+\medskip
+Start $h_0=8$, $h_{n+1}=\lfloor3h_n/2\rfloor$. Write $u_k$ for the
+successive odd values of $h_n-1$, with $u_0=7$ at time $T_0=0$.
+Put $a_k=\val(3u_k+1)$. The odd return map gives
+\[
+ T_{k+1}=T_k+a_k,\qquad u_{k+1}=3^{a_k-1}(3u_k+1)/2^{a_k}.
+\]
+Applying Bennett, Filaseta and Trifonov's theorem on consecutive
+integers gives the following effective estimate for every $k$:
+\[
+                 \boxed{ T_k+20\le20(147/100)^k .}
+\]
+In particular at least $k$ even heights occur before every time $N$ with
+$N+20\ge20(147/100)^k$. The bound applies from the first return. The
+machine's nonhalting criterion requires the stronger $T_k\le3k$ for every $k$.
+
+\sect{Two competing cofactors}
+Fix $k$ and write $T=T_k$, $S=T_{k+1}=T+a$, $U=T_{k+2}=S+b$,
+where $a=a_k$ and $b=a_{k+1}$. Let
+\[
+ x=3u_k+1=2^a q,\qquad z=3u_{k+1}+1=2^b r=3^a q+1.
+\]
+For $z>1000$, Theorem 2.1 of Bennett, Filaseta and Trifonov, with
+primes $2,3$, gives $(z-1)^{57}\le\max(q,r)^{200}$. Indeed
+$2^b r$ and $3^a q$ differ by one, the smaller is $z-1$, the stated
+exponent is $0.285=57/200$, and every pair in the theorem's finite
+exception list differs by more than one. This specialized implication
+is the sole external hypothesis in the Lean statements below.
+
+The seed band $7\,3^T\le2^T u_k<8\,3^T$ gives two estimates in
+ordinary integer powers:
+\[
+       (3u_k+1)^{200}\le2^{1000+117T},\qquad
+       2^{7T}\le(3u_k)^{12}.
+\]
+For the upper estimate use $2^T(3u_k+1)\le32\,3^T$ and
+$3^{200}\le2^{317}$. For the lower estimate use
+$3^T\le 2^T(3u_k)$ and $2^{19}\le3^{12}$. The same estimates hold
+at time $S$. In particular
+$200a\le1000+117T$ and $200b\le1000+117S$.
+Applying the lower estimate at $S$ gives
+\[
+ 2^{399S}\le(z-1)^{684}\le\max(q,r)^{2400}.
+\]
+If $q\ge r$, multiply by $2^{2400a}$ and use the upper bound on
+$x^{2400}$. This gives $2400a+399S\le12000+1404T$.
+If $r\ge q$, multiply by $2^{2400b}$ and use the upper bound on
+$z^{2400}$. This gives $2400b+399S\le12000+1404S$.
+For $z\le1000$ we have $3^a\le1000$ and $2^b\le1000$, so
+$a\le6$ and $b\le9$.
+
+\newpage
+\sect{An expensive step has a cheap predecessor}
+Writing $F_k=T_k+20$, the two cases on page 1 give
+\[
+ \frac{F_{k+1}}{F_k}\le\frac{34}{25}
+ \quad\text{or}\quad
+ \frac{F_{k+2}}{F_{k+1}}\le\frac{71}{50}.
+\]
+The one-step upper bound also gives $F_{k+1}/F_k\le317/200$
+at every return. Hence whenever a step ends above the factor $71/50$,
+its predecessor stayed within $34/25$. The combined factor satisfies
+\[
+       \frac{34}{25}\frac{317}{200}=2.1556
+                      <(147/100)^2=2.1609 .
+\]
+For the ordinary case the single factor is at most $71/50<147/100$.
+An induction from $F_0=20$ and $F_1=21$ now yields
+$F_k\le20(147/100)^k$: use the preceding index after a regular step
+and the index two returns back after an expensive one.
+
+Starting at any known return $k$ gives the interval version
+\[
+             T_{k+j}+20\le\tfrac{11}{10}(147/100)^j(T_k+20).
+\]
+The factor $11/10$ covers the first step, whose predecessor can lie
+outside the interval. A further numerical consequence valid at every
+$k$ is $4T_{k+2}\le9T_k+60$.
+
+\sect{What the repayment estimate leaves open}
+The cumulative estimate provides an explicit logarithmic lower bound on the
+number of even heights. An earlier result using a quantitative Subspace
+Theorem bounds $T_k$ subexponentially for $\lfloor\log_2 k\rfloor\ge160000$.
+The present constants apply for every $k$, using a separate published theorem.
+
+The adjacent-step alternative alone allows a sequence to cross the linear
+budget. For example set $V_0=0$ and
+$V_{n+1}=1+\lfloor4V_n/3\rfloor$. This sequence increases and satisfies
+$50(V_{n+1}+20)\le71(V_n+20)$ for every $n$, while $V_{10}=35>30$.
+The actual seed recurrence has additional arithmetic information.
+A proof of nonhalting still needs to constrain its cumulative mean gap.
+
+\sect{Verification and source}
+{\raggedright
+\texttt{AcceleratedPair.lean} takes \texttt{ConsecutiveCofactorBound} as
+an explicit parameter. Lean 4.19 verifies the seed estimates, the
+two-return alternative and its cumulative consequences with standard
+axioms. The parameter is the distance-one specialization explained on page 1
+of the following published theorem.\par}
+M.~A.~Bennett, M.~Filaseta and O.~Trifonov,
+\emph{On the factorization of consecutive integers},
+J.~reine angew.~Math. 629 (2009), 171--200, Theorem~2.1.
+\href{https://personal.math.ubc.ca/~bennett/BFTpaper0207.pdf}{Author's paper}.
+\end{document}
