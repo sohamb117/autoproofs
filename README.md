@@ -1,7 +1,10 @@
-#### Note: Much of the current work in this repository is on Antihydra. We've solved over a dozen open conjectures (all Writing On the Wall, nothing insane) but Antihydra is developing in a very interesting trajectory.
-
 # autoproofs
 
+In November 2026, I set out to throw my Codex token budget at solving open problems in math, largely because I thought it would be fun, and I was not consistently using all my weekly limits. I found a lot of success on some easier ones, but as the problems became harder, I became increasingly focused on Antihydra and other BB(6) problems.
+
+**Note: Much of the current work in this repository is on Antihydra. We've solved over a dozen open conjectures (all Writing On the Wall, nothing insane) but Antihydra is developing in a very interesting trajectory.**
+
+---
 One row per conjecture. Each folder in [proofs/](proofs/) contains the Lean proof, LaTeX source, compiled PDF, and any supporting files.
 
 | Conjecture | Status | Result | Files |
@@ -28,7 +31,6 @@ One row per conjecture. Each folder in [proofs/](proofs/) contains the Lean proo
 | [Four-clique frequencies and total domination](proofs/FourCliqueFrequency)<br>DeLaViña, 328 | Previously refuted | Ryan Halper gave an earlier counterexample. This proof checks a different witness. | [PDF](proofs/FourCliqueFrequency/proof.pdf) · [LaTeX](proofs/FourCliqueFrequency/proof.tex) · [Lean](proofs/FourCliqueFrequency/Proof.lean) |
 | [Domination on a union of neighborhoods](proofs/NeighborhoodDomination)<br>DeLaViña, Pepper & Waller, 3.1 (426) | Previously proved | Siddhant Dubey proved the stated case. This proof extends it to every vertex set. | [PDF](proofs/NeighborhoodDomination/proof.pdf) · [LaTeX](proofs/NeighborhoodDomination/proof.tex) · [Lean](proofs/NeighborhoodDomination/Proof.lean) |
 
-The five medium selections are 161, 162, 169, 310, and 320. The five higher-difficulty selections are 138, 321, 326, 422a, and 422c. These are project difficulty estimates.
 
 <details>
 <summary>Reproduce the proofs</summary>
