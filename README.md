@@ -1,3 +1,5 @@
+#### Note: Much of the current work in this repository is on Antihydra. We've solved over a dozen open conjectures (all Writing On the Wall, nothing insane) but Antihydra is developing in a very interesting trajectory.
+
 # autoproofs
 
 One row per conjecture. Each folder in [proofs/](proofs/) contains the Lean proof, LaTeX source, compiled PDF, and any supporting files.
